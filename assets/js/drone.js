@@ -3,7 +3,9 @@
    Cena 3D com luz de dia: a sede em Salvador (orla, morros e casario do Rio
    Vermelho) e os locais de contratos (Camaçari, Refinaria de Mataripe, FPSO P-58
    e CBMM). Ao escolher um destino (evento "qd:drone-dest", disparado por main.js),
-   o drone sobe e voa até lá. Cenas ilustrativas: não representam as plantas reais.
+   o drone sobe e voa até lá. Cada destino tem pontos de interesse (POIS, evento
+   "qd:drone-poi"): a câmera se aproxima e orbita o ponto escolhido.
+   Cenas ilustrativas: não representam as plantas reais.
    Desempenho: resolução adaptativa e sombras recalculadas só ao trocar de destino.
    ========================================================================== */
 import * as THREE from "three";
@@ -60,15 +62,15 @@ function build() {
   stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(46, 1, 1, 40000);
+  const camera = new THREE.PerspectiveCamera(46, 1, 5, 40000);
 
   // Luz de dia, céu azul e névoa atmosférica leve (referência: vista aérea real de Salvador)
   const HAZE = new THREE.Color("#cdd9e4");
   const FOG_NEAR = 1500, FOG_FAR = 9000;
   scene.fog = new THREE.Fog(HAZE, FOG_NEAR, FOG_FAR);
   const SUN_DIR = V(-0.62, 0.64, 0.46).normalize();
-  const ZENITH = new THREE.Color("#3a76bf");
-  const HORIZON = new THREE.Color("#dde7ef");
+  const ZENITH = new THREE.Color("#2f6fbd");
+  const HORIZON = new THREE.Color("#c3d9ec");
 
   /* ---------- Céu + mapa de ambiente para reflexos ---------- */
   const skyVS = "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
@@ -77,7 +79,7 @@ function build() {
     void main(){
       vec3 d = normalize(vDir);
       float h = max(d.y, 0.0);
-      vec3 col = mix(uHorizon, uZenith, pow(h, 0.5));
+      vec3 col = mix(uHorizon, uZenith, pow(h, 0.42));
       col = mix(uHaze, col, smoothstep(0.0, 0.07, h));
       float s = max(dot(d, uSunDir), 0.0);
       col += vec3(1.0, 0.95, 0.85) * pow(s, 8.0) * 0.25;
@@ -120,10 +122,19 @@ function build() {
   /* ---------- Destinos ---------- */
   const SITES = [
     { key: "SSA", name: "Sede · Salvador", label: "ALVO · ED. QUALIDADOS EMPRESARIAL", center: V(0, 0, 0), r: 132, h: 54, lookY: 10, hero: 1.18, shadow: 380, box: [[-24, 24], [0, 26], [-16, 20]], lat: -13.0112, lon: -38.4905 },
-    { key: "CAM", name: "Polo de Camaçari", label: "ALVO · POLO PETROQUÍMICO DE CAMAÇARI", center: V(2400, 0, -3600), r: 540, h: 240, lookY: 18, hero: 2.3, shadow: 520, box: [[-330, 330], [0, 80], [-230, 230]], lat: -12.672, lon: -38.302 },
-    { key: "MAT", name: "Refinaria de Mataripe", label: "ALVO · REFINARIA DE MATARIPE", center: V(-2350, 0, -3180), r: 820, h: 300, lookY: -60, hero: 1.42, shadow: 560, box: [[-360, 360], [0, 110], [-250, 250]], lat: -12.716, lon: -38.572 },
-    { key: "P58", name: "Plataforma P-58", label: "ALVO · FPSO P-58 · PETROBRAS", center: V(1800, 0, 5200), r: 340, h: 118, lookY: 20, hero: 0.55, shadow: 320, box: [[-158, 158], [-2, 64], [-30, 30]], lat: -21.21, lon: -40.05 },
-    { key: "ARX", name: "CBMM · Araxá", label: "ALVO · CBMM · ARAXÁ", center: V(-7000, 0, 1800), r: 760, h: 340, lookY: -30, hero: 1.95, shadow: 700, box: [[-600, 420], [-140, 60], [-400, 400]], lat: -19.66, lon: -46.94 }
+    { key: "CAM", name: "Polo de Camaçari", label: "ALVO · POLO PETROQUÍMICO DE CAMAÇARI", center: V(2400, 0, -3600), r: 500, h: 172, lookY: 26, hero: 2.3, shadow: 520, box: [[-330, 330], [0, 80], [-230, 230]], lat: -12.672, lon: -38.302 },
+    { key: "MAT", name: "Refinaria de Mataripe", label: "ALVO · REFINARIA DE MATARIPE", center: V(-2350, 0, -3180), r: 800, h: 232, lookY: -30, hero: 1.72, shadow: 560, box: [[-360, 360], [0, 110], [-250, 250]], lat: -12.716, lon: -38.572 },
+    { key: "P58", name: "Plataforma P-58", label: "ALVO · FPSO P-58 · PETROBRAS", center: V(1800, 0, 5200), r: 330, h: 92, lookY: 24, hero: 0.55, shadow: 320, box: [[-158, 158], [-2, 64], [-30, 30]], lat: -21.21, lon: -40.05 },
+    { key: "ARX", name: "CBMM · Araxá", label: "ALVO · CBMM · ARAXÁ", center: V(-7000, 0, 1800), r: 760, h: 300, lookY: -30, hero: 1.95, shadow: 700, box: [[-600, 420], [-140, 60], [-400, 400]], lat: -19.66, lon: -46.94 }
+  ];
+  // Pontos de interesse de cada destino (mesma ordem dos botões [data-poi] no HTML).
+  // p: posição relativa ao centro do destino · a: ângulo da câmera · r: distância · h: altura
+  const POIS = [
+    [{ p: [0, 21, 10], a: 1.3, r: 74, h: 30 }, { p: [70, 26, -190], a: 1.75, r: 250, h: 92 }, { p: [-70, 6, 62], a: 0.42, r: 150, h: 34 }],
+    [{ p: [150, 40, -60], a: 2.1, r: 190, h: 74 }, { p: [-206, 14, -128], a: 2.5, r: 180, h: 66 }, { p: [-150, 18, 118], a: 2.0, r: 165, h: 52 }],
+    [{ p: [110, 44, 80], a: 1.05, r: 190, h: 72 }, { p: [-190, 14, -118], a: 2.3, r: 250, h: 92 }, { p: [-86, 16, 560], a: 0.5, r: 230, h: 66 }],
+    [{ p: [10, 30, 0], a: 0.95, r: 150, h: 62 }, { p: [-134, 46, 0], a: 2.35, r: 120, h: 72 }, { p: [160, 74, 0], a: 0.7, r: 190, h: 78 }],
+    [{ p: [-250, -60, 0], a: 1.5, r: 430, h: 190 }, { p: [390, 22, 0], a: 1.8, r: 300, h: 110 }, { p: [330, 40, 130], a: 2.6, r: 190, h: 74 }]
   ];
   const BAY = { x: -2300, z: -1300, rx: 700, rz: 1500 };
   const PIT = { x: -7250, z: 1800, r: 380 };
@@ -147,6 +158,24 @@ function build() {
   const TOR = new THREE.TorusGeometry(1, 0.05, 5, 28).rotateX(Math.PI / 2);
   const CONE = new THREE.ConeGeometry(1, 1, 18).translate(0, 0.5, 0);
   const CROWN = new THREE.IcosahedronGeometry(1, 0);
+  // Copa de palmeira: folhas curvas que saem do centro e caem nas pontas
+  const PALM = (() => {
+    const pos = [], idx = [];
+    for (let k = 0; k < 11; k++) {
+      const a = (k / 11) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), up = k % 2 ? 0.34 : 0.12;
+      for (let j = 0; j <= 4; j++) {
+        const u = j / 4, w = 0.17 * Math.sin(Math.PI * (0.18 + u * 0.8)), y = up * Math.sin(u * 2.4) * 1.6 - u * u * 0.85;
+        const b = pos.length / 3;
+        pos.push(ca * u - sa * w, y - 0.07, sa * u + ca * w, ca * u, y, sa * u, ca * u + sa * w, y - 0.07, sa * u - ca * w);
+        if (j < 4) idx.push(b, b + 1, b + 3, b + 1, b + 4, b + 3, b + 1, b + 2, b + 4, b + 2, b + 5, b + 4);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  })();
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
 
@@ -332,12 +361,13 @@ function build() {
         uniform vec4 uBay, uHull; uniform vec3 uPit; varying vec3 vW;
         float shoreZ(float x){ float t = clamp((-3200.0 - x) / 2400.0, 0.0, 1.0); t = t * t * (3.0 - 2.0 * t);
           return 64.0 + 12.0 * sin(x * 0.0065 + 1.2) + 5.0 * sin(x * 0.019) + 5200.0 * t; }
-        vec3 skyCol(vec3 d){ float h = max(d.y, 0.0); vec3 c = mix(uHorizon, uZenith, pow(h, 0.5)); return mix(uHaze, c, smoothstep(0.0, 0.07, h)); }
+        vec3 skyCol(vec3 d){ float h = max(d.y, 0.0); vec3 c = mix(uHorizon, uZenith, pow(h, 0.42)); return mix(uHaze, c, smoothstep(0.0, 0.07, h)); }
         void main(){
           if (length(vW.xz - uPit.xy) < uPit.z) discard;
           vec2 p = vW.xz; float t = uTime;
           // Soma de ondas em direções variadas; as mais finas somem quando ficam menores que o pixel
           float fp = max(length(fwidth(p)), 1e-3);
+          p += vec2(sin(p.y * 0.011 + 1.7) + 0.6 * sin(p.y * 0.027 + p.x * 0.008), sin(p.x * 0.013) + 0.6 * sin(p.x * 0.031 - p.y * 0.009)) * 16.0;
           vec2 g = vec2(0.0);
           #define WAVE(ang, k, a, s) { vec2 dd = vec2(cos(ang), sin(ang)); float lam = 6.2831 / k; float fd = smoothstep(3.0 * fp, 7.0 * fp, lam); g += dd * (a * k * cos(dot(dd, p) * k + t * s)) * fd; }
           WAVE(0.35, 0.018, 1.0, 0.7)
@@ -350,11 +380,13 @@ function build() {
           WAVE(0.93, 0.357, 0.065, 3.4)
           WAVE(3.31, 0.55, 0.04, 4.1)
           float dist = length(cameraPosition - vW);
-          vec3 N = normalize(vec3(-g.x * 2.2, 1.0, -g.y * 2.2));
+          vec3 N = normalize(vec3(-g.x * 1.35, 1.0, -g.y * 1.35));
           vec3 Vv = normalize(cameraPosition - vW);
           float fres = 0.02 + 0.98 * pow(1.0 - max(dot(N, Vv), 0.0), 5.0);
+          // Nada de mar por baixo da terra firme (evita cintilação a distância)
           float dsh = vW.z - shoreZ(vW.x);
           vec2 qb = (vW.xz - uBay.xy) / uBay.zw; float qq = dot(qb, qb); float inBay = step(qq, 1.0);
+          if (dsh < -30.0 && qq > 1.01) discard;
           float shallow = max((1.0 - smoothstep(0.0, 240.0, dsh)) * (1.0 - inBay), inBay * 0.55);
           vec3 water = mix(uDeep, uShallow, shallow * 0.8);
           vec3 R = reflect(-Vv, N); R.y = abs(R.y);
@@ -534,10 +566,10 @@ function build() {
   palms.forEach((x) => {
     const z = shore(x) - 36.5, h = rand(8, 11);
     palmTrunk.push({ p: [x, 0.6, z], s: [0.28, h, 0.28], r: [rand(-0.1, 0.1), 0, rand(-0.1, 0.1)] });
-    palmCrown.push({ p: [x, h + 0.4, z], s: [3.4, 1.1, 3.4], r: [0, rand(0, 6), 0], c: pick(greens) });
+    palmCrown.push({ p: [x, h + 0.7, z], s: [4.4, 3.4, 4.4], r: [0, rand(0, 6), 0], c: pick(greens) });
   });
   place(palmTrunk, CYL8, M.trunk, scene);
-  place(palmCrown, CROWN, M.crown, scene);
+  place(palmCrown, PALM, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, side: THREE.DoubleSide }), scene);
 
   // Carros circulando na Av. Oceânica
   const CARS = small ? 30 : 64;
@@ -563,8 +595,19 @@ function build() {
     const roads = [];
     for (let i = -1; i <= 1; i++) { roads.push({ p: [0, 0.76, (i * D) / 3], s: [W, 0.08, 9] }); roads.push({ p: [(i * W) / 3, 0.76, 0], s: [9, 0.08, D] }); }
     place(roads, BOX, M.asphalt, g, { cast: false });
+    // Quadras com pisos diferentes (brita, concreto, gramado) e muro do perímetro
+    const blocks = [], walls = [];
+    const xs = [-W / 2, -W / 3, 0, W / 3, W / 2], zs = [-D / 2, -D / 3, 0, D / 3, D / 2];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const bw = xs[i + 1] - xs[i] - 16, bd = zs[j + 1] - zs[j] - 16;
+      blocks.push({ p: [(xs[i] + xs[i + 1]) / 2, 0.5, (zs[j] + zs[j + 1]) / 2], s: [bw, 0.12, bd], c: pick(cfg.grounds) });
+    }
+    place(blocks, BOX, std(0xffffff, 1), g, { cast: false });
+    [[0, -D / 2, W, 0.6], [0, D / 2, W, 0.6]].forEach(([x, z, w, d]) => walls.push({ p: [x, 0.4, z], s: [w, 2.6, d] }));
+    [-W / 2, W / 2].forEach((x) => walls.push({ p: [x, 0.4, 0], s: [0.6, 2.6, D] }));
+    place(walls, BOX, M.slab, g, { cast: false });
 
-    const tanks = [], roofs = [], columns = [], rings = [], caps = [], spheres = [], legs = [], equip = [], stacks = [], bands = [], racks = [], pipes = [], offices = [];
+    const tanks = [], roofs = [], rims = [], stairs = [], dikes = [], floors = [], frames = [], vessels = [], fans = [], columns = [], rings = [], caps = [], spheres = [], legs = [], equip = [], stacks = [], bands = [], racks = [], pipes = [], offices = [];
     // Parque de tanques
     const tx0 = -W / 2 + 40, tz0 = -D / 2 + 40;
     for (let i = 0; i < cfg.tankCols; i++) for (let j = 0; j < cfg.tankRows; j++) {
@@ -572,6 +615,12 @@ function build() {
       const x = tx0 + i * 52, z = tz0 + j * 52;
       tanks.push({ p: [x, 0.5, z], s: [r, h, r], c: pick(["#eeebe4", "#e1ddd4", "#f4f1ea", "#d6d2c9"]) });
       roofs.push({ p: [x, h + 0.5, z], s: [r, r * 0.14, r] });
+      rims.push({ p: [x, h + 0.5, z], s: [r * 1.01, 6, r * 1.01] }, { p: [x, h * 0.62, z], s: [r * 1.005, 3, r * 1.005] });
+      // Escada helicoidal no costado e bacia de contenção
+      const a0 = rand(0, 6);
+      for (let k = 0; k < 16; k++) { const a = a0 + k * 0.1; stairs.push({ p: [x + Math.cos(a) * (r + 0.6), 0.6 + (k / 16) * h, z + Math.sin(a) * (r + 0.6)], s: [1.7, 0.4, 1.5], r: [0, -a, 0] }); }
+      floors.push({ p: [x, 0.62, z], s: [49, 0.1, 49], c: "#b7ad9b" });
+      dikes.push({ p: [x, 0.5, z - 25], s: [51, 2.1, 1] }, { p: [x, 0.5, z + 25], s: [51, 2.1, 1] }, { p: [x - 25, 0.5, z], s: [1, 2.1, 51] }, { p: [x + 25, 0.5, z], s: [1, 2.1, 51] });
     }
     // Unidades de processo
     cfg.units.forEach(([ux, uz]) => {
@@ -583,7 +632,18 @@ function build() {
         for (let y = 9; y < h - 3; y += 9) rings.push({ p: [x, y, z], s: [r * 1.45, 1, r * 1.45] });
         caps.push({ p: [x, h + 0.5, z], s: [r, r * 0.55, r] });
       }
-      for (let k = 0; k < 3; k++) equip.push({ p: [ux + rand(-26, 26), 0.5, uz + rand(-22, 22)], s: [rand(12, 22), rand(8, 18), rand(9, 16)], c: pick(["#8e9296", "#a7abaf", "#7d8286", "#b9b4a8"]) });
+      // Estruturas metálicas abertas, com pisos, vasos horizontais e trocadores
+      for (let f = 0; f < 2; f++) {
+        const fx = ux + (f ? 30 : -30) + rand(-4, 4), fz = uz + rand(-14, 14), fw = rand(20, 28), fd = rand(13, 18), lv = 2 + Math.floor(rnd() * 3), lh = 6.5;
+        for (let l = 1; l <= lv; l++) {
+          frames.push({ p: [fx, 0.5 + l * lh, fz], s: [fw, 0.5, fd] });
+          [-1, 1].forEach((sgn) => frames.push({ p: [fx, 1.6 + l * lh, fz + (sgn * fd) / 2], s: [fw, 0.16, 0.16] }));
+          if (rnd() < 0.85) vessels.push({ p: [fx + fw * 0.36, 0.5 + l * lh - lh * 0.5, fz + rand(-3, 3)], s: [rand(1.5, 2.4), fw * 0.72, rand(1.5, 2.4)], r: [0, 0, Math.PI / 2], c: pick(["#d9dbdd", "#b9bec3", "#e9e6df", "#c4a15a"]) });
+        }
+        for (let x = 0; x < 4; x++) for (const s of [-1, 1]) frames.push({ p: [fx - fw / 2 + (x * fw) / 3, 0.5, fz + (s * fd) / 2], s: [0.5, lv * lh + 1.4, 0.5] });
+        for (let v = 0; v < 3; v++) vessels.push({ p: [fx + fw * 0.4, 3.2, fz + (f ? -1 : 1) * (fd * 0.5 + 5 + v * 4.4)], s: [1.5, fw * 0.75, 1.5], r: [0, 0, Math.PI / 2], c: pick(["#cfd2d5", "#aeb3b8", "#e3e0d9"]) });
+      }
+      for (let k = 0; k < 2; k++) equip.push({ p: [ux + rand(-26, 26), 0.5, uz + rand(-22, 22)], s: [rand(12, 22), rand(8, 18), rand(9, 16)], c: pick(["#8e9296", "#a7abaf", "#7d8286", "#b9b4a8"]) });
     });
     // Esferas de GLP
     cfg.spheres.forEach(([sx, sz]) => {
@@ -605,10 +665,29 @@ function build() {
     for (const rz of cfg.racksZ) {
       racks.push({ p: [0, 7.5, rz], s: [rackLen, 0.7, 8] });
       for (let x = -rackLen / 2; x <= rackLen / 2; x += 12) { legs.push({ p: [x, 0.5, rz - 3.5], s: [0.35, 7.2, 0.35] }); legs.push({ p: [x, 0.5, rz + 3.5], s: [0.35, 7.2, 0.35] }); }
+      // Resfriadores a ar sobre o rack
+      for (let x = -rackLen / 2 + 20; x < rackLen / 2 - 20; x += 15) if (rnd() < 0.62) { equip.push({ p: [x, 13, rz], s: [13, 1.8, 8.6], c: "#dadcdd" }); fans.push({ p: [x - 3.2, 14.8, rz], s: [2.6, 0.7, 2.6] }, { p: [x + 3.2, 14.8, rz], s: [2.6, 0.7, 2.6] }); [-6, 6].forEach((o) => legs.push({ p: [x + o, 8, rz - 3.8], s: [0.22, 5, 0.22] }, { p: [x + o, 8, rz + 3.8], s: [0.22, 5, 0.22] })); }
       for (let k = 0; k < 5; k++) pipes.push({ p: [rackLen / 2, 8.6 + (k % 2) * 0.9, rz - 3 + k * 1.5], s: [0.45, rackLen, 0.45], r: [0, 0, Math.PI / 2] });
     }
     // Prédios administrativos
     cfg.offices.forEach(([ox, oz]) => offices.push({ p: [ox, 0.5, oz], s: [rand(26, 40), rand(8, 13), rand(14, 20)], c: "#e7e3dc" }));
+    // Torres de resfriamento: células em linha, com ventiladores no topo e vapor
+    (cfg.cooling || []).forEach(([x0, z0, n]) => {
+      for (let k = 0; k < n; k++) {
+        equip.push({ p: [x0 + k * 15, 2.4, z0], s: [14, 11, 16], c: "#c9bfa9" }, { p: [x0 + k * 15, 0.5, z0], s: [14.6, 1.8, 17], c: "#5b7f86" });
+        fans.push({ p: [x0 + k * 15, 13.4, z0], s: [5, 4, 5], w: 1 });
+      }
+      emitters.push(V(cx + x0 + 15, 18, cz + z0), V(cx + x0 + (n - 1) * 15, 18, cz + z0));
+    });
+    // Silos de polímero e galpões (indústria petroquímica)
+    (cfg.silos || []).forEach(([x0, z0, nx, nz]) => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { columns.push({ p: [x0 + i * 10, 5, z0 + j * 10], s: [4.3, 24, 4.3], c: "#eceae5" }); caps.push({ p: [x0 + i * 10, 29, z0 + j * 10], s: [4.3, 2, 4.3] }); legs.push({ p: [x0 + i * 10, 0.5, z0 + j * 10], s: [2.4, 5, 2.4] }); } });
+    const sheds = [];
+    (cfg.sheds || []).forEach(([x, z, w, d]) => { equip.push({ p: [x, 0.5, z], s: [w, 10, d], c: "#dfdcd5" }); sheds.push({ p: [x, 10.5, z], s: [w + 2, 4.5, d + 2] }); });
+    place(sheds, GABLE, std(0x9db0ba, 0.5, 0.4), g);
+    // Estacionamento dos prédios administrativos
+    const lot = [];
+    cfg.offices.forEach(([ox, oz]) => { for (let k = 0; k < 9; k++) lot.push({ p: [ox - 14 + k * 3.4, 0.6, oz + 18], s: [1.9, 1.5, 4.4], c: pick(carCols) }); });
+    place(lot, BOX, M.car, g, { cast: false });
     // Tocha
     const [fx, fz] = cfg.flare;
     stacks.push({ p: [fx, 0.5, fz], s: [1.2, 104, 1.2] });
@@ -617,6 +696,13 @@ function build() {
 
     place(tanks, CYL, M.tank, g);
     place(roofs, DOME, M.white, g, { cast: false });
+    place(rims, TOR, M.steelDark, g, { cast: false });
+    place(stairs, BOX, M.steelDark, g, { cast: false });
+    place(floors, BOX, std(0xffffff, 1), g, { cast: false });
+    place(dikes, BOX, M.slab, g, { cast: false });
+    place(frames, BOX, M.steelDark, g);
+    place(vessels, CYL, M.steel, g);
+    place(fans, CYL, M.stackMat, g, { cast: false });
     place(columns, CYL, M.steel, g);
     place(rings, TOR, M.steelDark, g, { cast: false });
     place(caps, DOME, M.steel, g, { cast: false });
@@ -639,32 +725,82 @@ function build() {
     return g;
   }
 
+  // Camaçari: petroquímica (silos de polímero, galpões e torres de resfriamento)
   buildPlant(SITES[1].center.x, SITES[1].center.z, {
-    w: 640, d: 440, tankCols: 4, tankRows: 3,
-    units: [[40, -120], [150, -60], [60, 60], [220, 110], [-80, 140]],
-    spheres: [[-220, 150], [-195, 150], [-170, 150], [-220, 180], [-195, 180]],
-    stacks: [[110, -150], [230, 10]], racksZ: [-40, 90], offices: [[-60, -190], [-10, -190]], flare: [280, 180]
+    w: 640, d: 440, tankCols: 4, tankRows: 3, grounds: ["#a9a498", "#b5b0a5", "#9a968c", "#6f8152", "#a29c8e"],
+    units: [[52, -118], [160, -62], [56, 42], [158, 48]],
+    spheres: [[-270, 176], [-245, 176], [-220, 176], [-270, 202], [-245, 202]],
+    stacks: [[110, -165], [246, -20]], racksZ: [-22, 88], offices: [[-46, -190], [6, -190]], flare: [290, 195],
+    cooling: [[-196, 118, 7]], silos: [[70, 128, 6, 3], [150, 128, 5, 3]], sheds: [[-30, 180, 40, 60], [240, -170, 60, 44], [250, 150, 40, 70]]
   });
+  // Mataripe: refino (mais tanques e unidades, craqueamento e uma unidade em parada)
   const mat = buildPlant(SITES[2].center.x, SITES[2].center.z, {
-    w: 720, d: 480, tankCols: 6, tankRows: 4,
-    units: [[80, -100], [190, -40], [110, 80], [250, 120], [-40, 160], [20, 40]],
-    spheres: [[-250, 170], [-226, 170], [-202, 170]],
-    stacks: [[150, -170], [260, -20], [60, 170]], racksZ: [-30, 110], offices: [[-80, -210], [-30, -210]], flare: [320, -200]
+    w: 720, d: 480, tankCols: 6, tankRows: 4, grounds: ["#a8a295", "#b2ab9e", "#99948a", "#a39a88"],
+    units: [[60, -110], [150, -60], [250, -110], [30, 30], [200, 40], [280, 130], [-60, 150]],
+    spheres: [[-300, 176], [-274, 176], [-248, 176], [-222, 176]],
+    stacks: [[120, -190], [300, -30], [10, 190]], racksZ: [-22, 112], offices: [[-60, -212], [-8, -212]], flare: [330, -205],
+    cooling: [[-196, 206, 5]]
   });
-  // Píer e navio-tanque na baía
-  const pierZ = 240;
-  const pier = new THREE.Mesh(BOX, M.concrete);
-  pier.scale.set(14, 1.2, 280); pier.position.set(-120, 0.2, pierZ + 140); pier.castShadow = true;
-  mat.add(pier);
-  const tanker = new THREE.Group();
-  const tHull = new THREE.Mesh(BOX, M.hull); tHull.scale.set(36, 14, 190); tHull.position.y = -6; tHull.castShadow = true;
-  const tDeck = new THREE.Mesh(BOX, M.deck); tDeck.scale.set(34, 1, 186); tDeck.position.y = 8;
-  const tBridge = new THREE.Mesh(BOX, M.white); tBridge.scale.set(28, 16, 18); tBridge.position.set(0, 9, -80); tBridge.castShadow = true;
-  tanker.add(tHull, tDeck, tBridge);
-  tanker.position.set(-86, 0, pierZ + 190);
-  mat.add(tanker);
+  /* Unidade em parada: conversor, andaimes, guindaste e área de contêineres */
+  {
+    const UX = 110, UZ = 76;
+    const big = [{ p: [UX, 8, UZ], s: [7.5, 34, 7.5], c: "#cfd3d6" }, { p: [UX - 19, 4, UZ + 3], s: [4.6, 52, 4.6], c: "#e2dfd8" }];
+    const domes = [{ p: [UX, 42, UZ], s: [7.5, 6, 7.5] }, { p: [UX - 19, 56, UZ + 3], s: [4.6, 3.5, 4.6] }];
+    const duct = [{ p: [UX, 44, UZ], s: [1.8, 22, 1.8], r: [0, 0, 1.15] }, { p: [UX, 14, UZ], s: [1.8, 22, 1.8], r: [0, 0, 1.9] }];
+    place(big, CYL, M.steel, mat); place(domes, DOME, M.steel, mat); place(duct, CYL8, M.alu, mat);
+    const sc = [], pl = [];
+    for (let l = 0; l <= 9; l++) {
+      const y = 1 + l * 4.6;
+      [-1, 1].forEach((s) => { pl.push({ p: [UX, y, UZ + s * 10.5], s: [23, 0.3, 2.2] }, { p: [UX + s * 10.5, y, UZ], s: [2.2, 0.3, 23] }); });
+    }
+    for (let k = 0; k <= 5; k++) [-1, 1].forEach((s) => { const o = -11.5 + k * 4.6; sc.push({ p: [UX + o, 0.5, UZ + s * 11.5], s: [0.2, 45, 0.2] }, { p: [UX + s * 11.5, 0.5, UZ + o], s: [0.2, 45, 0.2] }); });
+    place(sc, CYL8, M.alu, mat, { cast: false }); place(pl, BOX, std(0xc79a4b, 0.8), mat);
+    // Guindaste sobre esteiras, com lança treliçada e carga içada
+    const cr = new THREE.Group(); cr.position.set(UX + 44, 0.5, UZ + 34); cr.rotation.y = 0.66; mat.add(cr);
+    const B = (w, h, d, x, y, z, m) => { const q = new THREE.Mesh(BOX, m); q.scale.set(w, h, d); q.position.set(x, y, z); q.castShadow = true; cr.add(q); return q; };
+    B(12, 2.6, 2.6, 0, 0, -4, M.steelDark); B(12, 2.6, 2.6, 0, 0, 4, M.steelDark); B(12, 4.6, 7, 2, 2.6, 0, M.yellow); B(4, 4, 7.4, 9, 2.8, 0, M.steelDark);
+    const BL = 88, BT = 0.5, boom = new THREE.Group(); boom.position.set(-3, 5, 0); boom.rotation.z = BT; cr.add(boom);
+    const bm = [];
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([a, b]) => bm.push({ p: [a * 1.1, 0, b * 1.1], s: [0.28, BL, 0.28] }));
+    for (let y = 0; y < BL; y += 3.4) bm.push({ p: [0, y, 1.1], s: [0.18, 4.1, 0.18], r: [0, 0, y % 6.8 < 3.4 ? 0.55 : -0.55] }, { p: [0, y, -1.1], s: [0.18, 4.1, 0.18], r: [0, 0, y % 6.8 < 3.4 ? -0.55 : 0.55] });
+    place(bm, BOX, M.yellow, boom);
+    const tipX = -3 - Math.sin(BT) * BL, tipY = 5 + Math.cos(BT) * BL;
+    B(0.25, 26, 0.25, tipX, tipY - 26, 0, M.steelDark); B(7, 3.4, 3.4, tipX, tipY - 29.4, 0, M.red);
+    const cont = [];
+    for (let i = 0; i < 14; i++) cont.push({ p: [UX + 60 + (i % 7) * 7.2, 0.6 + (i > 10 ? 2.7 : 0), UZ + 58 + Math.floor((i % 14) / 7) * 15], s: [2.6, 2.7, 12], c: pick(["#9e2235", "#c9a961", "#e9e6df", "#31566d", "#6c7075"]) });
+    place(cont, BOX, std(0xffffff, 0.6, 0.2), mat);
+  }
+  // Píer em T e navio-tanque, dentro da baía
+  const hullShape = (l, w) => {
+    const s = new THREE.Shape();
+    s.moveTo(-l / 2, -w * 0.42); s.lineTo(-l / 2 + w * 0.4, -w / 2); s.lineTo(l * 0.34, -w / 2); s.quadraticCurveTo(l * 0.47, -w * 0.42, l / 2, 0);
+    s.quadraticCurveTo(l * 0.47, w * 0.42, l * 0.34, w / 2); s.lineTo(-l / 2 + w * 0.4, w / 2); s.lineTo(-l / 2, w * 0.42);
+    return s;
+  };
+  {
+    const pierZ = 240, L = 330, px = -134;
+    const deckP = [{ p: [px, 3, pierZ + L / 2], s: [9, 1.2, L] }, { p: [px, 3, pierZ + L], s: [22, 1.4, 90] }], piles = [], arms = [], pp = [];
+    for (let z = pierZ + 110; z < pierZ + L; z += 16) [-3.5, 3.5].forEach((o) => piles.push({ p: [px + o, -8, z], s: [0.7, 11, 0.7] }));
+    for (let z = pierZ + L - 40; z <= pierZ + L + 40; z += 16) [-9, 9].forEach((o) => piles.push({ p: [px + o, -8, z], s: [0.9, 11, 0.9] }));
+    for (let k = 0; k < 3; k++) pp.push({ p: [px - 3 + k * 1.3, 5, pierZ], s: [0.4, L + 20, 0.4], r: [Math.PI / 2, 0, 0] });
+    for (let k = 0; k < 4; k++) arms.push({ p: [px + 8, 4, pierZ + L - 12 + k * 8], s: [0.5, 14, 0.5] }, { p: [px + 8, 17.5, pierZ + L - 12 + k * 8], s: [0.4, 15, 0.4], r: [0, 0, -1.9] });
+    place(deckP, BOX, M.concrete, mat); place(piles, CYL8, M.concrete, mat, { cast: false }); place(pp, CYL8, M.alu, mat, { cast: false }); place(arms, CYL8, M.red, mat);
+    const tanker = new THREE.Group();
+    const ex = (l, w, h, y, m) => { const q = new THREE.Mesh(new THREE.ExtrudeGeometry(hullShape(l, w), { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2), m); q.position.y = y; q.castShadow = q.receiveShadow = true; tanker.add(q); };
+    ex(190, 34, 5, -2, M.hull); ex(190, 34, 8, 3, std(0x20262d, 0.6, 0.2)); ex(186, 32, 0.5, 11, std(0x8a4038, 0.85));
+    const bx = [{ p: [-78, 11.4, 0], s: [16, 17, 27], c: "#f0ede6" }, { p: [-74, 28, 0], s: [9, 3.4, 33], c: "#f0ede6" }, { p: [-88, 11.4, 0], s: [6, 24, 8], c: "#9e2235" }];
+    const tp = [];
+    for (let k = -2; k <= 2; k++) tp.push({ p: [76, 13 + (k & 1) * 0.6, k * 1.7], s: [0.45, 138, 0.45], r: [0, 0, Math.PI / 2] });
+    for (let k = 0; k < 6; k++) bx.push({ p: [-50 + k * 22, 11.4, 0], s: [1, 2.2, 28], c: "#b9bec3" });
+    place(bx, BOX, std(0xffffff, 0.6), tanker); place(tp, CYL8, M.alu, tanker, { cast: false });
+    place([{ p: [10, 11.4, 9], s: [0.7, 14, 0.7] }, { p: [10, 24, 9], s: [0.5, 16, 0.5], r: [0.4, 0, 1.2] }], CYL8, M.yellow, tanker);
+    tanker.position.set(px + 34, 0, pierZ + L);
+    tanker.rotation.y = -Math.PI / 2;
+    mat.add(tanker);
+  }
 
   /* ---------- FPSO P-58 (Petrobras) em alto-mar ---------- */
+  let heliRotor = null;
   const fpso = new THREE.Group();
   fpso.position.copy(SITES[3].center);
   scene.add(fpso);
@@ -678,7 +814,33 @@ function build() {
     const deck = new THREE.Mesh(BOX, M.deck); deck.scale.set(296, 1, 54); deck.position.set(0, 15.8, 0); deck.receiveShadow = true; fpso.add(deck);
     const mods = [];
     for (let i = 0; i < 9; i++) for (let j = -1; j <= 1; j += 2) mods.push({ p: [-80 + i * 22, 16.8, j * 13], s: [rand(15, 19), rand(8, 20), rand(16, 20)], c: pick(["#9aa0a6", "#c7c9cc", "#e3e1dc", "#b98b3a", "#5f7c8e", "#8f959a"]) });
-    place(mods, BOX, M.mod, fpso);
+    // Módulos de processo: estrutura aberta com pisos, vasos e skids menores
+    const fr = [], ves = [], inner = [];
+    mods.forEach((m) => {
+      const [x, , z] = m.p, [w, h, d] = m.s, lv = Math.max(2, Math.round(h / 6.5));
+      for (let l = 1; l <= lv; l++) {
+        const y = 16.4 + l * 6;
+        fr.push({ p: [x, y, z], s: [w, 0.5, d] });
+        inner.push({ p: [x + rand(-3, 3), y - 5.4, z + rand(-3, 3)], s: [w * rand(0.4, 0.66), rand(3, 5), d * rand(0.35, 0.6)], c: m.c });
+        ves.push({ p: [x + w * 0.42, y - 3, z + rand(-6, 6)], s: [1.5, w * 0.84, 1.5], r: [0, 0, Math.PI / 2], c: pick(["#dfe1e3", "#c4c8cc", "#d9b25a"]) });
+      }
+      for (const a of [-1, 0, 1]) for (const b of [-1, 1]) fr.push({ p: [x + (a * w) / 2, 16.2, z + (b * d) / 2], s: [0.6, lv * 6 + 1.6, 0.6] });
+      if (rnd() < 0.45) ves.push({ p: [x + rand(-4, 4), 16.4 + lv * 6, z], s: [1.6, rand(6, 13), 1.6], c: "#e5e6e6" });
+    });
+    place(fr, BOX, std(0x8d959b, 0.55, 0.4), fpso); place(inner, BOX, M.mod, fpso); place(ves, CYL, M.steel, fpso);
+    // Baleeiras, chaminés e um helicóptero no heliponto
+    const lb = [];
+    for (let k = 0; k < 3; k++) [-1, 1].forEach((s) => lb.push({ p: [-142 + k * 9, 22, s * 26], s: [3.6, 1.7, 1.7] }));
+    place(lb, SPH, std(0xe0621f, 0.5), fpso);
+    place([{ p: [-112, 16, 16], s: [2, 34, 2] }, { p: [-112, 16, -16], s: [2, 34, 2] }], CYL, M.stackMat, fpso);
+    const hc = new THREE.Group(); hc.position.set(-134, 48, 0); hc.rotation.y = 0.7; hc.scale.setScalar(1.25);
+    const hb = new THREE.Mesh(SPH, M.white); hb.scale.set(4.4, 1.9, 1.7); hb.castShadow = true;
+    const hw = new THREE.Mesh(SPH, M.glass); hw.scale.set(1.9, 1.35, 1.45); hw.position.set(2.7, 0.25, 0);
+    const ht = new THREE.Mesh(BOX, M.red); ht.scale.set(7, 0.7, 0.6); ht.position.set(-6, 0.2, 0);
+    const hf = new THREE.Mesh(BOX, M.red); hf.scale.set(1.2, 2.6, 0.3); hf.position.set(-9.2, 0.2, 0);
+    heliRotor = new THREE.Group(); heliRotor.position.y = 2.3;
+    for (let k = 0; k < 2; k++) { const bl = new THREE.Mesh(BOX, M.steelDark); bl.scale.set(13, 0.08, 0.45); bl.rotation.y = (k * Math.PI) / 2; heliRotor.add(bl); }
+    hc.add(hb, hw, ht, hf, heliRotor); fpso.add(hc);
     const pipesF = [];
     for (let k = 0; k < 4; k++) pipesF.push({ p: [120, 19 + k * 0.9, -1.5 + k], s: [0.5, 220, 0.5], r: [0, 0, Math.PI / 2] });
     place(pipesF, CYL8, M.alu, fpso, { cast: false });
@@ -737,7 +899,7 @@ function build() {
     scene.add(pond);
     const plantX = PIT.x + PIT.r + 260;
     const blds = [], silos = [], piles = [], stacksM = [], bandsM = [], conv = [];
-    for (let i = 0; i < 12; i++) blds.push({ p: [plantX + rand(-120, 140), 0.4, PIT.z + rand(-170, 170)], s: [rand(24, 60), rand(10, 28), rand(20, 44)], c: pick(["#d8d4cc", "#b8bcc0", "#9aa3ab", "#e6e2da", "#8b6f5a"]) });
+    for (let i = 0; i < 18; i++) blds.push({ p: [plantX + rand(-120, 140), 0.4, PIT.z + rand(-170, 170)], s: [rand(24, 60), rand(10, 28), rand(20, 44)], c: pick(["#d8d4cc", "#b8bcc0", "#9aa3ab", "#e6e2da", "#8b6f5a"]) });
     for (let i = 0; i < 6; i++) silos.push({ p: [plantX - 40 + (i % 3) * 18, 0.4, PIT.z + 120 + Math.floor(i / 3) * 18], s: [7, 26, 7] });
     for (let i = 0; i < 4; i++) piles.push({ p: [plantX - 150 + i * 46, 0.4, PIT.z - 210 + rand(-10, 10)], s: [rand(20, 30), rand(14, 22), rand(20, 30)] });
     for (let i = 0; i < 2; i++) {
@@ -746,8 +908,17 @@ function build() {
       bandsM.push({ p: [sx, 62, sz], s: [2.25, 3, 2.25] });
       emitters.push(V(sx, 72, sz));
     }
-    conv.push({ p: [PIT.x + PIT.r * 0.7, 18, PIT.z - 20], s: [300, 3, 4], r: [0, 0, 0.1] });
-    place(blds, BOX, cityMat, scene);
+    // Correias transportadoras da borda da cava até a planta e entre os prédios
+    const cx0 = PIT.x + PIT.r + 12, cx1 = plantX - 110, cl = cx1 - cx0;
+    conv.push({ p: [(cx0 + cx1) / 2, 14, PIT.z - 20], s: [cl * 1.03, 3, 4], r: [0, 0, 0.17] }, { p: [plantX - 60, 24, PIT.z + 40], s: [4, 3, 130] }, { p: [plantX + 40, 20, PIT.z - 90], s: [150, 3, 4], r: [0, 0.3, 0.05] });
+    for (let k = 0; k <= 5; k++) conv.push({ p: [cx0 + (k / 5) * cl, 0.4, PIT.z - 20], s: [1.2, 5 + k * 3.6, 3.4] });
+    // Espessadores: tanques circulares com ponte raspadora
+    const thick = [], thickW = [], bridge = [];
+    [[-10, 250, 26], [60, 236, 22], [126, 252, 26]].forEach(([x, z, r]) => { thick.push({ p: [plantX + x, 0.4, PIT.z + z], s: [r, 4, r] }); thickW.push({ p: [plantX + x, 4, PIT.z + z], s: [r * 0.94, 0.6, r * 0.94] }); bridge.push({ p: [plantX + x, 5.4, PIT.z + z], s: [r * 2, 1.2, 2.2], r: [0, x * 0.02, 0] }); });
+    place(thick, CYL, M.concrete, scene); place(thickW, CYL, std(0x5d8a84, 0.15, 0.4), scene, { cast: false }); place(bridge, BOX, M.yellow, scene);
+    // Galpões industriais com telhado de duas águas
+    place(blds, BOX, std(0xffffff, 0.7, 0.15), scene);
+    place(blds.map((b) => ({ p: [b.p[0], b.p[1] + b.s[1], b.p[2]], s: [b.s[0] + 2, 5, b.s[2] + 2] })), GABLE, std(0x8fa3ad, 0.5, 0.45), scene);
     place(silos, CYL, M.white, scene);
     place(piles, CONE, M.ore, scene);
     place(stacksM, CYL, M.stackMat, scene);
@@ -843,21 +1014,41 @@ function build() {
   };
 
   /* ---------- Voo ---------- */
-  let mode = "idle", cur = -1, orbitA = 0, flight = null, fov = 46, roll = 0, dragV = 0;
+  let mode = "idle", cur = -1, flight = null, fov = 46, roll = 0, dragV = 0;
   // Navegação: zoom (distância da órbita), altura (arrastar na vertical), órbita automática e recentralização
   let zoomF = 1, zoomCur = 1, heightF = 1, heightCur = 1, autoOrbit = !reduce, recenterTo = null;
   const look = V(0, 0, 0), tmp = V(), tmp2 = V(), fwd = V(), right = V(), lastPos = V();
   let from = { lat: SITES[0].lat, lon: SITES[0].lon };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  // Plano atual da órbita (a: ângulo, r: distância, h: altura, x/y/z: ponto observado) e transição entre planos
+  const P = { a: 0, r: 0, h: 0, x: 0, y: 0, z: 0 };
+  let poi = -1, shot = null;
+  const planOf = (i, k) => {
+    const s = SITES[i];
+    if (k < 0) return { a: s.hero, r: s.r, h: s.h, x: s.center.x, y: s.lookY, z: s.center.z };
+    const q = POIS[i][k];
+    return { a: q.a, r: q.r, h: q.h, x: s.center.x + q.p[0], y: q.p[1], z: s.center.z + q.p[2] };
+  };
   const interact = () => window.dispatchEvent(new CustomEvent("qd:drone-interact"));
 
-  function sitePose(s, a, outPos, outLook) {
-    const r = s.r * zoomCur;
-    const hh = Math.max(s.key === "P58" ? 22 : 26, s.h * zoomCur * heightCur);
-    const px = s.center.x + Math.cos(a) * r, pz = s.center.z + Math.sin(a) * r;
-    outPos.set(px, Math.max(hh, elev(px, pz) + 30), pz);
-    outLook.set(s.center.x, s.lookY, s.center.z);
+  function planPose(q, outPos, outLook) {
+    const r = q.r * zoomCur, px = q.x + Math.cos(q.a) * r, pz = q.z + Math.sin(q.a) * r;
+    const hh = Math.max(18, q.h * zoomCur * heightCur);
+    outPos.set(px, Math.max(hh, elev(px, pz) + 24), pz);
+    outLook.set(q.x, q.y, q.z);
+  }
+  const resetView = () => { zoomF = zoomCur = heightF = heightCur = 1; dragV = 0; };
+  function showPoi(k) {
+    if (cur < 0 || mode !== "orbit") { poi = -1; return; }
+    if (k === poi && !shot) return;
+    poi = k;
+    recenterTo = null;
+    zoomF = heightF = 1;
+    const to = planOf(cur, k);
+    to.a = P.a + wrapA(to.a - P.a); // gira pelo lado mais curto
+    if (reduce || state.snap) Object.assign(P, to);
+    else shot = { from: Object.assign({}, P), to, t: 0, dur: 2.8 };
   }
 
   // Rota desenhada no céu durante o voo
@@ -877,7 +1068,9 @@ function build() {
     if (!s || (i === cur && mode === "orbit") || (flight && flight.i === i)) return;
     const p0 = camera.position.clone(), l0 = look.clone();
     const p3 = V(), l3 = V();
-    sitePose(s, s.hero, p3, l3);
+    resetView();
+    shot = null; poi = -1;
+    planPose(planOf(i, -1), p3, l3);
     const dist = p0.distanceTo(p3);
     const cruise = Math.max(p0.y, p3.y, Math.min(780, 260 + dist * 0.085));
     const p1 = p0.clone().lerp(p3, 0.16); p1.y = cruise;
@@ -894,6 +1087,13 @@ function build() {
       route.computeLineDistances();
       routeMat.opacity = 0.9;
     }
+    // Faixa "em rota": origem, destino e distância em linha reta
+    const rad = Math.PI / 180, dLat = (s.lat - from.lat) * rad, dLon = (s.lon - from.lon) * rad;
+    const km = 12742 * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(from.lat * rad) * Math.cos(s.lat * rad) * Math.sin(dLon / 2) ** 2));
+    setText("from", cur >= 0 ? SITES[cur].key : "MAR");
+    setText("to", s.key);
+    setText("toname", s.name);
+    setText("km", cur >= 0 ? `≈ ${(km > 200 ? Math.round(km / 10) * 10 : Math.round(km)).toLocaleString("pt-BR")} km em linha reta` : "Chegando pela orla");
     recenterTo = null;
     mode = "transit";
     aimSun(s.center, s.shadow);
@@ -908,6 +1108,32 @@ function build() {
   aimSun(SITES[0].center, SITES[0].shadow);
   flyTo(state.dest || 0);
   window.addEventListener("qd:drone-dest", (e) => flyTo(e.detail.index));
+  window.addEventListener("qd:drone-poi", (e) => showPoi(e.detail.index));
+
+  /* Marcadores dos pontos de interesse, projetados sobre a cena */
+  const pins = Array.from(root.querySelectorAll("[data-pin]"));
+  pins.forEach((el, k) => el.addEventListener("click", () => window.dispatchEvent(new CustomEvent("qd:drone-pick", { detail: { index: k } }))));
+  let pinDest = -1;
+
+  /* Drone que aparece à frente da câmera durante o voo */
+  const quad = new THREE.Group(), rotors = [];
+  {
+    const dark = std(0x23262b, 0.45, 0.4), wine = std(0x9e2235, 0.4, 0.2), gold = std(0xc9a961, 0.35, 0.7);
+    const part = (geo, m, s, q, r) => { const o = new THREE.Mesh(geo, m); o.scale.set(...s); o.position.set(...q); if (r) o.rotation.set(...r); quad.add(o); return o; };
+    part(SPH, wine, [0.62, 0.24, 0.95], [0, 0, 0]); part(BOX, dark, [0.7, 0.14, 1.1], [0, -0.22, 0]); part(SPH, dark, [0.2, 0.2, 0.2], [0, -0.32, -0.75]);
+    part(BOX, gold, [0.1, 0.06, 1.5], [0, 0.2, 0]);
+    const blur = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false, fog: false });
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => {
+      part(BOX, dark, [1.55, 0.1, 0.16], [a * 0.72, 0, b * 0.72], [0, a * b * Math.PI / 4, 0]);
+      part(CYL8, dark, [0.13, 0.32, 0.13], [a * 1.25, -0.04, b * 1.25]);
+      part(new THREE.CircleGeometry(0.72, 28), blur, [1, 1, 1], [a * 1.25, 0.32, b * 1.25], [-Math.PI / 2, 0, 0]);
+      const bl = part(BOX, dark, [1.36, 0.02, 0.1], [a * 1.25, 0.31, b * 1.25]); rotors.push(bl);
+      part(SPH, new THREE.MeshBasicMaterial({ color: b < 0 ? 0xff3350 : 0x7dffb0, fog: false }), [0.07, 0.07, 0.07], [a * 1.25, -0.08, b * 1.25]);
+    });
+    quad.visible = false;
+    scene.add(quad);
+  }
+  let quadK = 0;
 
   // Arrastar: horizontal gira a órbita, vertical sobe/desce o drone
   let dragging = false, lastX = 0, lastY = 0;
@@ -937,11 +1163,14 @@ function build() {
   syncOrbitBtn();
   if (orbitBtn) orbitBtn.addEventListener("click", () => { autoOrbit = !autoOrbit; syncOrbitBtn(); interact(); });
   const recBtn = root.querySelector("[data-drone-recenter]");
-  if (recBtn) recBtn.addEventListener("click", () => { zoomF = 1; heightF = 1; if (cur >= 0) recenterTo = SITES[cur].hero; });
+  if (recBtn) recBtn.addEventListener("click", () => { zoomF = 1; heightF = 1; if (cur >= 0) recenterTo = planOf(cur, poi).a; });
   window.addEventListener("qd:drone-zoom", (e) => { zoomF = clamp(zoomF * (e.detail.dir === "in" ? 0.75 : 1.32), 0.42, 2.3); });
 
   /* ---------- Resize, visibilidade ---------- */
+  const panelEl = root.querySelector(".drone__panel");
+  let panelRight = 10;
   function resize() {
+    panelRight = panelEl ? panelEl.offsetLeft + panelEl.offsetWidth + 24 : 10;
     const w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -1018,7 +1247,7 @@ function build() {
       c.fillStyle = target ? "#E0405A" : here ? "#EADBB5" : "#C9A961";
       c.beginPath(); c.arc(x, y, here || target ? 4 : 3, 0, Math.PI * 2); c.fill();
       c.fillStyle = here || target ? "#F6EEE9" : "rgba(246,238,233,.7)";
-      c.fillText(s.key, x + 6, y - 5);
+      c.fillText(s.key, x > MM.S - 28 ? x - 22 : x + 6, y - 7);
     });
     // Drone e campo de visão
     const dx = mmX(camera.position.x), dy = mmY(camera.position.z);
@@ -1055,25 +1284,29 @@ function build() {
       fov = 46 + Math.sin(e * Math.PI) * 12;
       if (flight.t >= 1) {
         cur = flight.i;
-        orbitA = SITES[cur].hero;
+        Object.assign(P, planOf(cur, -1));
         mode = "orbit";
         flight = null;
         root.classList.remove("is-transit");
       }
     } else if (mode === "orbit") {
-      const s = SITES[cur];
       const k = 1 - Math.exp(-dt * 4);
       zoomCur += (zoomF - zoomCur) * k;
       heightCur += (heightF - heightCur) * k;
-      if (recenterTo !== null) {
-        const d = wrapA(recenterTo - orbitA);
-        orbitA += d * 0.06;
+      if (shot) {
+        shot.t = Math.min(1, shot.t + dt / shot.dur);
+        const u = smooth(0, 1, shot.t);
+        for (const key in P) P[key] = shot.from[key] + (shot.to[key] - shot.from[key]) * u;
+        if (shot.t >= 1) shot = null;
+      } else if (recenterTo !== null) {
+        const d = wrapA(recenterTo - P.a);
+        P.a += d * 0.06;
         if (Math.abs(d) < 0.005) recenterTo = null;
       } else {
-        orbitA += dt * (autoOrbit ? (reduce ? 0.012 : 0.045) : 0) + dragV;
+        P.a += dt * (autoOrbit ? (reduce ? 0.012 : 0.045) : 0) + dragV;
       }
       dragV *= 0.9;
-      sitePose(s, orbitA, camera.position, look);
+      planPose(P, camera.position, look);
       if (!reduce) { camera.position.y += Math.sin(t * 1.1) * 0.5; camera.position.x += Math.sin(t * 0.7) * 0.4; }
       fov += (46 - fov) * 0.1;
     }
@@ -1088,7 +1321,21 @@ function build() {
     if (!reduce) camera.rotateZ(roll);
     sky.position.copy(camera.position);
 
-    // Visibilidade por distância (economia de desenho)
+    // Drone à vista só em trânsito
+    quadK += ((flight && flight.t > 0.06 && flight.t < 0.86 ? 1 : 0) - quadK) * (1 - Math.exp(-dt * 3.2));
+    quad.visible = quadK > 0.02 && !reduce;
+    if (quad.visible) {
+      quad.position.set(1.6 + Math.sin(t * 0.9) * 0.5, (camera.aspect < 1 ? 0.6 : -0.9) + Math.sin(t * 1.7) * 0.18, -13 + (1 - quadK) * 5);
+      camera.updateMatrixWorld();
+      camera.localToWorld(quad.position);
+      quad.quaternion.copy(camera.quaternion);
+      quad.rotateX(0.16 + 0.1 * quadK);
+      quad.rotateZ(-roll * 1.8 + Math.sin(t * 1.3) * 0.03);
+      quad.scale.setScalar(0.9 * quadK);
+      rotors.forEach((o, i) => { o.rotation.y = t * 34 * (i % 2 ? 1 : -1); });
+    }
+    if (heliRotor) heliRotor.rotation.y = t * 1.2;
+
     const spd = vel.length();
 
     // Vida da cena
@@ -1111,7 +1358,7 @@ function build() {
       const a = t * (0.05 + (i % 3) * 0.01) * (i % 2 ? 1 : -1) + i * 0.8;
       dummy.position.set(PIT.x + Math.cos(a) * rr, 0.4 - bench * 14 + 0.3, PIT.z + Math.sin(a) * rr);
       dummy.rotation.set(0, -a + (i % 2 ? 0 : Math.PI), 0);
-      dummy.scale.set(4.5, 4, 9);
+      dummy.scale.set(8, 6.5, 14);
       dummy.updateMatrix();
       trucks.setMatrixAt(i, dummy.matrix);
     }
@@ -1144,7 +1391,7 @@ function build() {
       const base = target.r * 0.35;
       const s = base * (0.7 + k * 0.8);
       r.scale.set(s, s, s);
-      r.material.opacity = (mode === "orbit" ? 0.5 : 0.15) * (1 - k);
+      r.material.opacity = (poi >= 0 ? 0 : mode === "orbit" ? 0.32 : 0.12) * (1 - k);
     });
 
     if (!flight && routeMat.opacity > 0) routeMat.opacity = Math.max(0, routeMat.opacity - dt * 0.6);
@@ -1180,14 +1427,31 @@ function build() {
       setText("eta", `ETA 00:${String(Math.ceil((1 - flight.t) * flight.dur)).padStart(2, "0")}`);
     } else if (cur >= 0) {
       setText("mode", `ÓRBITA · ${SITES[cur].key}`);
-      setText("eta", "ALVO TRAVADO");
+      setText("eta", poi >= 0 ? `PONTO ${poi + 1}/${POIS[cur].length}` : "ALVO TRAVADO");
     }
     if (hud.compass) hud.compass.style.transform = `translateX(${-(hdg + 180) * 3}px)`;
     if (hud.horizon) hud.horizon.style.transform = `translate(-50%, ${Math.max(-60, Math.min(60, fwd.y * 160))}px) rotate(${(-roll * 180) / Math.PI}deg)`;
 
-    // Caixa de alvo
+    // Progresso do voo (faixa "em rota") e marcadores dos pontos de interesse
+    if (hud.flight) hud.flight.style.transform = `scaleX(${flight ? flight.t : 1})`;
+    const wide = w > 900, minPin = wide ? panelRight : 10;
+    if (pinDest !== cur) { pinDest = cur; root.dispatchEvent(new CustomEvent("qd:drone-arrived", { detail: { index: cur } })); }
+    pins.forEach((el, k) => {
+      let on = mode === "orbit" && cur >= 0 && !!POIS[cur][k];
+      if (on) {
+        const c = SITES[cur].center, q = POIS[cur][k].p;
+        const pr = project(tmp2.set(c.x + q[0], q[1], c.z + q[2]), w, h);
+        on = pr.z < 1 && pr.x > minPin && pr.x < w - 20 && pr.y > 90 && pr.y < h - 70;
+        if (on) el.style.transform = `translate(${pr.x.toFixed(1)}px, ${pr.y.toFixed(1)}px)`;
+      }
+      el.classList.toggle("is-on", on);
+      el.classList.toggle("is-active", k === poi);
+      el.tabIndex = on ? 0 : -1;
+    });
+
+    // Caixa de alvo (só na vista geral)
     if (hud.target) {
-      let show = mode === "orbit" && cur >= 0;
+      let show = mode === "orbit" && cur >= 0 && poi < 0 && !shot;
       if (show) {
         const s = SITES[cur], b = s.box;
         let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1196,7 +1460,7 @@ function build() {
           if (p.z > 1) show = false;
           minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y);
         }
-        minX = Math.max(8, minX); minY = Math.max(8, minY); maxX = Math.min(w - 8, maxX); maxY = Math.min(h - 8, maxY);
+        minX = Math.max(minPin, minX); minY = Math.max(110, minY); maxX = Math.min(w - 32, maxX); maxY = Math.min(h - 32, maxY);
         if (show && maxX - minX > 10 && maxY - minY > 10) {
           hud.target.style.transform = `translate(${minX}px, ${minY}px)`;
           hud.target.style.width = `${maxX - minX}px`;

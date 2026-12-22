@@ -877,15 +877,23 @@
         var data = {};
         new FormData(form).forEach(function (v, k) { data[k] = v; });
         var endpoint = form.getAttribute("data-endpoint");
-        var done = function () { form.classList.add("is-sent"); };
+        var done = function (title, text) {
+          var box = $(".form__success", form);
+          if (box) { $("h3", box).textContent = title; $("p", box).textContent = text; }
+          form.classList.add("is-sent");
+        };
         if (endpoint) {
           fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
-            .then(done).catch(done);
+            .then(function (r) {
+              if (!r.ok) throw new Error(String(r.status));
+              done("Mensagem recebida!", "Nosso time retorna em breve.");
+            })
+            .catch(function () { done("Não foi possível enviar.", "Tente de novo em instantes ou escreva para " + window.QD.contact.email + "."); });
         } else {
           var to = (window.QD && window.QD.contact.email) || "contatoqd@qualidados.com.br";
           var body = "Nome: " + (data.nome || "") + "\nEmpresa: " + (data.empresa || "") + "\nE-mail: " + (data.email || "") + "\nTelefone: " + (data.telefone || "") + "\nAssunto: " + (data.assunto || "") + "\n\n" + (data.mensagem || "");
           window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent("[Site] " + (data.assunto || "Contato")) + "&body=" + encodeURIComponent(body);
-          done();
+          done("Falta só enviar.", "Abrimos o seu e-mail com a mensagem pronta. Se nada abriu, escreva para " + to + ".");
         }
       });
       var again = $("[data-form-reset]", form);
@@ -906,61 +914,136 @@
     if (!root) return;
     var dests = $$(".dest", root);
     var infos = $$(".dest-info", root);
+    var pins = $$("[data-pin]", root);
     var autoBtn = $("[data-drone-auto]", root);
-    var autoBar = $(".dest-auto__bar i", root);
+    var stepEl = $("[data-drone-step]", root);
+    var card = $("[data-poi-card]", root);
     var state = window.QDDrone = window.QDDrone || {};
-    // Cada parada: ~5 s de voo + ~8 s orbitando o destino
-    var DUR = 13000, cur = 0, auto = !reduce, elapsed = 0, visible = false, last = performance.now();
+    // Roteiro de cada parada: voo + vista geral e, depois, um trecho por ponto de interesse
+    var OVERVIEW = 9500, POINT = 7000, IDLE = 25000;
+    // auto: tour rodando · held: o visitante assumiu o controle (o tour volta sozinho após IDLE)
+    var cur = 0, poi = -1, auto = !reduce, held = false, elapsed = 0, idle = 0, visible = false, last = performance.now();
+    var poisOf = function (i) { return $$("[data-poi]", infos[i]); };
+    var bars = dests.map(function (b) { return $$(".dest__steps i", b); });
 
+    var paint = function () {
+      bars.forEach(function (seg, i) {
+        seg.forEach(function (s, k) {
+          var v = i !== cur ? 0 : k < poi + 1 ? 1 : k > poi + 1 ? 0 : auto ? Math.min(1, elapsed / (poi < 0 ? OVERVIEW : POINT)) : 1;
+          s.style.setProperty("--p", v.toFixed(3));
+        });
+      });
+    };
     var setAuto = function (on) {
       auto = on;
+      held = false;
       elapsed = 0;
       if (autoBtn) { autoBtn.setAttribute("aria-pressed", String(on)); autoBtn.classList.toggle("is-on", on); }
-      if (autoBar) autoBar.style.transform = "scaleX(0)";
+      root.classList.toggle("is-touring", on);
+      paint();
     };
-    var stepEl = $("[data-drone-step]", root);
+    // Interação do visitante: pausa o tour e o retoma sozinho depois de um tempo parado
+    var hold = function () {
+      var was = auto || held;
+      setAuto(false);
+      held = was;
+      idle = 0;
+    };
+    var showPoi = function (k) {
+      var list = poisOf(cur);
+      poi = k;
+      elapsed = 0;
+      list.forEach(function (b, n) { b.classList.toggle("is-active", n === k); b.setAttribute("aria-pressed", String(n === k)); });
+      root.classList.toggle("has-poi", k >= 0);
+      if (k >= 0 && card) {
+        $("[data-poi-n]", card).textContent = (k + 1) + " / " + list.length;
+        $("[data-poi-title]", card).textContent = list[k].getAttribute("data-label");
+        $("[data-poi-text]", card).textContent = list[k].getAttribute("data-text");
+        card.classList.remove("is-in"); void card.offsetWidth; card.classList.add("is-in");
+      }
+      window.dispatchEvent(new CustomEvent("qd:drone-poi", { detail: { index: k } }));
+      paint();
+    };
     var go = function (i, byUser) {
       cur = i;
       state.dest = i;
-      elapsed = 0;
       if (stepEl) stepEl.textContent = (i + 1) + " / " + dests.length;
       dests.forEach(function (b, k) { b.classList.toggle("is-active", k === i); b.setAttribute("aria-pressed", String(k === i)); });
       infos.forEach(function (n, k) { n.classList.toggle("is-active", k === i); });
+      poisOf(i).forEach(function (b, k) {
+        if (!pins[k]) return;
+        $("span", pins[k]).textContent = b.getAttribute("data-label");
+        pins[k].setAttribute("aria-label", "Ver de perto: " + b.getAttribute("data-label"));
+      });
+      showPoi(-1);
       window.dispatchEvent(new CustomEvent("qd:drone-dest", { detail: { index: i } }));
-      if (byUser) setAuto(false);
+      if (byUser) hold();
       var list = $(".dest-list", root);
       if (list && list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: dests[i].offsetLeft - 16, behavior: "smooth" });
     };
+    var pickPoi = function (k) {
+      if (root.classList.contains("is-transit")) return;
+      hold();
+      showPoi(k === poi ? -1 : k);
+    };
+    var step = function (n) { go((cur + n + dests.length) % dests.length, true); };
 
-    dests.forEach(function (b, i) { b.addEventListener("click", function () { go(i, true); }); });
+    $$("[data-poi]", root).forEach(function (b) {
+      b.setAttribute("data-label", b.lastChild.textContent.trim());
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { pickPoi(poisOf(cur).indexOf(b)); });
+    });
+    dests.forEach(function (b, i) { b.addEventListener("click", function () { if (i === cur) { hold(); showPoi(-1); } else go(i, true); }); });
+    window.addEventListener("qd:drone-pick", function (e) { pickPoi(e.detail.index); });
     window.addEventListener("qd:drone-go", function (e) { go(e.detail.index, true); });
-    // Qualquer interação com a câmera pausa o tour; anterior/próximo e setas do teclado navegam
-    window.addEventListener("qd:drone-interact", function () { if (auto) setAuto(false); });
+    window.addEventListener("qd:drone-interact", hold);
     var prevBtn = $("[data-drone-prev]", root), nextBtn = $("[data-drone-next]", root);
-    if (prevBtn) prevBtn.addEventListener("click", function () { go((cur - 1 + dests.length) % dests.length, true); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { go((cur + 1) % dests.length, true); });
+    if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
     d.addEventListener("keydown", function (e) {
       var tg = e.target;
       if (!visible || e.altKey || e.ctrlKey || e.metaKey || (tg && tg.closest && tg.closest("input, textarea, select, [contenteditable]"))) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go((cur + 1) % dests.length, true); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); go((cur - 1 + dests.length) % dests.length, true); }
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      else if (/^[1-9]$/.test(e.key) && dests[e.key - 1]) go(e.key - 1, true);
       else if (e.key === "+" || e.key === "=") window.dispatchEvent(new CustomEvent("qd:drone-zoom", { detail: { dir: "in" } }));
       else if (e.key === "-") window.dispatchEvent(new CustomEvent("qd:drone-zoom", { detail: { dir: "out" } }));
     });
     if (autoBtn) autoBtn.addEventListener("click", function () { setAuto(!auto); });
+
+    // Tela cheia (o botão só aparece onde o navegador permite)
+    var fullBtn = $("[data-drone-full]", root);
+    if (fullBtn && d.fullscreenEnabled && root.requestFullscreen) {
+      fullBtn.hidden = false;
+      fullBtn.addEventListener("click", function () { if (d.fullscreenElement) d.exitFullscreen(); else root.requestFullscreen().catch(function () {}); });
+      d.addEventListener("fullscreenchange", function () {
+        var on = d.fullscreenElement === root;
+        fullBtn.classList.toggle("is-on", on);
+        fullBtn.setAttribute("aria-pressed", String(on));
+        fullBtn.setAttribute("aria-label", on ? "Sair da tela cheia" : "Tela cheia");
+      });
+    }
+
+    go(0, false);
     setAuto(auto);
-    state.dest = 0;
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.45 }).observe(root);
     }
     (function loop(now) {
-      var dt = now - last;
+      var dt = Math.min(250, now - last);
       last = now;
-      if (auto && visible && !d.hidden) {
-        elapsed += dt;
-        if (autoBar) autoBar.style.transform = "scaleX(" + Math.min(1, elapsed / DUR) + ")";
-        if (elapsed >= DUR) go((cur + 1) % dests.length, false);
+      if (visible && !d.hidden) {
+        if (held && (idle += dt) >= IDLE) setAuto(true);
+        if (auto) {
+          elapsed += dt;
+          // Só segue para o primeiro ponto depois de o drone chegar
+          if (root.classList.contains("is-transit")) elapsed = Math.min(elapsed, OVERVIEW - 3500);
+          if (elapsed >= (poi < 0 ? OVERVIEW : POINT)) {
+            if (poi + 1 < poisOf(cur).length && !root.classList.contains("no-webgl")) showPoi(poi + 1);
+            else go((cur + 1) % dests.length, false);
+          } else paint();
+        }
       }
       requestAnimationFrame(loop);
     })(last);
@@ -968,6 +1051,39 @@
     if (anim) {
       gsap.from($$(".drone__intro, .dest-list, .dest-infos", root), { opacity: 0, x: -30, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: root, start: "top 65%", once: true } });
     }
+  }
+
+  /* ------------------------------------------------------------------
+     QHead: passos que trocam a tela (avança sozinho até o visitante escolher)
+  ------------------------------------------------------------------ */
+  function initQhead() {
+    var root = $("[data-qhead]");
+    if (!root) return;
+    var tabs = $$(".qh-step", root), shots = $$(".qh-shot", root), cur = 0, timer = 0;
+    var show = function (i) {
+      cur = i;
+      tabs.forEach(function (t, k) { t.classList.toggle("is-active", k === i); t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      shots.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
+    };
+    var stop = function () { clearInterval(timer); timer = 0; root.classList.remove("is-auto"); };
+    var manual = false;
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { manual = true; stop(); show(i); });
+      t.addEventListener("keydown", function (e) {
+        var n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!n) return;
+        e.preventDefault();
+        manual = true; stop();
+        show((cur + n + tabs.length) % tabs.length);
+        tabs[cur].focus();
+      });
+    });
+    show(0);
+    if (reduce || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting || manual) { stop(); return; }
+      if (!timer) { root.classList.add("is-auto"); show(cur); timer = setInterval(function () { show((cur + 1) % tabs.length); }, 6000); }
+    }, { threshold: 0.4 }).observe(root);
   }
 
   /* ------------------------------------------------------------------
@@ -1155,6 +1271,7 @@
     initDashScale();
     initDrone();
     initGps();
+    initQhead();
     initTimeline();
     initVTimeline();
     initValues();

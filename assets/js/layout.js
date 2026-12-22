@@ -6,10 +6,9 @@
   "use strict";
 
   var ASSETS = {
-    // Logos oficiais (arquivos originais da marca). Para hospedar localmente,
-    // copie-os para assets/img/ e troque estes caminhos.
-    logoColor: "https://qualidados.com.br/wp-content/themes/qualidados/assets/images/logo.png",
-    logoWhite: "https://qualidados.com.br/wp-content/themes/qualidados/assets/images/logo-footer.png"
+    // Logos oficiais (arquivos originais da marca), hospedados no próprio site.
+    logoColor: "assets/img/logo-qualidados-vinho.png",
+    logoWhite: "assets/img/logo-qualidados-branca.png"
   };
 
   var CONTACT = {
@@ -89,7 +88,7 @@
       intro: "Genuinamente baiana: mais de 30 anos de engenharia com tecnologia, de Salvador para todo o Brasil.",
       items: [
         { label: "Sobre nós", desc: "Quem somos e o que fazemos", href: "index.html#sobre", icon: "flag" },
-        { label: "Sobrevoo da sede", desc: "Visão aérea em 3D, em Salvador", href: "index.html#sede", icon: "pin" },
+        { label: "Missão drone", desc: "Tour 3D pela sede e pelos contratos", href: "index.html#sede", icon: "pin" },
         { label: "Grupo GPS", desc: "O novo capítulo da Qualidados", href: "index.html#gps", icon: "handshake" },
         { label: "A Qualidados", desc: "Nossa história desde 1993", href: "institucional.html#historia", icon: "building" },
         { label: "Cultura", desc: "Propósito, visão e valores", href: "institucional.html#cultura", icon: "target" },
@@ -105,6 +104,7 @@
       items: [
         { label: "Especialidades", desc: "Paradas, projetos, ativos e consultoria", href: "servicos.html#especialidades", icon: "wrench" },
         { label: "Soluções", desc: "Plataformas digitais para a indústria", href: "servicos.html#solucoes", icon: "cpu" },
+        { label: "QHead", desc: "Do SAP PM ao Primavera P6", href: "index.html#qhead", icon: "zap" },
         { label: "Gerenciamento de Paradas", desc: "Pioneirismo e 30 anos de know-how", href: "servicos.html#paradas", icon: "gear" },
         { label: "Gestão de Ativos", desc: "Confiabilidade e manutenção (ISO 55)", href: "servicos.html#ativos", icon: "pulse" }
       ]
@@ -173,8 +173,8 @@
       '<header class="site-header" id="siteHeader">' +
       '<div class="container header-inner">' +
       '<a class="brand" href="index.html" aria-label="Qualidados — página inicial">' +
-      '<img class="logo--light" src="' + ASSETS.logoWhite + '" alt="Qualidados — Engenharia com Tecnologia" width="417" height="114">' +
-      '<img class="logo--color" src="' + ASSETS.logoColor + '" alt="" aria-hidden="true" width="257" height="67">' +
+      '<img class="logo--light" src="' + ASSETS.logoWhite + '" alt="Qualidados — Engenharia com Tecnologia" width="409" height="80">' +
+      '<img class="logo--color" src="' + ASSETS.logoColor + '" alt="" aria-hidden="true" width="409" height="80">' +
       "</a>" +
       '<nav class="main-nav" aria-label="Navegação principal"><ul>' + items + "</ul></nav>" +
       '<div class="header-actions">' +
@@ -205,7 +205,7 @@
 
     var curtain =
       '<div class="page-transition" aria-hidden="true"><div class="pt__panel"></div>' +
-      '<div class="pt__inner"><img class="pt__logo" src="' + ASSETS.logoWhite + '" alt="" width="417" height="114">' +
+      '<div class="pt__inner"><img class="pt__logo" src="' + ASSETS.logoWhite + '" alt="" width="409" height="80">' +
       '<span class="pt__bar"><i></i></span><span class="pt__label">Qualidados</span></div></div>';
 
     var holder = document.getElementById("qd-header");
@@ -234,7 +234,7 @@
       '<footer class="site-footer on-dark">' + cta +
       '<div class="container">' +
       '<div class="footer-main">' +
-      '<div class="footer-brand"><img src="' + ASSETS.logoWhite + '" alt="Qualidados — Engenharia com Tecnologia" width="417" height="114" loading="lazy">' +
+      '<div class="footer-brand"><img src="' + ASSETS.logoWhite + '" alt="Qualidados — Engenharia com Tecnologia" width="409" height="80" loading="lazy">' +
       "<p>Gerenciamento de paradas, projetos e ativos industriais com metodologia própria e soluções digitais. Desde 1993.</p>" +
       '<div class="socials">' +
       '<a href="' + CONTACT.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + icon("linkedin") + "</a>" +
@@ -242,7 +242,7 @@
       '<a href="' + CONTACT.facebook + '" target="_blank" rel="noopener" aria-label="Facebook">' + icon("facebook") + "</a>" +
       "</div></div>" +
       col("Institucional", [["A Qualidados", "institucional.html#historia"], ["Cultura", "institucional.html#cultura"], ["Liderança", "institucional.html#lideranca"], ["SGI", "institucional.html#sgi"], ["LGPD", "institucional.html#lgpd"]]) +
-      col("Serviços", [["Especialidades", "servicos.html#especialidades"], ["Soluções", "servicos.html#solucoes"], ["Conteúdo", "conteudo.html"], ["ESG", "esg.html"], ["Compliance", "esg.html#compliance"]]) +
+      col("Serviços", [["Especialidades", "servicos.html#especialidades"], ["Soluções", "servicos.html#solucoes"], ["QHead", "index.html#qhead"], ["Conteúdo", "conteudo.html"], ["ESG", "esg.html"], ["Compliance", "esg.html#compliance"]]) +
       col("Pessoas", [["Seja um QD", "pessoas.html#seja-um-qd"], ["Diversidade", "pessoas.html#edi"], ["Desenvolvimento", "pessoas.html#desenvolvimento"], ["Estágio", "pessoas.html#estagio"], ["Vagas", CONTACT.jobs, true]]) +
       '<div class="footer-col footer-contact-col"><h4>Contato</h4><div class="footer-contact">' +
       '<a href="' + CONTACT.phoneHref + '">' + CONTACT.phone + "</a>" +

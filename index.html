@@ -9,11 +9,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Qualidados — Engenharia com Tecnologia">
   <meta property="og:description" content="Gerenciamento de paradas, projetos e ativos industriais com metodologia própria e soluções digitais.">
+  <meta property="og:image" content="https://sitequalidados.vercel.app/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Sora:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -34,7 +38,7 @@
 
   <div class="preloader" aria-hidden="true">
     <div class="preloader__inner">
-      <img class="preloader__logo" src="https://qualidados.com.br/wp-content/themes/qualidados/assets/images/logo-footer.png" alt="" width="417" height="114">
+      <img class="preloader__logo" src="assets/img/logo-qualidados-branca.png" alt="" width="409" height="80">
       <div class="preloader__bar"><span></span></div>
       <div class="preloader__meta"><span>Inicializando sistemas</span><span class="preloader__count">000</span></div>
     </div>
@@ -233,6 +237,11 @@
           <div class="hud-horizon" data-hud="horizon"></div>
         </div>
         <div class="hud-target" data-hud="target" aria-hidden="true"></div>
+        <div class="drone__pins">
+          <button class="pin" type="button" data-pin tabindex="-1"><i aria-hidden="true">1</i><span></span></button>
+          <button class="pin" type="button" data-pin tabindex="-1"><i aria-hidden="true">2</i><span></span></button>
+          <button class="pin" type="button" data-pin tabindex="-1"><i aria-hidden="true">3</i><span></span></button>
+        </div>
         <div class="hud-minimap">
           <canvas data-hud="minimap" width="200" height="200" role="img" aria-label="Minimapa da missão: clique num destino para voar até ele"></canvas>
         </div>
@@ -255,11 +264,11 @@
             <span>Escolha um destino</span>
             <button class="dest-auto" type="button" data-drone-auto aria-pressed="true"><i class="dest-auto__icon" aria-hidden="true"></i><span>Tour</span><b class="dest-auto__bar" aria-hidden="true"><i></i></b></button>
           </div>
-          <button class="dest is-active" type="button" aria-pressed="true"><span class="dest__code">SSA</span><span class="dest__txt"><b>Sede · Salvador</b><small>Edifício Qualidados Empresarial</small></span><span class="dest__km">Rio Vermelho</span></button>
-          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">CAM</span><span class="dest__txt"><b>Polo de Camaçari</b><small>Origem · petroquímica</small></span><span class="dest__km">≈ 39 km</span></button>
-          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">MAT</span><span class="dest__txt"><b>Refinaria de Mataripe</b><small>Acelen · ex-RLAM Petrobras</small></span><span class="dest__km">≈ 47 km</span></button>
-          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">P58</span><span class="dest__txt"><b>Plataforma P-58</b><small>Petrobras · offshore</small></span><span class="dest__km">≈ 900 km</span></button>
-          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">ARX</span><span class="dest__txt"><b>CBMM · Araxá</b><small>Mineração e metalurgia</small></span><span class="dest__km">≈ 1.160 km</span></button>
+          <button class="dest is-active" type="button" aria-pressed="true"><span class="dest__code">SSA</span><span class="dest__txt"><b>Sede · Salvador</b><small>Edifício Qualidados Empresarial</small></span><span class="dest__km">Partida</span><span class="dest__steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">CAM</span><span class="dest__txt"><b>Polo de Camaçari</b><small>Origem · petroquímica</small></span><span class="dest__km">≈ 43 km</span><span class="dest__steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">MAT</span><span class="dest__txt"><b>Refinaria de Mataripe</b><small>Acelen · ex-RLAM Petrobras</small></span><span class="dest__km">≈ 34 km</span><span class="dest__steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">P58</span><span class="dest__txt"><b>Plataforma P-58</b><small>Petrobras · offshore</small></span><span class="dest__km">≈ 930 km</span><span class="dest__steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <button class="dest" type="button" aria-pressed="false"><span class="dest__code">ARX</span><span class="dest__txt"><b>CBMM · Araxá</b><small>Mineração e metalurgia</small></span><span class="dest__km">≈ 1.170 km</span><span class="dest__steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
         </div>
 
         <button class="drone__motion" type="button" data-motion-toggle>Animações reduzidas · ativar voo completo</button>
@@ -267,34 +276,61 @@
           <article class="dest-info is-active">
             <div class="dest-info__meta"><span>SSA · Salvador · BA</span><span>Sede</span></div>
             <h3>A sede, de frente para o mar.</h3>
-            <p>No <strong>Edifício Qualidados Empresarial</strong>, na Av. Oceânica, 3638, no Rio Vermelho, fica a sede de uma empresa genuinamente baiana. Fundada em 1993, a Qualidados planeja, controla e fiscaliza paradas de manutenção e projetos industriais em todo o Brasil.</p>
-            <div class="chips"><span class="chip">Rio Vermelho</span><span class="chip">4 pavimentos</span><span class="chip">Sala 401</span></div>
+            <p>No <strong>Edifício Qualidados Empresarial</strong>, no Rio Vermelho, fica a casa de uma empresa genuinamente baiana, que desde 1993 planeja, controla e fiscaliza paradas e projetos industriais em todo o Brasil.</p>
+            <div class="pois" role="group" aria-label="Pontos de interesse">
+              <button class="poi" type="button" data-poi data-text="Av. Oceânica, 3638, sala 401. É daqui que sai a coordenação dos contratos espalhados pelo país."><i aria-hidden="true">1</i>Nossa casa</button>
+              <button class="poi" type="button" data-poi data-text="Casario, morro e orla: um dos bairros mais tradicionais de Salvador é o nosso endereço."><i aria-hidden="true">2</i>Rio Vermelho</button>
+              <button class="poi" type="button" data-poi data-text="A Avenida Oceânica passa na porta. Escritório com essa vista, só na Bahia."><i aria-hidden="true">3</i>De frente para o mar</button>
+            </div>
           </article>
           <article class="dest-info">
             <div class="dest-info__meta"><span>CAM · Camaçari · BA</span><span>Desde 1994</span></div>
             <h3>Onde tudo começou.</h3>
-            <p>A Qualidados nasceu para atender o Polo Petroquímico de Camaçari, o maior complexo industrial integrado do Hemisfério Sul, e chegou ao polo em 1994. Ali atendeu empresas como Ciquine e Bridgestone em projetos, obras e paradas.</p>
-            <div class="chips"><span class="chip">Petroquímica</span><span class="chip">Projetos</span><span class="chip">Paradas</span></div>
+            <p>A Qualidados nasceu para atender o Polo Petroquímico de Camaçari e chegou lá em 1994, com projetos, obras e paradas em empresas como Ciquine e Bridgestone.</p>
+            <div class="pois" role="group" aria-label="Pontos de interesse">
+              <button class="poi" type="button" data-poi data-text="Colunas, vasos e trocadores: numa parada, é aqui que se concentram as frentes de serviço e o caminho crítico do cronograma."><i aria-hidden="true">1</i>Unidades de processo</button>
+              <button class="poi" type="button" data-poi data-text="Matéria-prima e produto acabado. Cada tanque tem a sua janela de inspeção, e ela precisa caber no plano."><i aria-hidden="true">2</i>Parque de tanques</button>
+              <button class="poi" type="button" data-poi data-text="Utilidades que atendem a planta inteira. Sem água de resfriamento, ninguém parte de novo."><i aria-hidden="true">3</i>Torres de resfriamento</button>
+            </div>
           </article>
           <article class="dest-info">
             <div class="dest-info__meta"><span>MAT · São Francisco do Conde · BA</span><span>Acelen</span></div>
             <h3>Duas décadas na mesma refinaria.</h3>
-            <p>Desde 2023, a Qualidados gerencia, planeja e acompanha as paradas de manutenção dos ativos da Refinaria de Mataripe, operada pela Acelen, além da gestão da rotina e de projetos. Como RLAM, a refinaria já contava com a Qualidados pela Petrobras desde 2003.</p>
-            <div class="chips"><span class="chip">Paradas</span><span class="chip">Rotina</span><span class="chip">Projetos</span></div>
+            <p>Desde 2023, a Qualidados planeja e acompanha as paradas da Refinaria de Mataripe, operada pela Acelen, além da rotina e de projetos. Como RLAM, a refinaria já contava com a Qualidados desde 2003.</p>
+            <div class="pois" role="group" aria-label="Pontos de interesse">
+              <button class="poi" type="button" data-poi data-text="Andaime montado, guindaste içando e o relógio correndo. Planejar, controlar e fiscalizar esse momento é a nossa especialidade."><i aria-hidden="true">1</i>Unidade em parada</button>
+              <button class="poi" type="button" data-poi data-text="Entre uma parada e outra, a manutenção não dorme: a gestão da rotina mantém os ativos disponíveis."><i aria-hidden="true">2</i>Rotina de tanques</button>
+              <button class="poi" type="button" data-poi data-text="A refinaria fica às margens da Baía de Todos-os-Santos, por onde navios movimentam petróleo e derivados."><i aria-hidden="true">3</i>Píer na baía</button>
+            </div>
           </article>
           <article class="dest-info">
             <div class="dest-info__meta"><span>P58 · Espírito Santo</span><span>Petrobras</span></div>
             <h3>Metade da nossa história.</h3>
-            <p>Cliente desde 2002, a Petrobras responde por cerca de metade do portfólio de contratos: paradas em refinarias como RLAM, REPLAN, REDUC e REVAP, a campanha de manutenção da plataforma P-58, engenharia de manutenção em Búzios e o contrato GIRP, no Rio de Janeiro.</p>
-            <div class="chips"><span class="chip">P-58</span><span class="chip">Búzios</span><span class="chip">Refino</span><span class="chip">GIRP</span></div>
+            <p>Cliente desde 2002, a Petrobras responde por cerca de metade do portfólio: refinarias como RLAM, REPLAN, REDUC e REVAP, a campanha de manutenção da P-58, Búzios e o contrato GIRP.</p>
+            <div class="pois" role="group" aria-label="Pontos de interesse">
+              <button class="poi" type="button" data-poi data-text="Uma planta inteira em cima de um casco. Espaço curto e muita interferência pedem planejamento fino da campanha."><i aria-hidden="true">1</i>Módulos de processo</button>
+              <button class="poi" type="button" data-poi data-text="Gente e material chegam por ar e mar. Vaga a bordo e janela de embarque entram no cronograma."><i aria-hidden="true">2</i>Casario e heliponto</button>
+              <button class="poi" type="button" data-poi data-text="A queima controlada do gás é parte da segurança da plataforma, e a sua manutenção depende de parada."><i aria-hidden="true">3</i>Tocha</button>
+            </div>
           </article>
           <article class="dest-info">
             <div class="dest-info__meta"><span>ARX · Araxá · MG</span><span>CBMM</span></div>
             <h3>Confiabilidade na líder mundial do nióbio.</h3>
-            <p>Para a CBMM, em Minas Gerais, a Qualidados realizou o diagnóstico de engenharia de confiabilidade no SAP (módulo PM), levando sua metodologia de gestão de ativos para a mineração e a metalurgia.</p>
-            <div class="chips"><span class="chip">Confiabilidade</span><span class="chip">SAP PM</span><span class="chip">Mineração</span></div>
+            <p>Para a CBMM, líder mundial do nióbio, a Qualidados fez o diagnóstico de engenharia de confiabilidade no SAP (módulo PM), levando a gestão de ativos para a mineração e a metalurgia.</p>
+            <div class="pois" role="group" aria-label="Pontos de interesse">
+              <button class="poi" type="button" data-poi data-text="Bancadas, caminhões e britagem: equipamentos que rodam sem descanso e vivem de boa manutenção."><i aria-hidden="true">1</i>Mina a céu aberto</button>
+              <button class="poi" type="button" data-poi data-text="Do minério ao produto final: confiabilidade é o que separa uma parada planejada de uma surpresa."><i aria-hidden="true">2</i>Planta industrial</button>
+              <button class="poi" type="button" data-poi data-text="Ativos críticos cadastrados e com histórico no SAP PM: a base de um diagnóstico de confiabilidade."><i aria-hidden="true">3</i>Correias e chaminés</button>
+            </div>
           </article>
         </div>
+      </div>
+      <div class="drone__cap" aria-live="polite">
+        <div class="cap cap--route" aria-hidden="true">
+          <div class="cap__codes"><b data-hud="from">MAR</b><span class="cap__line"><i data-hud="flight"></i></span><b data-hud="to">SSA</b></div>
+          <strong data-hud="toname">Sede · Salvador</strong><small data-hud="km">Chegando pela orla</small>
+        </div>
+        <div class="cap cap--poi" data-poi-card><span class="cap__n" data-poi-n>1 / 3</span><strong data-poi-title></strong><p data-poi-text></p></div>
       </div>
       <div class="drone__controls" role="toolbar" aria-label="Controles do drone">
         <button class="dctl" type="button" data-drone-prev aria-label="Destino anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -305,8 +341,9 @@
         <button class="dctl" type="button" data-drone-zoom="in" aria-label="Aproximar a câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="dctl is-on" type="button" data-drone-orbit aria-pressed="true" aria-label="Órbita automática"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button>
         <button class="dctl" type="button" data-drone-recenter aria-label="Recentralizar a câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+        <button class="dctl" type="button" data-drone-full aria-label="Tela cheia" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
-      <p class="drone__caption">Arraste para girar · cenas ilustrativas</p>
+      <p class="drone__caption">Arraste para girar · teclas 1 a 5 · cenas ilustrativas</p>
     </section>
 
     <!-- ============================== GRUPO GPS ============================== -->
@@ -317,7 +354,7 @@
             <span class="eyebrow"><span class="num">03</span> Novo capítulo</span>
             <h2 class="title" data-split>Duas histórias baianas, <em>agora juntas</em>.</h2>
           </div>
-          <p class="lead" data-reveal>Em 22 de setembro de 2026, o Grupo GPS anunciou a aquisição de 80% da Qualidados, por meio da sua controlada Top Service. O grupo, que nasceu em Salvador em 1962, amplia assim sua atuação em engenharia e serviços industriais.</p>
+          <p class="lead" data-reveal>Desde 18 de novembro de 2026, a Qualidados faz parte do Grupo GPS, que concluiu a compra de 80% da empresa por meio da sua controlada Top Service. Nascido em Salvador em 1962, o grupo amplia assim sua atuação em engenharia e serviços industriais.</p>
         </div>
 
         <div class="gps-grid">
@@ -368,7 +405,7 @@
             <div class="gps-fact" data-reveal><b><span data-count="54">54</span></b><span>empresas integradas ao grupo</span></div>
           </div>
         </div>
-        <p class="gps-note" data-reveal>A conclusão da operação está sujeita às condições usuais, incluindo a aprovação do CADE. Fonte: comunicado do Grupo GPS ao mercado e imprensa especializada, setembro de 2026.</p>
+        <p class="gps-note" data-reveal>Aquisição anunciada em 22 de setembro e concluída em 18 de novembro de 2026. Fonte: comunicados do Grupo GPS ao mercado e imprensa especializada.</p>
       </div>
     </section>
 
@@ -490,12 +527,73 @@
       </div>
     </section>
 
+    <!-- ============================== QHEAD ============================== -->
+    <section class="section section--wine qhead" id="qhead">
+      <div class="container">
+        <div class="qh-hero">
+          <div>
+            <span class="eyebrow"><span class="num">06</span> Tecnologia feita em casa</span>
+            <div class="qh-brand" data-reveal><img src="assets/img/qhead/qhead-simbolo.webp" alt="" width="512" height="489"><b>QHead</b></div>
+            <h2 class="title" data-split>Do SAP PM ao Primavera P6, <em>em três passos</em>.</h2>
+            <p class="lead" data-reveal>O QHead busca as ordens de manutenção no SAP, interpreta operações, recursos e precedências e entrega tudo no padrão do Oracle Primavera P6. Não substitui nenhum dos dois: conecta.</p>
+          </div>
+          <div class="qh-flow" data-reveal="scale" role="img" aria-label="As ordens saem do SAP PM, passam pelo QHead e chegam ao Primavera P6 como atividades, vínculos e recursos">
+            <div class="qh-node"><small>Origem</small><strong>SAP PM</strong><span>Ordens</span><span>Operações</span><span>Relações</span></div>
+            <div class="qh-wire" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="qh-core" aria-hidden="true"><img src="assets/img/qhead/qhead-simbolo.webp" alt="" width="512" height="489"></div>
+            <div class="qh-wire" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="qh-node"><small>Destino</small><strong>Primavera P6</strong><span>TASK</span><span>TASKPRED</span><span>TASKRSRC</span></div>
+          </div>
+        </div>
+
+        <div class="qh-demo" data-qhead>
+          <div data-reveal="left">
+            <div class="qh-steps" role="tablist" aria-label="Como o QHead funciona">
+              <button class="qh-step is-active" type="button" role="tab" id="qh-tab-1" aria-controls="qh-shot-1" aria-selected="true"><small>1</small><span><strong>Cole as ordens</strong><em>Direto de uma coluna do Excel. O QHead avisa se alguma ordem estiver repetida.</em></span></button>
+              <button class="qh-step" type="button" role="tab" id="qh-tab-2" aria-controls="qh-shot-2" aria-selected="false"><small>2</small><span><strong>Execute e acompanhe</strong><em>O robô percorre o SAP ordem por ordem, com percentual, status e registro na tela em tempo real.</em></span></button>
+              <button class="qh-step" type="button" role="tab" id="qh-tab-3" aria-controls="qh-shot-3" aria-selected="false"><small>3</small><span><strong>Confira e exporte</strong><em>Prévia das abas TASK, TASKPRED e TASKRSRC e um .xlsx pronto para importar no Primavera P6.</em></span></button>
+            </div>
+          </div>
+          <figure class="qh-figure" data-reveal="right">
+            <div class="device"><div class="device__bar"><div class="device__dots"><i></i><i></i><i></i></div><div class="device__url">QHead 2.0 · Exportação SAP · P6</div></div>
+              <div class="qh-screen">
+                <img class="qh-shot is-active" id="qh-shot-1" role="tabpanel" aria-labelledby="qh-tab-1" src="assets/img/qhead/passo-1.webp" alt="Tela do QHead no passo 1: lista de ordens coladas e painel de execução aguardando início" width="1516" height="852" loading="lazy">
+                <img class="qh-shot" id="qh-shot-2" role="tabpanel" aria-labelledby="qh-tab-2" src="assets/img/qhead/passo-2.webp" alt="Tela do QHead no passo 2: execução em 52%, lendo as relações de precedência de cada ordem" width="1516" height="852" loading="lazy">
+                <img class="qh-shot" id="qh-shot-3" role="tabpanel" aria-labelledby="qh-tab-3" src="assets/img/qhead/passo-3.webp" alt="Tela do QHead no passo 3: resultado com 14 ordens, 52 atividades, 38 ligações e prévia do template P6" width="1516" height="852" loading="lazy">
+              </div>
+            </div>
+            <figcaption>Telas do QHead 2.0 com dados ilustrativos</figcaption>
+          </figure>
+        </div>
+
+        <div class="qh-grid">
+          <div class="qh-gain" data-reveal>
+            <h3>Um ciclo de ≈ 180 para ≈ 30 minutos</h3>
+            <div class="qh-bar"><span>Antes</span><i style="--w:100%"></i><b>≈ 180 min</b></div>
+            <div class="qh-bar qh-bar--now"><span>Agora</span><i style="--w:16.7%"></i><b>≈ 30 min</b></div>
+            <p>Estimativa da equipe para um ciclo de programação em cenário ideal, com o conjunto P6, QHead, processo e equipe treinada. Não é medição auditada.</p>
+          </div>
+          <ul class="qh-list" data-reveal>
+            <li><i data-icon="shield"></i><div><strong>Só consulta</strong><span>Lê o SAP em telas de exibição e não altera nenhuma ordem.</span></div></li>
+            <li><i data-icon="lock"></i><div><strong>Sem guardar senha</strong><span>Usa a sessão que o planejador já abriu e roda na própria máquina.</span></div></li>
+            <li><i data-icon="gantt"></i><div><strong>Vínculos completos</strong><span>Relações FI, II, FF e IF, com defasagem, prontas para a rede do P6.</span></div></li>
+            <li><i data-icon="graduation"></i><div><strong>Time treinado</strong><span>22 planejadores certificados em três turmas, em outubro de 2026.</span></div></li>
+          </ul>
+        </div>
+
+        <div class="qh-end" data-reveal>
+          <blockquote>A inovação começa quando transformamos uma dificuldade do dia a dia em uma oportunidade de melhoria.</blockquote>
+          <a class="btn btn-gold" href="contato.html" data-magnetic data-arrow>Quero conhecer o QHead</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== HISTÓRIA ============================== -->
     <section class="section--dark timeline-section" id="historia" data-htimeline>
       <div class="timeline-pin">
         <div class="container timeline-head">
           <div>
-            <span class="eyebrow"><span class="num">06</span> Nossa história</span>
+            <span class="eyebrow"><span class="num">07</span> Nossa história</span>
             <h2 class="title" style="margin-top:22px" data-split>Três décadas de <em>engenharia com tecnologia</em>.</h2>
           </div>
           <span class="timeline-hint"><i data-icon="arrow"></i>Role para avançar no tempo</span>
@@ -514,7 +612,8 @@
             <article class="tl-item"><div class="tl-year">2022</div><div class="tl-dot"></div><h3>Great Place To Work</h3><p>Certificação GPTW, reconhecendo uma cultura de confiança, alto desempenho e inovação.</p><span class="tl-tag">GPTW</span></article>
             <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>30 anos</h3><p>Três décadas de história, com a inovação no DNA.</p></article>
             <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>Acelen · Mataripe</h3><p>Início da gestão de paradas, rotina e projetos da Refinaria de Mataripe, a antiga RLAM.</p><span class="tl-tag">São Francisco do Conde · BA</span></article>
-            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>Grupo GPS</h3><p>O Grupo GPS, também nascido em Salvador, anuncia a aquisição de 80% da Qualidados. Um novo capítulo começa.</p><span class="tl-tag">Novo capítulo</span></article>
+            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>QHead 2.0</h3><p>A solução própria que leva as ordens do SAP PM para o Primavera P6 chega à versão 2.0, com 22 planejadores certificados.</p><span class="tl-tag">Tecnologia própria</span></article>
+            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>Grupo GPS</h3><p>Em novembro, o Grupo GPS, também nascido em Salvador, conclui a compra de 80% da Qualidados. Um novo capítulo começa.</p><span class="tl-tag">Novo capítulo</span></article>
             <div class="tl-end" aria-hidden="true"></div>
           </div>
         </div>
@@ -526,7 +625,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">07</span> Cultura</span>
+            <span class="eyebrow"><span class="num">08</span> Cultura</span>
             <h2 class="title" data-split>Fazer o bem, <em>bem feito</em>.</h2>
           </div>
           <p class="lead" data-reveal>Nossa cultura orienta cada projeto, do cuidado com as pessoas à excelência técnica entregue em campo.</p>
@@ -563,7 +662,7 @@
             <div class="map-legend"><span><i class="sec"></i>Matriz</span><span><i></i>Escritórios</span></div>
           </div>
           <div>
-            <span class="eyebrow"><span class="num">08</span> Presença nacional</span>
+            <span class="eyebrow"><span class="num">09</span> Presença nacional</span>
             <h2 class="title" style="margin:22px 0 24px" data-split>Onshore e offshore, <em>em todo o Brasil</em>.</h2>
             <p class="lead" data-reveal>Capilaridade nacional e uma equipe multidisciplinar de engenheiros, técnicos, analistas e consultores para acompanhar cada cliente onde a operação estiver.</p>
             <div class="offices">
@@ -580,7 +679,7 @@
     <section class="section section--tight" id="credibilidade">
       <div class="container">
         <div class="section-head section-head--center">
-          <span class="eyebrow"><span class="num">09</span> Credibilidade</span>
+          <span class="eyebrow"><span class="num">10</span> Credibilidade</span>
           <h2 class="title" data-split>Credibilidade e <em>confiança</em>, certificadas.</h2>
         </div>
         <div class="certs">
@@ -599,7 +698,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">10</span> Conteúdo</span>
+            <span class="eyebrow"><span class="num">11</span> Conteúdo</span>
             <h2 class="title" data-split>Conhecimento que <em>move a indústria</em>.</h2>
           </div>
           <div data-reveal>
@@ -632,7 +731,7 @@
       <div class="container" style="position:relative">
         <div class="cta-people">
           <div>
-            <span class="eyebrow"><span class="num">11</span> Pessoas</span>
+            <span class="eyebrow"><span class="num">12</span> Pessoas</span>
             <h2 class="title" style="margin:22px 0 24px" data-split>Seja um <em>QD</em>.</h2>
             <p class="lead" data-reveal>Engenheiros, técnicos, analistas e consultores com alta qualificação técnica e espírito de inovação, em um ambiente certificado Great Place To Work onde a voz de cada colaborador é ativa.</p>
             <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px" data-reveal>
@@ -655,7 +754,7 @@
       <div class="container">
         <div class="contact">
           <div>
-            <span class="eyebrow"><span class="num">12</span> Contato</span>
+            <span class="eyebrow"><span class="num">13</span> Contato</span>
             <h2 class="title" style="margin:22px 0 24px" data-split>Vamos falar sobre a sua <em>operação</em>?</h2>
             <p class="lead" data-reveal>Conte o seu desafio. Um especialista retorna para entender o cenário e propor o melhor caminho.</p>
             <div class="contact__info" style="margin-top:44px">
@@ -705,12 +804,12 @@
 
   <div id="qd-footer" data-no-cta></div>
 
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/js/dashboards.js"></script>
   <script defer src="assets/js/main.js"></script>
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script type="module" src="assets/js/hero3d.js"></script>
   <script type="module" src="assets/js/drone.js"></script>
 </body>

@@ -28,7 +28,7 @@ http
     }
     fs.readFile(file, (err, data) => {
       if (err) {
-        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404");
+        fs.readFile(path.join(ROOT, "404.html"), (e, page) => res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }).end(e ? "404" : page));
         return;
       }
       res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-cache" });
