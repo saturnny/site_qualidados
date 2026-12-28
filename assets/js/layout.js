@@ -179,7 +179,7 @@
       '<nav class="main-nav" aria-label="Navegação principal"><ul>' + items + "</ul></nav>" +
       '<div class="header-actions">' +
       '<a class="link-vagas" href="' + CONTACT.jobs + '" target="_blank" rel="noopener"><span class="dot"></span>Vagas</a>' +
-      '<a class="btn btn-primary btn-sm" href="contato.html" data-magnetic>Fale conosco' + arrowIco() + "</a>" +
+      '<a class="btn btn-primary btn-sm" href="contato.html">Fale conosco' + arrowIco() + "</a>" +
       '<button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>' +
       "</div></div></header>";
 
@@ -217,10 +217,10 @@
     if (!holder) return;
     var hideCta = holder.hasAttribute("data-no-cta");
     var cta = hideCta ? "" :
-      '<div class="footer-cta"><div class="glow"></div><div class="container footer-cta__inner">' +
-      '<div><span class="eyebrow">Vamos conversar</span><h2 class="title" style="margin-top:22px" data-split>Sua próxima parada, <em>sob controle</em>.</h2></div>' +
+      '<div class="footer-cta"><div class="container footer-cta__inner">' +
+      '<div><h2 class="title" data-split>Tem uma parada para planejar?</h2></div>' +
       '<div style="display:flex;gap:14px;flex-wrap:wrap">' +
-      '<a class="btn btn-primary" href="contato.html" data-magnetic>Fale com um especialista' + arrowIco() + "</a>" +
+      '<a class="btn btn-primary" href="contato.html">Fale com um especialista' + arrowIco() + "</a>" +
       '<a class="btn btn-ghost" href="servicos.html#solucoes">Conheça as soluções' + arrowIco() + "</a>" +
       "</div></div></div>";
 
@@ -247,7 +247,7 @@
       '<div class="footer-col footer-contact-col"><h4>Contato</h4><div class="footer-contact">' +
       '<a href="' + CONTACT.phoneHref + '">' + CONTACT.phone + "</a>" +
       '<a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a>" +
-      "<span>Av. Oceânica, 3638, sala 401 — Rio Vermelho, Salvador/BA</span>" +
+      "<span>Av. Oceânica, 3638, sala 401, Rio Vermelho, Salvador/BA</span>" +
       '<div class="footer-badges"><span>ISO 9001</span><span>ISO 14001</span><span>ISO 45001</span><span>GPTW</span></div>' +
       "</div></div>" +
       "</div>" +
@@ -256,7 +256,6 @@
       '<nav aria-label="Rodapé"><a href="institucional.html#lgpd">Privacidade e LGPD</a><a href="esg.html#compliance">Canal de denúncias · 0800 899 5900</a><button class="motion-toggle" type="button" data-motion-toggle>Animações</button></nav>' +
       '<button class="to-top" type="button" aria-label="Voltar ao topo">' + icon("arrow") + "</button>" +
       "</div>" +
-      '<div class="footer-giant" aria-hidden="true">QualiDados</div>' +
       "</div></footer>";
 
     holder.outerHTML = footer;

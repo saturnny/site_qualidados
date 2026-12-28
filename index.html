@@ -36,14 +36,6 @@
 <body data-page="home">
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <img class="preloader__logo" src="assets/img/logo-qualidados-branca.png" alt="" width="409" height="80">
-      <div class="preloader__bar"><span></span></div>
-      <div class="preloader__meta"><span>Inicializando sistemas</span><span class="preloader__count">000</span></div>
-    </div>
-  </div>
-
   <div id="qd-header"></div>
   <script src="assets/js/layout.js"></script>
 
@@ -51,67 +43,38 @@
 
     <!-- ============================== HERO ============================== -->
     <section class="hero on-dark" id="topo" aria-label="Apresentação">
-      <div class="hero__glow"></div>
-      <div class="blueprint"></div>
       <div class="hero__canvas" data-hero3d aria-hidden="true"></div>
 
-      <div class="hero__hud" aria-hidden="true">
-        <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
-        <span class="hud-corner bl"></span><span class="hud-corner br"></span>
-        <span class="hud-text tl">12°58′S · 38°30′W — <b>Salvador/BA</b></span>
-        <span class="hud-text tr">BRT <b data-clock>--:--:--</b><br>Visualização · <b data-mode-label>Engenharia</b></span>
-      </div>
-
+      <div class="hero__veil" aria-hidden="true"></div>
 
       <div class="container hero__content">
-        <div class="hero__kicker" data-hero>
-          <span class="tag"><i></i>Salvador · desde 1993</span>
-          <a class="tag tag--link" href="#gps">Novo capítulo · Grupo GPS <span aria-hidden="true">→</span></a>
-        </div>
-        <h1 class="display" data-split="hero">Engenharia e tecnologia para a indústria que <em>não pode parar.</em></h1>
+        <p class="hero__news" data-hero><a href="#gps">Desde novembro, uma empresa do Grupo GPS <i data-icon="arrow"></i></a></p>
+        <h1 class="display" data-split="hero">Engenharia e tecnologia para a indústria que não pode parar.</h1>
         <p class="lead hero__sub" data-hero>Gerenciamos paradas de manutenção, projetos e ativos industriais com metodologia própria e soluções digitais, do planejamento à partida da unidade.</p>
         <div class="hero__ctas" data-hero>
-          <a class="btn btn-primary" href="#especialidades" data-magnetic data-arrow>Nossas especialidades</a>
+          <a class="btn btn-primary" href="#especialidades" data-arrow>Nossas especialidades</a>
           <a class="btn btn-ghost" href="#solucoes" data-arrow>Soluções digitais</a>
         </div>
       </div>
 
       <div class="hero__bottom">
         <div class="container">
-          <div class="scroll-cue"><span class="scroll-cue__line"></span><span>Role para explorar</span></div>
+          <p class="hero__place">Salvador, desde 1993</p>
           <div class="modes" role="group" aria-label="Alternar visualização 3D">
-            <button class="mode" type="button" data-label="Engenharia"><small>01</small><span>Engenharia</span></button>
-            <button class="mode" type="button" data-label="Presença nacional"><small>02</small><span>Presença</span></button>
-            <button class="mode" type="button" data-label="Inovação"><small>03</small><span>Inovação</span></button>
-            <button class="mode" type="button" data-label="Gêmeo digital"><small>04</small><span>Dados</span></button>
+            <button class="mode" type="button" data-label="Engenharia"><span>Engenharia</span></button>
+            <button class="mode" type="button" data-label="Presença nacional"><span>Presença</span></button>
+            <button class="mode" type="button" data-label="Inovação"><span>Inovação</span></button>
+            <button class="mode" type="button" data-label="Gêmeo digital"><span>Dados</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================== MARQUEE ============================== -->
-    <div class="marquee" aria-label="Setores atendidos">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span class="marquee__item">Petroquímica</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Óleo &amp; Gás</span><span class="marquee__sep"></span>
-          <span class="marquee__item">Celulose</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Siderurgia</span><span class="marquee__sep"></span>
-          <span class="marquee__item">Energia</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Onshore &amp; Offshore</span><span class="marquee__sep"></span>
-          <span class="marquee__item">Paradas de Manutenção</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Gestão de Ativos</span><span class="marquee__sep"></span>
-        </div>
-        <div class="marquee__group" aria-hidden="true">
-          <span class="marquee__item">Petroquímica</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Óleo &amp; Gás</span><span class="marquee__sep"></span>
-          <span class="marquee__item">Celulose</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Siderurgia</span><span class="marquee__sep"></span>
-          <span class="marquee__item">Energia</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Onshore &amp; Offshore</span><span class="marquee__sep"></span>
-          <span class="marquee__item">Paradas de Manutenção</span><span class="marquee__sep"></span>
-          <span class="marquee__item outline">Gestão de Ativos</span><span class="marquee__sep"></span>
-        </div>
+    <!-- ============================== SETORES ============================== -->
+    <div class="sectors">
+      <div class="container">
+        <p>Setores atendidos</p>
+        <ul><li>Petroquímica</li><li>Óleo e gás</li><li>Mineração</li><li>Celulose</li><li>Siderurgia</li><li>Energia</li></ul>
       </div>
     </div>
 
@@ -121,40 +84,22 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">01</span> Sobre nós</span>
-            <h2 class="title" data-split>Genuinamente <em>baiana</em>. Engenharia com tecnologia desde 1993.</h2>
+            <span class="eyebrow">Sobre nós</span>
+            <h2 class="title" data-split>Genuinamente baiana. Engenharia com tecnologia desde 1993.</h2>
           </div>
           <p class="lead" data-reveal>Nascemos em Salvador, no embalo do Polo Petroquímico de Camaçari, e hoje levamos engenharia consultiva, gestão de paradas e soluções digitais às maiores operações industriais do país.</p>
         </div>
 
         <div class="about-grid">
         <div class="about-main">
-        <div class="manifesto">
-          <div class="manifesto__aside">
-            <div class="seal" aria-hidden="true">
-              <svg viewBox="0 0 150 150">
-                <defs><path id="sealPath" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-                <circle cx="75" cy="75" r="73" fill="none" stroke="#E4D6CF"/>
-                <circle cx="75" cy="75" r="44" fill="none" stroke="#E4D6CF" stroke-dasharray="2 4"/>
-                <g class="seal__text"><text font-family="IBM Plex Mono, monospace" font-size="9.6" letter-spacing="2" fill="#8A6D2B"><textPath href="#sealPath" textLength="360">ENGENHARIA COM TECNOLOGIA · DESDE 1993 ·</textPath></text></g>
-              </svg>
-              <div class="seal__center"><div><b>30+</b><small>ANOS</small></div></div>
-            </div>
-          </div>
-          <div>
-            <p class="manifesto__text" data-manifesto>Há mais de 30 anos, a Qualidados conecta pessoas e impulsiona a <em>transformação sustentável</em> das empresas, com engenharia colaborativa e <em>inovação de valor</em>. De Salvador para as maiores operações industriais do país.</p>
-          </div>
-        </div>
-
         <div class="does" data-reveal>
-          <p class="does__kicker">O que a Qualidados faz</p>
-          <p class="does__lead">Em uma frase: <strong>planejamos, acompanhamos, controlamos e fiscalizamos</strong> paradas de manutenção e projetos industriais, com metodologia própria e tecnologia 4.0, para que a planta volte a operar no prazo, com segurança e dentro do custo.</p>
-          <ol class="does__list">
-            <li><span class="does__ico"><i data-icon="wrench"></i></span><div><b>Paradas de manutenção</b><span>Refinarias, petroquímicas, siderúrgicas, celulose e fertilizantes, de forma contínua desde 2000.</span></div></li>
-            <li><span class="does__ico"><i data-icon="gantt"></i></span><div><b>Obras e projetos de capital</b><span>Todo o ciclo de vida do CAPEX, em modelos EPC, EPCM e Turnkey.</span></div></li>
-            <li><span class="does__ico"><i data-icon="pulse"></i></span><div><b>Gestão de ativos</b><span>Confiabilidade e engenharia de manutenção com referência na ISO 55.</span></div></li>
-            <li><span class="does__ico"><i data-icon="cpu"></i></span><div><b>Tecnologia 4.0</b><span>Dados em tempo real para decisões mais ágeis em campo.</span></div></li>
-          </ol>
+          <p class="does__lead">Planejamos, controlamos e fiscalizamos paradas de manutenção e projetos industriais para que a planta volte a operar no prazo, com segurança e dentro do custo.</p>
+          <ul class="does__list">
+            <li><div><b>Paradas de manutenção</b><span>Refinarias, petroquímicas, siderúrgicas, celulose e fertilizantes, de forma contínua desde 2000.</span></div></li>
+            <li><div><b>Obras e projetos de capital</b><span>Todo o ciclo de vida do CAPEX, em modelos EPC, EPCM e Turnkey.</span></div></li>
+            <li><div><b>Gestão de ativos</b><span>Confiabilidade e engenharia de manutenção com referência na ISO 55.</span></div></li>
+            <li><div><b>Tecnologia 4.0</b><span>Dados em tempo real para decisões mais ágeis em campo.</span></div></li>
+          </ul>
           <div style="margin-top:28px;display:flex;gap:28px;flex-wrap:wrap">
             <a class="link-arrow" href="#sede">Sobrevoe a nossa sede <i data-icon="arrow"></i></a>
             <a class="link-arrow" href="institucional.html#historia">Nossa história completa <i data-icon="arrow"></i></a>
@@ -165,7 +110,7 @@
         <aside class="bahia-card on-dark" data-reveal="right" aria-label="Rota baiana da Qualidados">
           <div class="bahia-card__head">
             <span class="eyebrow">Rota baiana</span>
-            <span class="badge-ba"><i></i>Nascida em Salvador · BA</span>
+            
           </div>
           <svg class="bahia-map" viewBox="0 0 520 400" role="img" aria-label="Esquema da Baía de Todos-os-Santos com Salvador, o Polo de Camaçari e a Refinaria de Mataripe">
             <defs>
@@ -185,9 +130,9 @@
             <g class="bm-pin bm-pin--hq" transform="translate(288 318)"><circle class="bm-pulse" r="10"/><circle r="6"/></g>
             <g class="bm-pin" transform="translate(380 150)"><circle class="bm-pulse" r="8"/><circle r="5"/></g>
             <g class="bm-pin bm-pin--wine" transform="translate(158 188)"><circle class="bm-pulse" r="8"/><circle r="5"/></g>
-            <text x="300" y="352" class="bm-label">SALVADOR · SEDE</text><text x="300" y="366" class="bm-sub">Rio Vermelho · desde 1993</text>
-            <text x="366" y="140" class="bm-label" text-anchor="end">POLO DE CAMAÇARI</text><text x="366" y="154" class="bm-sub" text-anchor="end">entrada no Polo · 1994</text>
-            <text x="34" y="150" class="bm-label">REFINARIA DE MATARIPE</text><text x="34" y="164" class="bm-sub">ex-RLAM · Petrobras 2003 · Acelen 2023</text>
+            <text x="300" y="352" class="bm-label">Sede, Salvador</text><text x="300" y="366" class="bm-sub">Rio Vermelho, desde 1993</text>
+            <text x="366" y="126" class="bm-label" text-anchor="end">Polo de Camaçari</text><text x="366" y="142" class="bm-sub" text-anchor="end">desde 1994</text>
+            <text x="24" y="138" class="bm-label">Refinaria de Mataripe</text><text x="24" y="154" class="bm-sub">Petrobras 2003, Acelen 2023</text>
             <g transform="translate(478 46)" class="bm-north"><path d="M0 -16 L6 6 L0 2 L-6 6 Z"/><text y="22" text-anchor="middle">N</text></g>
           </svg>
           <p class="bahia-card__note">Salvador, Camaçari e o Recôncavo: é aqui que a Qualidados nasceu, cresceu e segue gerenciando paradas de grandes plantas industriais.</p>
@@ -197,22 +142,18 @@
 
         <div class="stats">
           <div class="stat" data-reveal>
-            <span class="stat__tick"></span>
             <div class="stat__num"><span data-count="30">30</span><small>+</small></div>
             <p class="stat__label">anos de mercado, desde a fundação em 1993</p>
           </div>
           <div class="stat" data-reveal>
-            <span class="stat__tick"></span>
             <div class="stat__num"><span data-count="2000">2.000</span><small>+</small></div>
             <p class="stat__label">dias sem acidentes com afastamento</p>
           </div>
           <div class="stat" data-reveal>
-            <span class="stat__tick"></span>
             <div class="stat__num"><small>Top</small><span data-count="15">15</span></div>
             <p class="stat__label">maiores consultorias de engenharia do Brasil</p>
           </div>
           <div class="stat" data-reveal>
-            <span class="stat__tick"></span>
             <div class="stat__num"><span data-count="3">3</span></div>
             <p class="stat__label">escritórios: Salvador, Rio de Janeiro e Uberaba</p>
           </div>
@@ -226,17 +167,6 @@
       <div class="drone__shade" aria-hidden="true"></div>
 
       <div class="drone__hud">
-        <div class="hud-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-        <div class="hud-top" aria-hidden="true">
-          <span class="hud-rec"><i></i>REC <b data-hud="rec">00:00:00</b></span>
-          <div class="hud-compass"><div class="hud-compass__tape" data-hud="compass"></div><span class="hud-compass__needle"></span><b class="hud-compass__val" data-hud="hdg">000°</b></div>
-          <span class="hud-status"><b data-hud="mode">DECOLANDO</b><span data-hud="eta">—</span></span>
-        </div>
-        <div class="hud-cross" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 6"/><path d="M60 14v22M60 84v22M14 60h22M84 60h22" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="60" r="2" fill="currentColor"/></svg>
-          <div class="hud-horizon" data-hud="horizon"></div>
-        </div>
-        <div class="hud-target" data-hud="target" aria-hidden="true"></div>
         <div class="drone__pins">
           <button class="pin" type="button" data-pin tabindex="-1"><i aria-hidden="true">1</i><span></span></button>
           <button class="pin" type="button" data-pin tabindex="-1"><i aria-hidden="true">2</i><span></span></button>
@@ -245,18 +175,12 @@
         <div class="hud-minimap">
           <canvas data-hud="minimap" width="200" height="200" role="img" aria-label="Minimapa da missão: clique num destino para voar até ele"></canvas>
         </div>
-        <div class="hud-telemetry" aria-hidden="true">
-          <span>ALT <b data-hud="alt">000</b> m</span>
-          <span>DST <b data-hud="dst">000</b> m</span>
-          <span>SPD <b data-hud="spd">00</b> km/h</span>
-          <span class="hud-gps"><b data-hud="lat">13°00′40″S</b> <b data-hud="lon">38°29′26″O</b></span>
-        </div>
       </div>
 
       <div class="drone__panel">
         <div class="drone__intro">
-          <span class="eyebrow"><span class="num">02</span> Missão drone</span>
-          <h2 class="drone__title">Da nossa sede <em>aos nossos contratos</em>.</h2>
+          <span class="eyebrow">Onde atuamos</span>
+          <h2 class="drone__title">Da nossa sede aos nossos contratos.</h2>
         </div>
 
         <div class="dest-list" role="group" aria-label="Destinos do drone">
@@ -351,8 +275,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">03</span> Novo capítulo</span>
-            <h2 class="title" data-split>Duas histórias baianas, <em>agora juntas</em>.</h2>
+            <span class="eyebrow">Grupo GPS</span>
+            <h2 class="title" data-split>A Qualidados agora faz parte do Grupo GPS.</h2>
           </div>
           <p class="lead" data-reveal>Desde 18 de novembro de 2026, a Qualidados faz parte do Grupo GPS, que concluiu a compra de 80% da empresa por meio da sua controlada Top Service. Nascido em Salvador em 1962, o grupo amplia assim sua atuação em engenharia e serviços industriais.</p>
         </div>
@@ -366,7 +290,7 @@
               </defs>
               <rect width="640" height="400" fill="url(#gpsGrid)"/>
               <line x1="40" y1="352" x2="612" y2="352" stroke="#EADBB5" stroke-opacity=".25"/>
-              <g class="gps-ticks" fill="#EADBB5" fill-opacity=".55" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+              <g class="gps-ticks" fill="#EADBB5" fill-opacity=".55" font-family="Poppins, sans-serif" font-size="11" text-anchor="middle">
                 <line x1="60" y1="346" x2="60" y2="358" stroke="#EADBB5" stroke-opacity=".5"/><text x="60" y="376">1962</text>
                 <line x1="283" y1="346" x2="283" y2="358" stroke="#EADBB5" stroke-opacity=".5"/><text x="283" y="376">1993</text>
                 <line x1="520" y1="346" x2="520" y2="358" stroke="#EADBB5" stroke-opacity=".5"/><text x="520" y="376">2026</text>
@@ -380,15 +304,15 @@
               <g class="gps-pop"><circle cx="348" cy="282" r="4.5" fill="#E0405A"/><circle cx="434" cy="282" r="4.5" fill="#E0405A"/></g>
               <text x="354" y="306" class="gps-small" text-anchor="end">Petrobras · 2002</text>
               <text x="428" y="306" class="gps-small" text-anchor="start">Top 15 · 2014</text>
-              <text x="60" y="90" class="gps-name">Grupo GPS</text><text x="60" y="72" class="gps-small">SALVADOR · 1962</text>
+              <text x="60" y="88" class="gps-name">Grupo GPS</text><text x="60" y="62" class="gps-small">Salvador, 1962</text>
               <text x="250" y="108" class="gps-small">185 mil+ pessoas · 54 empresas</text>
-              <text x="283" y="252" class="gps-name" text-anchor="middle">Qualidados</text><text x="283" y="234" class="gps-small" text-anchor="middle">SALVADOR · 1993</text>
+              <text x="283" y="250" class="gps-name" text-anchor="middle">Qualidados</text><text x="283" y="224" class="gps-small" text-anchor="middle">Salvador, 1993</text>
               <g class="gps-merge">
                 <circle class="gps-merge__ring" cx="520" cy="200" r="16" fill="none" stroke="#EADBB5" stroke-opacity=".6"/>
                 <circle cx="520" cy="200" r="11" fill="#0E0406" stroke="#EADBB5" stroke-width="2.5"/>
                 <circle cx="520" cy="200" r="4.5" fill="#EADBB5"/>
               </g>
-              <text x="520" y="166" class="gps-name" text-anchor="middle">2026</text><text x="520" y="148" class="gps-small" text-anchor="middle">NOVO CAPÍTULO</text>
+              <text x="520" y="166" class="gps-name" text-anchor="middle">2026</text><text x="520" y="138" class="gps-small" text-anchor="middle">Aquisição</text>
               <g class="gps-pulses">
                 <circle r="4" fill="#EADBB5"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#gpsLineA"/></animateMotion></circle>
                 <circle r="4" fill="#FFB3BD"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite"><mpath href="#gpsLineB"/></animateMotion></circle>
@@ -414,16 +338,16 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">04</span> Especialidades</span>
-            <h2 class="title" data-split>Engenharia que mantém a <em>operação em movimento</em>.</h2>
+            <span class="eyebrow">Especialidades</span>
+            <h2 class="title" data-split>O que fazemos.</h2>
           </div>
-          <p class="lead" data-reveal>Cinco frentes integradas, do planejamento da parada à digitalização dos processos, com a mesma metodologia e o mesmo rigor técnico.</p>
+          <p class="lead" data-reveal>Cinco frentes de serviço, do planejamento da parada à digitalização dos processos.</p>
         </div>
 
         <div class="spec-panels" data-spec-group data-reveal>
           <article class="spec is-active" tabindex="0" aria-expanded="true">
-            <div class="spec__bg"><i data-icon="wrench"></i></div>
-            <div class="spec__top"><span class="spec__icon"><i data-icon="wrench"></i></span><span class="spec__num">01 / 05</span></div>
+            
+            
             <span class="spec__vtitle" aria-hidden="true">Paradas de Manutenção</span>
             <div class="spec__body">
               <h3>Gerenciamento de Paradas de Manutenção</h3>
@@ -433,8 +357,8 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            <div class="spec__bg"><i data-icon="gantt"></i></div>
-            <div class="spec__top"><span class="spec__icon"><i data-icon="gantt"></i></span><span class="spec__num">02 / 05</span></div>
+            
+            
             <span class="spec__vtitle" aria-hidden="true">Gerenciamento de Projetos</span>
             <div class="spec__body">
               <h3>Gerenciamento de Projetos</h3>
@@ -444,8 +368,8 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            <div class="spec__bg"><i data-icon="pulse"></i></div>
-            <div class="spec__top"><span class="spec__icon"><i data-icon="pulse"></i></span><span class="spec__num">03 / 05</span></div>
+            
+            
             <span class="spec__vtitle" aria-hidden="true">Gestão de Ativos</span>
             <div class="spec__body">
               <h3>Gestão de Ativos, Confiabilidade e Manutenção</h3>
@@ -455,8 +379,8 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            <div class="spec__bg"><i data-icon="compass"></i></div>
-            <div class="spec__top"><span class="spec__icon"><i data-icon="compass"></i></span><span class="spec__num">04 / 05</span></div>
+            
+            
             <span class="spec__vtitle" aria-hidden="true">Consultoria</span>
             <div class="spec__body">
               <h3>Consultoria em Engenharia</h3>
@@ -466,8 +390,8 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            <div class="spec__bg"><i data-icon="cpu"></i></div>
-            <div class="spec__top"><span class="spec__icon"><i data-icon="cpu"></i></span><span class="spec__num">05 / 05</span></div>
+            
+            
             <span class="spec__vtitle" aria-hidden="true">Soluções Tecnológicas</span>
             <div class="spec__body">
               <h3>Desenvolvimento de Soluções Tecnológicas</h3>
@@ -486,28 +410,28 @@
       <div class="container" style="position:relative">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">05</span> Soluções digitais</span>
-            <h2 class="title" data-split>Plataformas que levam a engenharia <em>para o campo</em>.</h2>
+            <span class="eyebrow">Soluções digitais</span>
+            <h2 class="title" data-split>Cinco plataformas, do campo ao escritório.</h2>
           </div>
-          <p class="lead" data-reveal>Web e mobile, online ou offline: visibilidade em tempo real sobre paradas, inspeções, obras e ativos, com dados que viram decisão.</p>
+          <p class="lead" data-reveal>Acompanhamento de paradas, inspeções, obras e ativos na web e no celular, inclusive sem conexão.</p>
         </div>
 
         <div class="console" data-console>
           <div data-reveal="left">
             <div class="console__list" role="tablist" aria-label="Soluções digitais">
-              <button class="sol-tab" type="button" role="tab" data-key="fiscal"><small>01</small><span><strong>Fiscal 4.0</strong><em>Fiscalização e comissionamento</em></span><i data-icon="arrow"></i></button>
-              <button class="sol-tab" type="button" role="tab" data-key="inspect"><small>02</small><span><strong>QD Inspect</strong><em>Inspeções de equipamentos</em></span><i data-icon="arrow"></i></button>
-              <button class="sol-tab" type="button" role="tab" data-key="cleopatra"><small>03</small><span><strong>Cleopatra Enterprise</strong><em>Projetos e paradas</em></span><i data-icon="arrow"></i></button>
-              <button class="sol-tab" type="button" role="tab" data-key="qgia"><small>04</small><span><strong>QG IA</strong><em>Ativos com inteligência artificial</em></span><i data-icon="arrow"></i></button>
-              <button class="sol-tab" type="button" role="tab" data-key="engagil"><small>05</small><span><strong>EngAgil</strong><em>Gestão ágil de construção</em></span><i data-icon="arrow"></i></button>
+              <button class="sol-tab" type="button" role="tab" data-key="fiscal"><span><strong>Fiscal 4.0</strong><em>Fiscalização e comissionamento</em></span><i data-icon="arrow"></i></button>
+              <button class="sol-tab" type="button" role="tab" data-key="inspect"><span><strong>QD Inspect</strong><em>Inspeções de equipamentos</em></span><i data-icon="arrow"></i></button>
+              <button class="sol-tab" type="button" role="tab" data-key="cleopatra"><span><strong>Cleopatra Enterprise</strong><em>Projetos e paradas</em></span><i data-icon="arrow"></i></button>
+              <button class="sol-tab" type="button" role="tab" data-key="qgia"><span><strong>QG IA</strong><em>Ativos com inteligência artificial</em></span><i data-icon="arrow"></i></button>
+              <button class="sol-tab" type="button" role="tab" data-key="engagil"><span><strong>EngAgil</strong><em>Gestão ágil de construção</em></span><i data-icon="arrow"></i></button>
             </div>
           </div>
           <div data-reveal="right">
             <div class="device">
               <div class="device__bar">
-                <div class="device__dots"><i></i><i></i><i></i></div>
-                <div class="device__url">app.qualidados.com.br</div>
-                <span class="device__live">AO VIVO</span>
+                
+                <div class="device__url">Fiscal 4.0</div>
+                
               </div>
               <div class="device__screen" role="tabpanel" aria-live="polite"></div>
             </div>
@@ -521,7 +445,7 @@
               </div>
               <a class="btn btn-ghost btn-sm" href="servicos.html#solucoes" data-arrow>Detalhes</a>
             </div>
-            <p class="mono" style="font-size:12.5px;letter-spacing:.14em;color:var(--on-dark-muted);margin-top:18px;text-transform:uppercase">Telas ilustrativas · dados fictícios</p>
+            <p class="note" style="font-size:12.5px;color:var(--on-dark-muted);margin-top:18px;">Telas ilustrativas · dados fictícios</p>
           </div>
         </div>
       </div>
@@ -532,10 +456,10 @@
       <div class="container">
         <div class="qh-hero">
           <div>
-            <span class="eyebrow"><span class="num">06</span> Tecnologia feita em casa</span>
+            <span class="eyebrow">Solução própria</span>
             <div class="qh-brand" data-reveal><img src="assets/img/qhead/qhead-simbolo.webp" alt="" width="512" height="489"><b>QHead</b></div>
-            <h2 class="title" data-split>Do SAP PM ao Primavera P6, <em>em três passos</em>.</h2>
-            <p class="lead" data-reveal>O QHead busca as ordens de manutenção no SAP, interpreta operações, recursos e precedências e entrega tudo no padrão do Oracle Primavera P6. Não substitui nenhum dos dois: conecta.</p>
+            <h2 class="title" data-split>Do SAP PM ao Primavera P6, em três passos.</h2>
+            <p class="lead" data-reveal>O QHead busca as ordens de manutenção no SAP, interpreta operações, recursos e precedências e entrega tudo no padrão do Oracle Primavera P6.</p>
           </div>
           <div class="qh-flow" data-reveal="scale" role="img" aria-label="As ordens saem do SAP PM, passam pelo QHead e chegam ao Primavera P6 como atividades, vínculos e recursos">
             <div class="qh-node"><small>Origem</small><strong>SAP PM</strong><span>Ordens</span><span>Operações</span><span>Relações</span></div>
@@ -555,7 +479,7 @@
             </div>
           </div>
           <figure class="qh-figure" data-reveal="right">
-            <div class="device"><div class="device__bar"><div class="device__dots"><i></i><i></i><i></i></div><div class="device__url">QHead 2.0 · Exportação SAP · P6</div></div>
+            <div class="device"><div class="device__bar"><div class="device__url">QHead 2.0 · Exportação SAP · P6</div></div>
               <div class="qh-screen">
                 <img class="qh-shot is-active" id="qh-shot-1" role="tabpanel" aria-labelledby="qh-tab-1" src="assets/img/qhead/passo-1.webp" alt="Tela do QHead no passo 1: lista de ordens coladas e painel de execução aguardando início" width="1516" height="852" loading="lazy">
                 <img class="qh-shot" id="qh-shot-2" role="tabpanel" aria-labelledby="qh-tab-2" src="assets/img/qhead/passo-2.webp" alt="Tela do QHead no passo 2: execução em 52%, lendo as relações de precedência de cada ordem" width="1516" height="852" loading="lazy">
@@ -583,7 +507,7 @@
 
         <div class="qh-end" data-reveal>
           <blockquote>A inovação começa quando transformamos uma dificuldade do dia a dia em uma oportunidade de melhoria.</blockquote>
-          <a class="btn btn-gold" href="contato.html" data-magnetic data-arrow>Quero conhecer o QHead</a>
+          <a class="btn btn-gold" href="contato.html" data-arrow>Quero conhecer o QHead</a>
         </div>
       </div>
     </section>
@@ -593,8 +517,8 @@
       <div class="timeline-pin">
         <div class="container timeline-head">
           <div>
-            <span class="eyebrow"><span class="num">07</span> Nossa história</span>
-            <h2 class="title" style="margin-top:22px" data-split>Três décadas de <em>engenharia com tecnologia</em>.</h2>
+            <span class="eyebrow">Nossa história</span>
+            <h2 class="title" style="margin-top:22px" data-split>Nossa história, de 1993 até aqui.</h2>
           </div>
           <span class="timeline-hint"><i data-icon="arrow"></i>Role para avançar no tempo</span>
         </div>
@@ -610,10 +534,10 @@
             <article class="tl-item"><div class="tl-year">2014</div><div class="tl-dot"></div><h3>Entre as maiores</h3><p>Em 2014 e 2015, entre as 15 maiores empresas de projetos e consultoria do país.</p></article>
             <article class="tl-item"><div class="tl-year">2020</div><div class="tl-dot"></div><h3>Governança corporativa</h3><p>Implantação do Programa de Governança Corporativa, com Conselho de Administração e comitês.</p></article>
             <article class="tl-item"><div class="tl-year">2022</div><div class="tl-dot"></div><h3>Great Place To Work</h3><p>Certificação GPTW, reconhecendo uma cultura de confiança, alto desempenho e inovação.</p><span class="tl-tag">GPTW</span></article>
-            <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>30 anos</h3><p>Três décadas de história, com a inovação no DNA.</p></article>
+            <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>30 anos</h3><p>A empresa completa três décadas de atividade.</p></article>
             <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>Acelen · Mataripe</h3><p>Início da gestão de paradas, rotina e projetos da Refinaria de Mataripe, a antiga RLAM.</p><span class="tl-tag">São Francisco do Conde · BA</span></article>
             <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>QHead 2.0</h3><p>A solução própria que leva as ordens do SAP PM para o Primavera P6 chega à versão 2.0, com 22 planejadores certificados.</p><span class="tl-tag">Tecnologia própria</span></article>
-            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>Grupo GPS</h3><p>Em novembro, o Grupo GPS, também nascido em Salvador, conclui a compra de 80% da Qualidados. Um novo capítulo começa.</p><span class="tl-tag">Novo capítulo</span></article>
+            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>Grupo GPS</h3><p>Em novembro, o Grupo GPS, também nascido em Salvador, conclui a compra de 80% da Qualidados.</p><span class="tl-tag">Grupo GPS</span></article>
             <div class="tl-end" aria-hidden="true"></div>
           </div>
         </div>
@@ -625,10 +549,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">08</span> Cultura</span>
-            <h2 class="title" data-split>Fazer o bem, <em>bem feito</em>.</h2>
+            <span class="eyebrow">Cultura</span>
+            <h2 class="title" data-split>Fazer o bem, bem feito.</h2>
           </div>
-          <p class="lead" data-reveal>Nossa cultura orienta cada projeto, do cuidado com as pessoas à excelência técnica entregue em campo.</p>
+          <p class="lead" data-reveal>O propósito, a crença e os seis valores que orientam o nosso trabalho.</p>
         </div>
 
         <div class="purpose">
@@ -637,18 +561,18 @@
             <blockquote style="margin-top:18px">“Conectar pessoas e impulsionar a <em>transformação sustentável</em> das empresas, com engenharia colaborativa e inovação de valor.”</blockquote>
           </div>
           <div class="purpose-cards">
-            <div class="p-card" data-reveal><span class="ico-wrap"><i data-icon="heart"></i></span><div><h4>Crença</h4><p>Fazer o bem: cuidar bem, querer bem, fazer bem feito, servir bem, resolver bem.</p></div></div>
-            <div class="p-card" data-reveal><span class="ico-wrap"><i data-icon="target"></i></span><div><h4>Visão 2028</h4><p>Navegar em oceanos azuis: um ecossistema de pessoas de conhecimento, empresas e negócios sinérgicos, com soluções inovadoras e impacto positivo.</p></div></div>
+            <div class="p-card" data-reveal><div><h4>Crença</h4><p>Fazer o bem: cuidar bem, querer bem, fazer bem feito, servir bem, resolver bem.</p></div></div>
+            <div class="p-card" data-reveal><div><h4>Visão 2028</h4><p>Navegar em oceanos azuis: um ecossistema de pessoas de conhecimento, empresas e negócios sinérgicos, com soluções inovadoras e impacto positivo.</p></div></div>
           </div>
         </div>
 
         <div class="values" data-reveal>
-          <article class="value"><span class="value__num">01</span><i data-icon="shield" class="value__icon"></i><h3>Integridade</h3><div class="motto">Fazer o certo é inegociável.</div><p>Ética, honestidade, conformidade e transparência em todas as relações.</p></article>
-          <article class="value"><span class="value__num">02</span><i data-icon="zap" class="value__icon"></i><h3>Inovação</h3><div class="motto">Inovar é o caminho para a perenidade.</div><p>Criatividade, aprendizagem contínua e conexão de ideias.</p></article>
-          <article class="value"><span class="value__num">03</span><i data-icon="flag" class="value__icon"></i><h3>Comprometimento</h3><div class="motto">Sentimento de dono com foco no cliente.</div><p>Postura consultiva e integração estratégica com cada cliente.</p></article>
-          <article class="value"><span class="value__num">04</span><i data-icon="star" class="value__icon"></i><h3>Excelência</h3><div class="motto">Fazer sempre bem feito.</div><p>Superação contínua para encantar o cliente.</p></article>
-          <article class="value"><span class="value__num">05</span><i data-icon="smile" class="value__icon"></i><h3>Gentileza</h3><div class="motto">Promover boas relações.</div><p>Clareza, empatia e um ambiente de acolhimento.</p></article>
-          <article class="value"><span class="value__num">06</span><i data-icon="heart" class="value__icon"></i><h3>Valorização da Vida</h3><div class="motto">Prezar pela plenitude da vida.</div><p>Segurança, saúde e sustentabilidade ambiental em primeiro lugar.</p></article>
+          <article class="value"><h3>Integridade</h3><div class="motto">Fazer o certo é inegociável.</div><p>Ética, honestidade, conformidade e transparência em todas as relações.</p></article>
+          <article class="value"><h3>Inovação</h3><div class="motto">Inovar é o caminho para a perenidade.</div><p>Criatividade, aprendizagem contínua e conexão de ideias.</p></article>
+          <article class="value"><h3>Comprometimento</h3><div class="motto">Sentimento de dono com foco no cliente.</div><p>Postura consultiva e integração estratégica com cada cliente.</p></article>
+          <article class="value"><h3>Excelência</h3><div class="motto">Fazer sempre bem feito.</div><p>Superação contínua para encantar o cliente.</p></article>
+          <article class="value"><h3>Gentileza</h3><div class="motto">Promover boas relações.</div><p>Clareza, empatia e um ambiente de acolhimento.</p></article>
+          <article class="value"><h3>Valorização da Vida</h3><div class="motto">Prezar pela plenitude da vida.</div><p>Segurança, saúde e sustentabilidade ambiental em primeiro lugar.</p></article>
         </div>
       </div>
     </section>
@@ -662,13 +586,13 @@
             <div class="map-legend"><span><i class="sec"></i>Matriz</span><span><i></i>Escritórios</span></div>
           </div>
           <div>
-            <span class="eyebrow"><span class="num">09</span> Presença nacional</span>
-            <h2 class="title" style="margin:22px 0 24px" data-split>Onshore e offshore, <em>em todo o Brasil</em>.</h2>
-            <p class="lead" data-reveal>Capilaridade nacional e uma equipe multidisciplinar de engenheiros, técnicos, analistas e consultores para acompanhar cada cliente onde a operação estiver.</p>
+            <span class="eyebrow">Presença nacional</span>
+            <h2 class="title" style="margin:22px 0 24px" data-split>Três escritórios, operações em todo o Brasil.</h2>
+            <p class="lead" data-reveal>Engenheiros, técnicos, analistas e consultores acompanham cada cliente no local da operação, onshore ou offshore.</p>
             <div class="offices">
-              <div class="office is-active" data-office="0" tabindex="0" data-reveal><span class="office__code">SSA</span><div><h4>Salvador <small>Matriz</small></h4><p>Av. Oceânica, 3638, sala 401 — Rio Vermelho · CEP 41950-000</p></div><i data-icon="pin"></i></div>
-              <div class="office" data-office="1" tabindex="0" data-reveal><span class="office__code">RIO</span><div><h4>Rio de Janeiro</h4><p>Av. Almirante Barroso, 63, sala 2214 — Centro · CEP 20031-913</p></div><i data-icon="pin"></i></div>
-              <div class="office" data-office="2" tabindex="0" data-reveal><span class="office__code">UBA</span><div><h4>Uberaba · MG</h4><p>Rua Monte Alegre, 280, sala 03 — São Benedito · CEP 38020-380</p></div><i data-icon="pin"></i></div>
+              <div class="office is-active" data-office="0" tabindex="0" data-reveal><div><h4>Salvador <small>Matriz</small></h4><p>Av. Oceânica, 3638, sala 401, Rio Vermelho · CEP 41950-000</p></div><i data-icon="pin"></i></div>
+              <div class="office" data-office="1" tabindex="0" data-reveal><div><h4>Rio de Janeiro</h4><p>Av. Almirante Barroso, 63, sala 2214, Centro · CEP 20031-913</p></div><i data-icon="pin"></i></div>
+              <div class="office" data-office="2" tabindex="0" data-reveal><div><h4>Uberaba · MG</h4><p>Rua Monte Alegre, 280, sala 03, São Benedito · CEP 38020-380</p></div><i data-icon="pin"></i></div>
             </div>
           </div>
         </div>
@@ -678,17 +602,17 @@
     <!-- ============================== CERTIFICAÇÕES ============================== -->
     <section class="section section--tight" id="credibilidade">
       <div class="container">
-        <div class="section-head section-head--center">
-          <span class="eyebrow"><span class="num">10</span> Credibilidade</span>
-          <h2 class="title" data-split>Credibilidade e <em>confiança</em>, certificadas.</h2>
+        <div class="section-head">
+          <span class="eyebrow">Credibilidade</span>
+          <h2 class="title" data-split>Certificações e compromissos.</h2>
         </div>
         <div class="certs">
-          <div class="cert" data-reveal="scale"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor"/><g class="rot"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></g></svg><div><i data-icon="award" class="cert__ico"></i><b>ISO 9001</b><small>Gestão da qualidade</small></div></div>
-          <div class="cert" data-reveal="scale"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor"/><g class="rot"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></g></svg><div><i data-icon="leaf" class="cert__ico"></i><b>ISO 14001</b><small>Gestão ambiental</small></div></div>
-          <div class="cert" data-reveal="scale"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor"/><g class="rot"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></g></svg><div><i data-icon="hardhat" class="cert__ico"></i><b>ISO 45001</b><small>Saúde e segurança</small></div></div>
-          <div class="cert" data-reveal="scale"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor"/><g class="rot"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></g></svg><div><i data-icon="users" class="cert__ico"></i><b>GPTW</b><small>Great Place To Work</small></div></div>
-          <div class="cert" data-reveal="scale"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor"/><g class="rot"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></g></svg><div><i data-icon="globe" class="cert__ico"></i><b>Pacto Global</b><small>Signatária · ONU</small></div></div>
-          <div class="cert" data-reveal="scale"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor"/><g class="rot"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="2 7"/></g></svg><div><i data-icon="heart" class="cert__ico"></i><b>Pacto pela Mulher</b><small>Selo · Salvador</small></div></div>
+          <div class="cert" data-reveal="scale"><div><b>ISO 9001</b><small>Gestão da qualidade</small></div></div>
+          <div class="cert" data-reveal="scale"><div><b>ISO 14001</b><small>Gestão ambiental</small></div></div>
+          <div class="cert" data-reveal="scale"><div><b>ISO 45001</b><small>Saúde e segurança</small></div></div>
+          <div class="cert" data-reveal="scale"><div><b>GPTW</b><small>Great Place To Work</small></div></div>
+          <div class="cert" data-reveal="scale"><div><b>Pacto Global</b><small>Signatária · ONU</small></div></div>
+          <div class="cert" data-reveal="scale"><div><b>Pacto pela Mulher</b><small>Selo · Salvador</small></div></div>
         </div>
       </div>
     </section>
@@ -698,8 +622,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow"><span class="num">11</span> Conteúdo</span>
-            <h2 class="title" data-split>Conhecimento que <em>move a indústria</em>.</h2>
+            <span class="eyebrow">Conteúdo</span>
+            <h2 class="title" data-split>Artigos e notícias.</h2>
           </div>
           <div data-reveal>
             <p class="lead">Artigos técnicos escritos pelos engenheiros da Qualidados sobre gestão, inovação e engenharia.</p>
@@ -731,11 +655,11 @@
       <div class="container" style="position:relative">
         <div class="cta-people">
           <div>
-            <span class="eyebrow"><span class="num">12</span> Pessoas</span>
-            <h2 class="title" style="margin:22px 0 24px" data-split>Seja um <em>QD</em>.</h2>
+            <span class="eyebrow">Pessoas</span>
+            <h2 class="title" style="margin:22px 0 24px" data-split>Seja um QD.</h2>
             <p class="lead" data-reveal>Engenheiros, técnicos, analistas e consultores com alta qualificação técnica e espírito de inovação, em um ambiente certificado Great Place To Work onde a voz de cada colaborador é ativa.</p>
             <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px" data-reveal>
-              <a class="btn btn-gold" href="https://qualidados.gupy.io/" target="_blank" rel="noopener" data-magnetic data-arrow>Ver vagas abertas</a>
+              <a class="btn btn-gold" href="https://qualidados.gupy.io/" target="_blank" rel="noopener" data-arrow>Ver vagas abertas</a>
               <a class="btn btn-ghost" href="pessoas.html" data-arrow>Vida na Qualidados</a>
             </div>
           </div>
@@ -754,13 +678,13 @@
       <div class="container">
         <div class="contact">
           <div>
-            <span class="eyebrow"><span class="num">13</span> Contato</span>
-            <h2 class="title" style="margin:22px 0 24px" data-split>Vamos falar sobre a sua <em>operação</em>?</h2>
-            <p class="lead" data-reveal>Conte o seu desafio. Um especialista retorna para entender o cenário e propor o melhor caminho.</p>
+            <span class="eyebrow">Contato</span>
+            <h2 class="title" style="margin:22px 0 24px" data-split>Vamos falar sobre a sua operação?</h2>
+            <p class="lead" data-reveal>Conte o que você precisa e um especialista retorna o contato.</p>
             <div class="contact__info" style="margin-top:44px">
               <div class="info-line" data-reveal><span class="ico-wrap"><i data-icon="phone"></i></span><div><small>Telefone</small><a href="tel:+557133392600">+55 71 3339-2600</a></div></div>
               <div class="info-line" data-reveal><span class="ico-wrap"><i data-icon="mail"></i></span><div><small>E-mail</small><a href="mailto:contatoqd@qualidados.com.br">contatoqd@qualidados.com.br</a></div></div>
-              <div class="info-line" data-reveal><span class="ico-wrap"><i data-icon="pin"></i></span><div><small>Matriz</small><p>Av. Oceânica, 3638, sala 401 — Rio Vermelho, Salvador/BA</p></div></div>
+              <div class="info-line" data-reveal><span class="ico-wrap"><i data-icon="pin"></i></span><div><small>Matriz</small><p>Av. Oceânica, 3638, sala 401, Rio Vermelho, Salvador/BA</p></div></div>
             </div>
           </div>
 
@@ -785,7 +709,7 @@
               <label class="consent"><input type="checkbox" name="consent" required> <span>Concordo com o tratamento dos meus dados para retorno deste contato, conforme a <a href="institucional.html#lgpd">política de privacidade e a LGPD</a>.</span></label>
               <div class="form__foot">
                 <span class="form__note">* Campos obrigatórios</span>
-                <button class="btn btn-primary" type="submit" data-magnetic data-arrow>Enviar mensagem</button>
+                <button class="btn btn-primary" type="submit" data-arrow>Enviar mensagem</button>
               </div>
             </div>
             <div class="form__success" role="status">

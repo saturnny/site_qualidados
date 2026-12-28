@@ -163,7 +163,7 @@
     return '' +
       '<div class="kanban">' +
         '<div class="kanban__col" data-col="0"><h5><span>A FAZER</span><span>3</span></h5>' +
-          '<div class="k-card">Montagem de tubulação — Rack 3<small>FRENTE 02 · 120 HH</small></div>' +
+          '<div class="k-card">Montagem de tubulação, Rack 3<small>FRENTE 02 · 120 HH</small></div>' +
           '<div class="k-card" data-mover>Pintura de estruturas<small>FRENTE 05 · 64 HH</small></div>' +
           '<div class="k-card">Instalação de suportes<small>FRENTE 01 · 40 HH</small></div>' +
         "</div>" +

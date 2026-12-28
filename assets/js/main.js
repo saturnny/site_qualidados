@@ -174,45 +174,6 @@
   }
 
   /* ------------------------------------------------------------------
-     Cursor e botões magnéticos
-  ------------------------------------------------------------------ */
-  function initCursor() {
-    if (!fine || reduce) return;
-    var c = d.createElement("div");
-    c.className = "cursor is-hidden";
-    c.innerHTML = '<div class="cursor__ring"></div><div class="cursor__dot"></div>';
-    d.body.appendChild(c);
-    var dot = $(".cursor__dot", c), ring = $(".cursor__ring", c);
-    var mx = -100, my = -100, rx = -100, ry = -100;
-    d.addEventListener("mousemove", function (e) {
-      mx = e.clientX; my = e.clientY;
-      c.classList.remove("is-hidden");
-      dot.style.transform = "translate(" + mx + "px," + my + "px)";
-    }, { passive: true });
-    d.addEventListener("mouseleave", function () { c.classList.add("is-hidden"); });
-    d.addEventListener("mouseover", function (e) {
-      c.classList.toggle("is-hover", !!e.target.closest("a, button, [data-cursor], .spec, .office, input, textarea, select, label"));
-    });
-    (function loop() {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
-      requestAnimationFrame(loop);
-    })();
-  }
-
-  function initMagnetic() {
-    if (!fine || !anim || reduce) return;
-    $$("[data-magnetic]").forEach(function (el) {
-      el.addEventListener("mousemove", function (e) {
-        var r = el.getBoundingClientRect();
-        var x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
-        gsap.to(el, { x: x * 0.22, y: y * 0.3, duration: 0.6, ease: "power3.out" });
-      });
-      el.addEventListener("mouseleave", function () { gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, .4)" }); });
-    });
-  }
-
-  /* ------------------------------------------------------------------
      Split de texto por palavra
   ------------------------------------------------------------------ */
   function splitText(el) {
@@ -352,7 +313,6 @@
     var tl = gsap.timeline({ delay: html.classList.contains("is-arriving") ? 0.5 : 0.05 });
     if (words.length) tl.fromTo(words, wordsFrom(), { yPercent: 0, opacity: 1, duration: reduce ? 1 : 1.4, ease: "expo.out", stagger: reduce ? 0.03 : 0.055 }, 0);
     tl.to("[data-hero]", { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 0.35);
-    tl.fromTo(".hero__hud > *", { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: 0.05 }, 0.6);
   }
 
   function initPreloader(done) {
@@ -442,7 +402,7 @@
   /* ------------------------------------------------------------------
      Console de soluções
   ------------------------------------------------------------------ */
-  var SOL_URL = { fiscal: "fiscal-4.0", inspect: "qd-inspect", cleopatra: "cleopatra-enterprise", qgia: "qg-ia", engagil: "engagil" };
+  var SOL_NAME = { fiscal: "Fiscal 4.0", inspect: "QD Inspect", cleopatra: "Cleopatra Enterprise", qgia: "QG IA", engagil: "EngAgil" };
 
   function initConsole() {
     var root = $("[data-console]");
@@ -471,7 +431,7 @@
       var key = tabs[i].getAttribute("data-key");
       screens.forEach(function (s) { s.classList.toggle("is-active", s.getAttribute("data-screen") === key); });
       infos.forEach(function (n) { n.hidden = n.getAttribute("data-info") !== key; });
-      if (urlEl) urlEl.textContent = "app.qualidados.com.br/" + SOL_URL[key];
+      if (urlEl) urlEl.textContent = SOL_NAME[key];
       stop = window.QDDash.play(screens[i], key);
       var list = $(".console__list", root);
       if (list && list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: "smooth" });
@@ -528,7 +488,7 @@
       items.forEach(function (i) { i.classList.add("is-on"); });
       if (axis) axis.style.transform = "scaleX(1)";
     };
-    if (!anim || reduce) { native(); return; }
+    if (!anim) { native(); return; } // segue a rolagem mesmo com animações reduzidas: quem move é o visitante
     var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
     var mm = gsap.matchMedia();
     mm.add("(min-width: 1025px)", function () {
@@ -540,7 +500,7 @@
         ease: "none",
         scrollTrigger: {
           trigger: sec, start: "top top", end: function () { return "+=" + dist(); },
-          pin: $(".timeline-pin", sec), scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
+          pin: $(".timeline-pin", sec), scrub: reduce ? true : 0.8, invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: function (self) {
             if (axis) axis.style.transform = "scaleX(" + self.progress + ")";
             var lim = window.innerWidth * 0.62;
@@ -1175,7 +1135,6 @@
     var opts = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
     gsap.to(".hero__content", { yPercent: -16, opacity: 0.1, ease: "none", scrollTrigger: opts });
     gsap.to(".hero__canvas", { scale: 1.15, opacity: 0.3, ease: "none", scrollTrigger: opts });
-    gsap.to(".hero__hud", { opacity: 0, ease: "none", scrollTrigger: opts });
   }
 
   /* ------------------------------------------------------------------
@@ -1258,8 +1217,6 @@
     initLenis();
     initHeader();
     initAnchors();
-    initCursor();
-    initMagnetic();
     initSplits();
     initReveals();
     initCounters();

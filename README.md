@@ -32,6 +32,7 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 - GSAP 3.12.5 + ScrollTrigger: animações ligadas ao scroll
 - Lenis 1.1.13: rolagem suave
 - Three.js 0.160, via import map em `index.html`
+- `three-post.min.js`: oclusão ambiente ([N8AO](https://github.com/N8python/n8ao) 2.1.2, CC0) e bloom/passes do Three.js 0.160 (MIT), carregado só no computador; sem ele o tour segue funcionando
 
 As fontes (Poppins, IBM Plex Mono e Sora, esta só no nome QHead) vêm do Google Fonts.
 
