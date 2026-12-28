@@ -104,7 +104,7 @@
       items: [
         { label: "Especialidades", desc: "Paradas, projetos, ativos e consultoria", href: "servicos.html#especialidades", icon: "wrench" },
         { label: "Soluções", desc: "Plataformas digitais para a indústria", href: "servicos.html#solucoes", icon: "cpu" },
-        { label: "QHead", desc: "Do SAP PM ao Primavera P6", href: "index.html#qhead", icon: "zap" },
+        { label: "QHead", desc: "SAP PM e Primavera P6, ida e volta", href: "index.html#qhead", icon: "zap" },
         { label: "Gerenciamento de Paradas", desc: "Pioneirismo e 30 anos de know-how", href: "servicos.html#paradas", icon: "gear" },
         { label: "Gestão de Ativos", desc: "Confiabilidade e manutenção (ISO 55)", href: "servicos.html#ativos", icon: "pulse" }
       ]

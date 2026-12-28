@@ -453,36 +453,52 @@
           <div>
             <span class="eyebrow">Solução própria</span>
             <div class="qh-brand" data-reveal><img src="assets/img/qhead/qhead-simbolo.webp" alt="" width="512" height="489"><b>QHead</b></div>
-            <h2 class="title" data-split>Do SAP PM ao Primavera P6, em três passos.</h2>
-            <p class="lead" data-reveal>O QHead busca as ordens de manutenção no SAP, interpreta operações, recursos e precedências e entrega tudo no padrão do Oracle Primavera P6.</p>
+            <h2 class="title" data-split>Do SAP ao P6, e de volta.</h2>
+            <p class="lead" data-reveal>O QHead 2.2 leva as ordens de manutenção do SAP direto para o Primavera P6 e, depois do nivelamento, grava as datas programadas de volta no SAP.</p>
           </div>
-          <div class="qh-flow" data-reveal="scale" role="img" aria-label="As ordens saem do SAP PM, passam pelo QHead e chegam ao Primavera P6 como atividades, vínculos e recursos">
-            <div class="qh-node"><small>Origem</small><strong>SAP PM</strong><span>Ordens</span><span>Operações</span><span>Relações</span></div>
+          <div class="qh-flow" data-reveal="scale" role="img" aria-label="As ordens saem do SAP PM, passam pelo QHead e chegam ao Primavera P6 como atividades, ligações e recursos. Depois do nivelamento, as datas programadas voltam ao SAP">
+            <div class="qh-node"><strong>SAP PM</strong><span>Ordens</span><span>Operações</span><span>Precedências</span></div>
             <div class="qh-wire" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="qh-core" aria-hidden="true"><img src="assets/img/qhead/qhead-simbolo.webp" alt="" width="512" height="489"></div>
             <div class="qh-wire" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="qh-node"><small>Destino</small><strong>Primavera P6</strong><span>TASK</span><span>TASKPRED</span><span>TASKRSRC</span></div>
+            <div class="qh-node"><strong>Primavera P6</strong><span>Atividades</span><span>Ligações</span><span>Recursos</span></div>
+            <div class="qh-back" aria-hidden="true"><span>Datas programadas de volta ao SAP</span></div>
           </div>
         </div>
 
         <div class="qh-demo" data-qhead>
           <div data-reveal="left">
             <div class="qh-steps" role="tablist" aria-label="Como o QHead funciona">
-              <button class="qh-step is-active" type="button" role="tab" id="qh-tab-1" aria-controls="qh-shot-1" aria-selected="true"><small>1</small><span><strong>Cole as ordens</strong><em>Direto de uma coluna do Excel. O QHead avisa se alguma ordem estiver repetida.</em></span></button>
-              <button class="qh-step" type="button" role="tab" id="qh-tab-2" aria-controls="qh-shot-2" aria-selected="false"><small>2</small><span><strong>Execute e acompanhe</strong><em>O robô percorre o SAP ordem por ordem, com percentual, status e registro na tela em tempo real.</em></span></button>
-              <button class="qh-step" type="button" role="tab" id="qh-tab-3" aria-controls="qh-shot-3" aria-selected="false"><small>3</small><span><strong>Confira e exporte</strong><em>Prévia das abas TASK, TASKPRED e TASKRSRC e um .xlsx pronto para importar no Primavera P6.</em></span></button>
+              <button class="qh-step is-active" type="button" role="tab" id="qh-tab-1" aria-controls="qh-shot-1" aria-selected="true"><small>1</small><span><strong>Cole as ordens</strong><em>Direto de uma coluna do Excel. O QHead avisa se alguma estiver repetida.</em></span></button>
+              <button class="qh-step" type="button" role="tab" id="qh-tab-2" aria-controls="qh-shot-2" aria-selected="false"><small>2</small><span><strong>Deixe o robô percorrer o SAP</strong><em>Ele coleta operações, recursos e precedências das ordens liberadas, com status na tela.</em></span></button>
+              <button class="qh-step" type="button" role="tab" id="qh-tab-3" aria-controls="qh-shot-3" aria-selected="false"><small>3</small><span><strong>Escolha o que levar</strong><em>Desmarque uma operação e as ligações se refazem sozinhas, como no Dissolver do P6.</em></span></button>
+              <button class="qh-step" type="button" role="tab" id="qh-tab-4" aria-controls="qh-shot-4" aria-selected="false"><small>4</small><span><strong>Envie direto ao P6</strong><em>Pela API oficial, em projeto novo, existente ou da semana S+1, com prévia antes de gravar. Se preferir, exporte em .xlsx.</em></span></button>
+              <button class="qh-step" type="button" role="tab" id="qh-tab-5" aria-controls="qh-shot-5" aria-selected="false"><small>5</small><span><strong>Devolva as datas ao SAP</strong><em>A partir da exportação do P6, o QHead confere o status de cada operação e grava as datas e horas programadas.</em></span></button>
             </div>
           </div>
           <figure class="qh-figure" data-reveal="right">
-            <div class="device"><div class="device__bar"><div class="device__url">QHead 2.0 · Exportação SAP · P6</div></div>
+            <div class="device"><div class="device__bar"><div class="device__url">QHead 2.2 · Conexão SAP e P6</div></div>
               <div class="qh-screen">
-                <img class="qh-shot is-active" id="qh-shot-1" role="tabpanel" aria-labelledby="qh-tab-1" src="assets/img/qhead/passo-1.webp" alt="Tela do QHead no passo 1: lista de ordens coladas e painel de execução aguardando início" width="1516" height="852" loading="lazy">
-                <img class="qh-shot" id="qh-shot-2" role="tabpanel" aria-labelledby="qh-tab-2" src="assets/img/qhead/passo-2.webp" alt="Tela do QHead no passo 2: execução em 52%, lendo as relações de precedência de cada ordem" width="1516" height="852" loading="lazy">
-                <img class="qh-shot" id="qh-shot-3" role="tabpanel" aria-labelledby="qh-tab-3" src="assets/img/qhead/passo-3.webp" alt="Tela do QHead no passo 3: resultado com 14 ordens, 52 atividades, 38 ligações e prévia do template P6" width="1516" height="852" loading="lazy">
+                <img class="qh-shot is-active" id="qh-shot-1" role="tabpanel" aria-labelledby="qh-tab-1" src="assets/img/qhead/v22-1.webp" alt="Tela do QHead 2.2: lista de 14 ordens coladas e painel de execução aguardando início" width="1516" height="852" loading="lazy">
+                <img class="qh-shot" id="qh-shot-2" role="tabpanel" aria-labelledby="qh-tab-2" src="assets/img/qhead/v22-2.webp" alt="Tela do QHead 2.2: execução em 100%, com os dados das 14 ordens extraídos" width="1516" height="852" loading="lazy">
+                <img class="qh-shot" id="qh-shot-3" role="tabpanel" aria-labelledby="qh-tab-3" src="assets/img/qhead/v22-3.webp" alt="Tela do QHead 2.2: resultado com 47 de 49 operações marcadas para levar e prévia das abas do P6" width="1516" height="852" loading="lazy">
+                <img class="qh-shot" id="qh-shot-4" role="tabpanel" aria-labelledby="qh-tab-4" src="assets/img/qhead/v22-4.webp" alt="Tela do QHead 2.2: prévia do envio ao Primavera P6, com 47 atividades e 33 ligações novas" width="1516" height="852" loading="lazy">
+                <img class="qh-shot" id="qh-shot-5" role="tabpanel" aria-labelledby="qh-tab-5" src="assets/img/qhead/v22-5.webp" alt="Tela do QHead 2.2: retorno do P6 ao SAP, com 41 operações gravadas e 6 não alteradas" width="1516" height="852" loading="lazy">
               </div>
             </div>
-            <figcaption>Telas do QHead 2.0 com dados ilustrativos</figcaption>
+            <figcaption>Telas do QHead 2.2 com dados ilustrativos</figcaption>
           </figure>
+        </div>
+
+        <div class="qh-video" data-reveal>
+          <div>
+            <h3>Veja o ciclo completo</h3>
+            <p>Quatro minutos, com narração e legenda: das ordens coladas às datas gravadas de volta no SAP.</p>
+          </div>
+          <video controls playsinline preload="none" poster="assets/img/qhead/v22-video.webp" width="1280" height="720" aria-label="Vídeo de apresentação do QHead 2.2">
+            <source src="assets/video/qhead-2-2.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/qhead-2-2.vtt" srclang="pt-BR" label="Português" default>
+          </video>
         </div>
 
         <div class="qh-grid">
@@ -493,9 +509,9 @@
             <p>Estimativa da equipe para um ciclo de programação em cenário ideal, com o conjunto P6, QHead, processo e equipe treinada. Não é medição auditada.</p>
           </div>
           <ul class="qh-list" data-reveal>
-            <li><i data-icon="shield"></i><div><strong>Só consulta</strong><span>Lê o SAP em telas de exibição e não altera nenhuma ordem.</span></div></li>
-            <li><i data-icon="lock"></i><div><strong>Sem guardar senha</strong><span>Usa a sessão que o planejador já abriu e roda na própria máquina.</span></div></li>
-            <li><i data-icon="gantt"></i><div><strong>Vínculos completos</strong><span>Relações FI, II, FF e IF, com defasagem, prontas para a rede do P6.</span></div></li>
+            <li><i data-icon="shield"></i><div><strong>Nada se perde no P6</strong><span>O QHead não apaga nem duplica. Atividade já iniciada fica como está.</span></div></li>
+            <li><i data-icon="lock"></i><div><strong>Senha fora do arquivo</strong><span>A senha do P6 não é gravada. No SAP, ele usa a sessão que o planejador já abriu.</span></div></li>
+            <li><i data-icon="gantt"></i><div><strong>Ordem encerrada fica de fora</strong><span>Na volta ao SAP, ela é pulada, e cada linha mostra o que foi gravado.</span></div></li>
             <li><i data-icon="graduation"></i><div><strong>Time treinado</strong><span>22 planejadores certificados em três turmas, em outubro de 2026.</span></div></li>
           </ul>
         </div>
@@ -531,7 +547,7 @@
             <article class="tl-item"><div class="tl-year">2022</div><div class="tl-dot"></div><h3>Great Place To Work</h3><p>Certificação GPTW, reconhecendo uma cultura de confiança, alto desempenho e inovação.</p><span class="tl-tag">GPTW</span></article>
             <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>30 anos</h3><p>A empresa completa três décadas de atividade.</p></article>
             <article class="tl-item"><div class="tl-year">2023</div><div class="tl-dot"></div><h3>Acelen · Mataripe</h3><p>Início da gestão de paradas, rotina e projetos da Refinaria de Mataripe, a antiga RLAM.</p><span class="tl-tag">São Francisco do Conde · BA</span></article>
-            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>QHead 2.0</h3><p>A solução própria que leva as ordens do SAP PM para o Primavera P6 chega à versão 2.0, com 22 planejadores certificados.</p><span class="tl-tag">Tecnologia própria</span></article>
+            <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>QHead 2.2</h3><p>A solução própria passa a ligar o SAP PM ao Primavera P6 nos dois sentidos, com 22 planejadores certificados.</p><span class="tl-tag">Tecnologia própria</span></article>
             <article class="tl-item"><div class="tl-year">2026</div><div class="tl-dot"></div><h3>Grupo GPS</h3><p>Em novembro, o Grupo GPS, também nascido em Salvador, conclui a compra de 80% da Qualidados.</p><span class="tl-tag">Grupo GPS</span></article>
             <div class="tl-end" aria-hidden="true"></div>
           </div>

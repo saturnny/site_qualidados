@@ -23,6 +23,7 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 | `assets/js/drone.js` | Missão drone: sede e locais de contratos em 3D (Three.js), com três pontos de interesse por destino (`POIS`, na mesma ordem dos botões `data-poi` do `index.html`), resolução adaptativa e sombras calculadas só ao trocar de destino |
 | `assets/js/dashboards.js` | Telas ilustrativas das soluções digitais |
 | `assets/img/` | Logos oficiais, imagem de compartilhamento (`og.jpg`) e telas do QHead (`qhead/`) |
+| `assets/video/` | Vídeo do QHead 2.2 (versão curta, sem telas do P6 real nem dados de acesso) e legenda |
 | `assets/vendor/` | Bibliotecas hospedadas no próprio site |
 | `404.html`, `robots.txt`, `vercel.json`, `.vercelignore` | Publicação |
 | `comparativo-sede-3d.html` | Página interna de comparação; fica fora da publicação |

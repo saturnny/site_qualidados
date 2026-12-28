@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00.800 --> 00:03.400
+Este é o QHead, versão 2.2:
+
+00:03.900 --> 00:09.600
+um conector bidirecional entre o SAP PM e o Primavera P6. Ele leva as ordens para o P6
+
+00:09.600 --> 00:17.100
+e, depois do nivelamento, devolve ao SAP as datas programadas. Um ciclo fechado, sem retrabalho.
+
+00:19.300 --> 00:22.800
+Nesta versão, o conector reúne quatro grandes recursos.
+
+00:23.300 --> 00:26.900
+Primeiro: conexão direta com o P6.
+
+00:27.100 --> 00:31.000
+Segundo: os projetos da semana S+1.
+
+00:31.400 --> 00:35.500
+Terceiro: a escolha das operações que vão para o P6.
+
+00:35.800 --> 00:40.600
+E, quarto, a novidade: a devolutiva das datas programadas para o SAP.
+
+00:42.600 --> 00:48.800
+Passo 1: cole as ordens na grade, uma por linha. Pode copiar direto de uma coluna do Excel.
+
+00:49.200 --> 00:52.700
+Logo abaixo, aparece o total de ordens informadas.
+
+00:54.500 --> 00:57.200
+No passo 2, clique em Executar integração.
+
+00:57.600 --> 01:01.600
+O robô percorre o SAP sozinho e mostra o status de cada ordem.
+
+01:01.900 --> 01:04.600
+Só as ordens liberadas são coletadas.
+
+01:04.900 --> 01:08.400
+Quando chegar a 100%, a integração está concluída.
+
+01:10.100 --> 01:17.700
+Passo 3: aparece o resultado. Total de ordens, atividades, ligações, recursos e horas pendentes.
+
+01:18.000 --> 01:21.300
+Logo abaixo, você confere a prévia das três abas.
+
+01:22.900 --> 01:27.400
+Na coluna Levar, clique no quadradinho da operação que você não quer levar.
+
+01:27.800 --> 01:33.100
+Ela fica riscada, mas continua na lista. Clicando de novo, ela volta.
+
+01:34.900 --> 01:36.400
+E as ligações?
+
+01:36.600 --> 01:42.600
+Se a operação A liga na B e a B liga na C, quando você tira B, o QHead liga A direto na C.
+
+01:42.800 --> 01:49.600
+É igual ao comando Dissolver do P6. A ligação mantém o tipo e os atrasos são somados.
+
+01:51.300 --> 01:54.400
+Antes de gravar, o QHead mostra uma prévia:
+
+01:54.700 --> 02:01.000
+quantas atividades são novas, quantas serão atualizadas e quantas ligações e alocações vão entrar.
+
+02:01.400 --> 02:05.400
+Se estiver tudo certo, clique em Enviar para o P6 e confirme.
+
+02:07.200 --> 02:13.500
+A barra enche e o registro mostra cada etapa. No final, aparece a mensagem de envio concluído.
+
+02:15.300 --> 02:20.900
+Fique tranquilo com a governança do conector. O QHead nunca apaga nada no P6.
+
+02:20.900 --> 02:24.800
+As atividades que já começaram ficam como estão.
+
+02:25.100 --> 02:29.000
+Nada é duplicado, e a integridade entre os sistemas é mantida.
+
+02:29.300 --> 02:34.200
+E, se a conexão cair no meio, é só analisar de novo que ele envia só o que faltou.
+
+02:35.900 --> 02:39.800
+Agora, o caminho de volta: a devolutiva para o SAP.
+
+02:40.400 --> 02:43.500
+Na tela inicial, clique em Retorno P6 → SAP.
+
+02:45.300 --> 02:49.300
+O QHead lê a aba TASK de cada arquivo e monta a grade
+
+02:49.300 --> 02:53.500
+com a data e a hora de início e de fim separadas, do jeito que o SAP precisa.
+
+02:55.200 --> 03:01.800
+Clique em Consultar SAP. O conector consulta o SAP sozinho e traz o status de cada operação.
+
+03:02.100 --> 03:07.900
+As que não voltaram do SAP, como as confirmadas, aparecem em dourado, como VERIFICAR-OPER.
+
+03:08.200 --> 03:10.600
+E quem decide o que fica é você.
+
+03:12.200 --> 03:15.200
+Agora, clique em Enviar ao SAP e confirme.
+
+03:15.800 --> 03:22.800
+O robô grava no SAP as datas e as horas programadas, as restrições e o status de alinhada, e salva cada ordem.
+
+03:23.100 --> 03:29.800
+As ordens encerradas são puladas, em roxo, e as que estão em uso por outra pessoa ficam em vermelho.
+
+03:31.600 --> 03:38.800
+Cada linha mostra o que foi feito na operação. A primeira linha de cada ordem mostra a mensagem de gravação do SAP.
+
+03:39.100 --> 03:42.700
+No final, você pode exportar esse resultado para o Excel.
+
+03:44.400 --> 03:49.500
+QHead: o conector bidirecional entre o SAP e o Primavera P6.
+
+03:49.800 --> 03:55.300
+Ciclo fechado, dados íntegros e as datas programadas de volta no SAP, sem retrabalho.
+
+03:55.600 --> 04:01.400
+Idealizado e desenvolvido por Uelton Bispo, André Mota, Evandro Cardoso e Paulo Gonzaga.
+
