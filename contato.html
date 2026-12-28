@@ -7,9 +7,8 @@
   <meta name="description" content="Fale com a Qualidados: +55 71 3339-2600 · contatoqd@qualidados.com.br. Escritórios em Salvador, Rio de Janeiro e Uberaba.">
   <meta name="theme-color" content="#0E0406">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -31,18 +30,8 @@
 
   <main id="main">
     <section class="page-hero on-dark" style="min-height:60vh">
-            <div class="page-hero__art" aria-hidden="true">
-        <svg data-draw viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1">
-          <circle cx="300" cy="300" r="60" opacity=".85"/>
-          <circle cx="300" cy="300" r="120" opacity=".6"/>
-          <circle cx="300" cy="300" r="180" stroke-dasharray="4 8" opacity=".45"/>
-          <circle cx="300" cy="300" r="240" opacity=".3"/>
-          <path d="M300 40v520M40 300h520" opacity=".25"/>
-          <path d="M300 300L470 130" opacity=".7"/>
-          <path d="M300 250c-28 0-50 22-50 50 0 38 50 90 50 90s50-52 50-90c0-28-22-50-50-50z" opacity=".9"/>
-          <circle cx="470" cy="130" r="6" opacity=".9"/>
-        </svg>
-      </div>
+      <img class="page-hero__img" src="assets/img/cenas/topo-contato.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <span class="page-hero__cap">Cena ilustrativa</span>
       <div class="container">
         <nav class="breadcrumb" aria-label="Você está em" data-hero><a href="index.html">Início</a><span>/</span><span>Contato</span></nav>
         <h1 class="display" data-split="hero">Vamos conversar</h1>

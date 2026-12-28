@@ -15,9 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Sora:wght@800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -163,7 +162,7 @@
 
     <!-- ============================== SEDE · MISSÃO DRONE ============================== -->
     <section class="drone on-dark" id="sede" data-drone aria-label="Missão drone: a sede da Qualidados e os locais de contratos">
-      <div class="drone__stage"><div class="drone__fallback" aria-hidden="true"></div></div>
+      <div class="drone__stage"><img class="drone__poster" src="assets/img/cenas/tour-1.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-drone-poster></div>
       <div class="drone__shade" aria-hidden="true"></div>
 
       <div class="drone__hud">
@@ -341,8 +340,7 @@
 
         <div class="spec-panels" data-spec-group data-reveal>
           <article class="spec is-active" tabindex="0" aria-expanded="true">
-            
-            
+            <img class="spec__img" src="assets/img/cenas/esp-paradas.webp" alt="" width="900" height="606" loading="lazy" decoding="async">
             <span class="spec__vtitle" aria-hidden="true">Paradas de Manutenção</span>
             <div class="spec__body">
               <h3>Gerenciamento de Paradas de Manutenção</h3>
@@ -352,8 +350,7 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            
-            
+            <img class="spec__img" src="assets/img/cenas/esp-projetos.webp" alt="" width="900" height="606" loading="lazy" decoding="async">
             <span class="spec__vtitle" aria-hidden="true">Gerenciamento de Projetos</span>
             <div class="spec__body">
               <h3>Gerenciamento de Projetos</h3>
@@ -363,8 +360,7 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            
-            
+            <img class="spec__img" src="assets/img/cenas/esp-ativos.webp" alt="" width="900" height="606" loading="lazy" decoding="async">
             <span class="spec__vtitle" aria-hidden="true">Gestão de Ativos</span>
             <div class="spec__body">
               <h3>Gestão de Ativos, Confiabilidade e Manutenção</h3>
@@ -374,8 +370,7 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            
-            
+            <img class="spec__img" src="assets/img/cenas/esp-consultoria.webp" alt="" width="900" height="606" loading="lazy" decoding="async">
             <span class="spec__vtitle" aria-hidden="true">Consultoria</span>
             <div class="spec__body">
               <h3>Consultoria em Engenharia</h3>
@@ -385,8 +380,7 @@
             </div>
           </article>
           <article class="spec" tabindex="0" aria-expanded="false">
-            
-            
+            <img class="spec__img" src="assets/img/cenas/esp-tecnologia.webp" alt="" width="900" height="606" loading="lazy" decoding="async">
             <span class="spec__vtitle" aria-hidden="true">Soluções Tecnológicas</span>
             <div class="spec__body">
               <h3>Desenvolvimento de Soluções Tecnológicas</h3>
@@ -466,28 +460,25 @@
           </div>
         </div>
 
-        <div class="qh-demo" data-qhead>
-          <div data-reveal="left">
-            <div class="qh-steps" role="tablist" aria-label="Como o QHead funciona">
-              <button class="qh-step is-active" type="button" role="tab" id="qh-tab-1" aria-controls="qh-shot-1" aria-selected="true"><small>1</small><span><strong>Cole as ordens</strong><em>Direto de uma coluna do Excel. O QHead avisa se alguma estiver repetida.</em></span></button>
-              <button class="qh-step" type="button" role="tab" id="qh-tab-2" aria-controls="qh-shot-2" aria-selected="false"><small>2</small><span><strong>Deixe o robô percorrer o SAP</strong><em>Ele coleta operações, recursos e precedências das ordens liberadas, com status na tela.</em></span></button>
-              <button class="qh-step" type="button" role="tab" id="qh-tab-3" aria-controls="qh-shot-3" aria-selected="false"><small>3</small><span><strong>Escolha o que levar</strong><em>Desmarque uma operação e as ligações se refazem sozinhas, como no Dissolver do P6.</em></span></button>
-              <button class="qh-step" type="button" role="tab" id="qh-tab-4" aria-controls="qh-shot-4" aria-selected="false"><small>4</small><span><strong>Envie direto ao P6</strong><em>Pela API oficial, em projeto novo, existente ou da semana S+1, com prévia antes de gravar. Se preferir, exporte em .xlsx.</em></span></button>
-              <button class="qh-step" type="button" role="tab" id="qh-tab-5" aria-controls="qh-shot-5" aria-selected="false"><small>5</small><span><strong>Devolva as datas ao SAP</strong><em>A partir da exportação do P6, o QHead confere o status de cada operação e grava as datas e horas programadas.</em></span></button>
-            </div>
+        <div class="qx" data-qx data-reveal>
+          <div class="qx__tabs" role="tablist" aria-label="Como o QHead funciona">
+            <button class="qx__tab is-active" type="button" role="tab" id="qx-tab-1" aria-controls="qx-stage" aria-selected="true" data-cap="Direto de uma coluna do Excel. O QHead avisa se alguma ordem estiver repetida."><small>1</small><strong>Cole as ordens</strong><i aria-hidden="true"></i></button>
+            <button class="qx__tab" type="button" role="tab" id="qx-tab-2" aria-controls="qx-stage" aria-selected="false" data-cap="Operações, recursos e precedências das ordens liberadas, com o status de cada uma na tela."><small>2</small><strong>O robô coleta no SAP</strong><i aria-hidden="true"></i></button>
+            <button class="qx__tab" type="button" role="tab" id="qx-tab-3" aria-controls="qx-stage" aria-selected="false" data-cap="Desmarque uma operação e as ligações se refazem sozinhas."><small>3</small><strong>Escolha o que levar</strong><i aria-hidden="true"></i></button>
+            <button class="qx__tab" type="button" role="tab" id="qx-tab-4" aria-controls="qx-p6" aria-selected="false" data-cap="As atividades chegam pela API oficial do P6, com durações, recursos e ligações."><small>4</small><strong>Programe no Primavera</strong><i aria-hidden="true"></i></button>
+            <button class="qx__tab" type="button" role="tab" id="qx-tab-5" aria-controls="qx-p6" aria-selected="false" data-cap="Com a exportação do P6, o QHead grava a data e a hora programadas em cada operação."><small>5</small><strong>Datas de volta ao SAP</strong><i aria-hidden="true"></i></button>
           </div>
-          <figure class="qh-figure" data-reveal="right">
-            <div class="device"><div class="device__bar"><div class="device__url">QHead 2.2 · Conexão SAP e P6</div></div>
-              <div class="qh-screen">
-                <img class="qh-shot is-active" id="qh-shot-1" role="tabpanel" aria-labelledby="qh-tab-1" src="assets/img/qhead/v22-1.webp" alt="Tela do QHead 2.2: lista de 14 ordens coladas e painel de execução aguardando início" width="1516" height="852" loading="lazy">
-                <img class="qh-shot" id="qh-shot-2" role="tabpanel" aria-labelledby="qh-tab-2" src="assets/img/qhead/v22-2.webp" alt="Tela do QHead 2.2: execução em 100%, com os dados das 14 ordens extraídos" width="1516" height="852" loading="lazy">
-                <img class="qh-shot" id="qh-shot-3" role="tabpanel" aria-labelledby="qh-tab-3" src="assets/img/qhead/v22-3.webp" alt="Tela do QHead 2.2: resultado com 47 de 49 operações marcadas para levar e prévia das abas do P6" width="1516" height="852" loading="lazy">
-                <img class="qh-shot" id="qh-shot-4" role="tabpanel" aria-labelledby="qh-tab-4" src="assets/img/qhead/v22-4.webp" alt="Tela do QHead 2.2: prévia do envio ao Primavera P6, com 47 atividades e 33 ligações novas" width="1516" height="852" loading="lazy">
-                <img class="qh-shot" id="qh-shot-5" role="tabpanel" aria-labelledby="qh-tab-5" src="assets/img/qhead/v22-5.webp" alt="Tela do QHead 2.2: retorno do P6 ao SAP, com 41 operações gravadas e 6 não alteradas" width="1516" height="852" loading="lazy">
-              </div>
-            </div>
-            <figcaption>Telas do QHead 2.2 com dados ilustrativos</figcaption>
-          </figure>
+          <div class="qx__stage" id="qx-stage">
+            <img class="qx__shot is-active" src="assets/img/qhead/v22-1.webp" alt="Tela do QHead 2.2: lista de 14 ordens coladas e painel de execução aguardando início" width="1516" height="852" loading="lazy" decoding="async">
+            <img class="qx__shot" src="assets/img/qhead/v22-2.webp" alt="Tela do QHead 2.2: execução em 100%, com os dados das 14 ordens extraídos" width="1516" height="852" loading="lazy" decoding="async">
+            <img class="qx__shot" src="assets/img/qhead/v22-3.webp" alt="Tela do QHead 2.2: resultado com 47 de 49 operações marcadas para levar e prévia das abas do P6" width="1516" height="852" loading="lazy" decoding="async">
+            <div class="p6" id="qx-p6" data-p6 role="group" aria-label="Reprodução ilustrativa da tela de atividades do Primavera P6" aria-hidden="true"></div>
+          </div>
+          <div class="qx__foot">
+            <p data-qx-cap aria-live="polite">Direto de uma coluna do Excel. O QHead avisa se alguma ordem estiver repetida.</p>
+            <button class="qx__play" type="button" data-qx-play aria-label="Pausar a demonstração"><i aria-hidden="true"></i></button>
+          </div>
+          <p class="qx__note">Telas do QHead 2.2 e reprodução ilustrativa do Primavera P6, com dados fictícios.</p>
         </div>
 
         <div class="qh-video" data-reveal>
@@ -744,8 +735,20 @@
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/js/dashboards.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/p6demo.js"></script>
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
-  <script type="module" src="assets/js/hero3d.js"></script>
-  <script type="module" src="assets/js/drone.js"></script>
+  <script>
+    /* O 3D só desce depois que a página já está pronta para ler; o tour, quando a seção se aproxima */
+    addEventListener("load", function () {
+      var idle = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
+      setTimeout(function () { idle(function () { import("./assets/js/hero3d.js").catch(function () {}); }, { timeout: 1500 }); }, 300);
+    });
+    (function () {
+      var el = document.getElementById("sede"), go = function () { import("./assets/js/drone.js").catch(function () {}); };
+      if (!("IntersectionObserver" in window)) { addEventListener("load", go); return; }
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "1400px 0px" });
+      io.observe(el);
+    })();
+  </script>
 </body>
 </html>

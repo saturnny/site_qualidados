@@ -294,7 +294,13 @@ function init() {
     return S;
   }
 
-  const SHAPES = [gear(), brazilMap(), helix(), twin()];
+  // A primeira forma nasce agora; as outras, uma por vez, quando o navegador estiver livre
+  const BUILD = [gear, brazilMap, helix, twin];
+  const SHAPES = [gear()];
+  const shape = (i) => SHAPES[i] || (BUILD[i] ? (SHAPES[i] = BUILD[i]()) : null);
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 250));
+  const prebuild = (i) => { if (i < BUILD.length) idle(() => { shape(i); prebuild(i + 1); }); };
+  setTimeout(() => prebuild(1), 800);
 
   /* ---------- Atributos ---------- */
   const geo = new THREE.BufferGeometry();
@@ -325,7 +331,7 @@ function init() {
   const uniforms = {
     uProgress: { value: 1 },
     uTime: { value: 0 },
-    uPixelRatio: { value: Math.min(2, window.devicePixelRatio || 1) },
+    uPixelRatio: { value: Math.min(1.5, window.devicePixelRatio || 1) },
     uSize: { value: isSmall ? 22 : 25 },
     uMouse: { value: new THREE.Vector2(10, 10) },
     uAspect: { value: 1 },
@@ -411,7 +417,8 @@ function init() {
   scene.add(dust);
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+  renderer.debug.checkShaderErrors = false;
   renderer.setClearColor(0x000000, 0);
   mount.appendChild(renderer.domElement);
 
@@ -448,7 +455,7 @@ function init() {
     }
   }
   function morphTo(index) {
-    if (index === current || !SHAPES[index]) return;
+    if (index === current || !shape(index)) return;
     snapshotFrom();
     aTo.set(SHAPES[index].pos);
     aHiTo.set(SHAPES[index].hi);

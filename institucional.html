@@ -7,9 +7,8 @@
   <meta name="description" content="Conheça a Qualidados: fundada em 1993 em Salvador, com atuação nacional em engenharia com tecnologia. História, cultura, liderança, SGI e LGPD.">
   <meta name="theme-color" content="#0E0406">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -31,19 +30,8 @@
 
   <main id="main">
     <section class="page-hero on-dark">
-            <div class="page-hero__art" aria-hidden="true">
-        <svg data-draw viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1">
-          <circle cx="300" cy="300" r="250" opacity=".35"/>
-          <circle cx="300" cy="300" r="190" stroke-dasharray="4 8" opacity=".5"/>
-          <circle cx="300" cy="300" r="120" opacity=".6"/>
-          <circle cx="300" cy="300" r="60" opacity=".8"/>
-          <path d="M300 20v560M20 300h560" opacity=".3"/>
-          <path d="M123 123l354 354M477 123L123 477" opacity=".18"/>
-          <path d="M300 180 L360 300 L300 420 L240 300 Z" opacity=".7"/>
-          <path d="M470 90h90M515 90v40M470 510h90" opacity=".5"/>
-          <rect x="60" y="470" width="80" height="50" opacity=".4"/>
-        </svg>
-      </div>
+      <img class="page-hero__img" src="assets/img/cenas/topo-institucional.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <span class="page-hero__cap">Cena ilustrativa</span>
       <div class="container">
         <nav class="breadcrumb" aria-label="Você está em" data-hero><a href="index.html">Início</a><span>/</span><span>Institucional</span></nav>
         <h1 class="display" data-split="hero">A Qualidados</h1>

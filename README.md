@@ -20,9 +20,11 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 | `assets/js/layout.js` | Header, mega menu, menu mobile, rodapé, cortina de transição e ícones (compartilhados por todas as páginas) |
 | `assets/js/main.js` | Interações e animações (GSAP + ScrollTrigger, Lenis) |
 | `assets/js/hero3d.js` | Partículas 3D do hero (Three.js): engrenagem, mapa do Brasil, hélice e gêmeo digital |
+| `assets/js/p6demo.js` | Demonstração do QHead com a tela do Primavera P6 (reprodução ilustrativa, dados fictícios): programar, nivelar, dissolver e devolver datas ao SAP |
 | `assets/js/drone.js` | Missão drone: sede e locais de contratos em 3D (Three.js), com três pontos de interesse por destino (`POIS`, na mesma ordem dos botões `data-poi` do `index.html`), resolução adaptativa e sombras calculadas só ao trocar de destino |
 | `assets/js/dashboards.js` | Telas ilustrativas das soluções digitais |
 | `assets/img/` | Logos oficiais, imagem de compartilhamento (`og.jpg`) e telas do QHead (`qhead/`) |
+| `assets/img/cenas/` | Imagens das cenas 3D: capas do tour (`tour-1..5`, usadas enquanto o 3D carrega ou quando o computador não tem aceleração gráfica), topos das páginas e especialidades |
 | `assets/video/` | Vídeo do QHead 2.2 (versão curta, sem telas do P6 real nem dados de acesso) e legenda |
 | `assets/vendor/` | Bibliotecas hospedadas no próprio site |
 | `404.html`, `robots.txt`, `vercel.json`, `.vercelignore` | Publicação |
@@ -35,7 +37,7 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 - Three.js 0.160, via import map em `index.html`
 - `three-post.min.js`: oclusão ambiente ([N8AO](https://github.com/N8python/n8ao) 2.1.2, CC0) e bloom/passes do Three.js 0.160 (MIT), carregado só no computador; sem ele o tour segue funcionando
 
-As fontes (Poppins, IBM Plex Mono e Sora, esta só no nome QHead) vêm do Google Fonts.
+As fontes (Poppins, IBM Plex Mono e Sora, esta só no nome QHead) ficam em `assets/fonts/` (licença SIL OFL), sem chamada externa.
 
 ## Publicar na Vercel
 

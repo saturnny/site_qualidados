@@ -7,9 +7,8 @@
   <meta name="description" content="Compromisso ESG da Qualidados: signatária do Pacto Global da ONU, gestão ambiental ISO 14001, programa social Qualidar-se, governança corporativa e compliance.">
   <meta name="theme-color" content="#0E0406">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -31,17 +30,8 @@
 
   <main id="main">
     <section class="page-hero on-dark">
-            <div class="page-hero__art" aria-hidden="true">
-        <svg data-draw viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1">
-          <circle cx="300" cy="300" r="220" opacity=".5"/>
-          <ellipse cx="300" cy="300" rx="90" ry="220" opacity=".45"/>
-          <ellipse cx="300" cy="300" rx="160" ry="220" opacity=".35"/>
-          <path d="M80 300h440M104 200h392M104 400h392M160 120h280M160 480h280" opacity=".3"/>
-          <ellipse cx="300" cy="300" rx="290" ry="70" transform="rotate(-18 300 300)" stroke-dasharray="4 8" opacity=".6"/>
-          <path d="M300 170c60 30 70 110 0 170-70-60-60-140 0-170z" opacity=".75"/>
-          <path d="M300 340V200" opacity=".6"/>
-        </svg>
-      </div>
+      <img class="page-hero__img" src="assets/img/cenas/topo-esg.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <span class="page-hero__cap">Cena ilustrativa</span>
       <div class="container">
         <nav class="breadcrumb" aria-label="Você está em" data-hero><a href="index.html">Início</a><span>/</span><span>ESG</span></nav>
         <h1 class="display" data-split="hero">Sustentabilidade como alicerce</h1>

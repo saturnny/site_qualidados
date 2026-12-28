@@ -1,0 +1,4 @@
+Poppins, IBM Plex Mono e Sora: SIL Open Font License 1.1 (https://openfontlicense.org)
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)

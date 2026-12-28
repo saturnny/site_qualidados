@@ -16,7 +16,13 @@ const state = (window.QDDrone = window.QDDrone || { dest: 0 });
 function hasWebGL() {
   try {
     const c = document.createElement("canvas");
-    return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    // Sem aceleração gráfica o 3D travaria a página: fica a foto de cada destino (force: só para depuração)
+    const o = { failIfMajorPerformanceCaveat: !state.force };
+const gl = window.WebGLRenderingContext && (c.getContext("webgl2", o) || c.getContext("webgl", o));
+    if (!gl) return false;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    return !!state.force || !/swiftshader|llvmpipe|software|basic render/i.test(name);
   } catch (e) {
     return false;
   }
@@ -40,6 +46,7 @@ function build() {
   const stage = root.querySelector(".drone__stage");
   const reduce = document.documentElement.classList.contains("motion-reduced");
   const small = window.innerWidth < 768;
+  const lite = small || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
   let seed = 20260922;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -52,6 +59,7 @@ function build() {
   const DPR_MAX = Math.min(small ? 1.25 : 1.5, window.devicePixelRatio || 1);
   let dpr = DPR_MAX;
   renderer.setPixelRatio(dpr);
+  renderer.debug.checkShaderErrors = false; // a checagem trava a página enquanto a placa compila
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -1465,9 +1473,9 @@ function build() {
 
   /* ---------- Pós-processamento (só no desktop): oclusão ambiente, brilho e cor ----------
      Carregado à parte; se falhar ou o quadro ficar lento, a cena segue sem ele. */
-  let post = null, postOff = small;
-  if (!small && renderer.capabilities.isWebGL2) {
-    import("../vendor/three-post.min.js").then(({ EffectComposer, N8AOPass, UnrealBloomPass, ShaderPass }) => {
+  let post = null, postOff = lite, postReady = Promise.resolve();
+  if (!lite && renderer.capabilities.isWebGL2) {
+    postReady = import("../vendor/three-post.min.js").then(({ EffectComposer, N8AOPass, UnrealBloomPass, ShaderPass }) => {
       const w = stage.clientWidth || 1, h = stage.clientHeight || 1;
       const comp = new EffectComposer(renderer);
       const ao = new N8AOPass(scene, camera, w, h);
@@ -1813,6 +1821,16 @@ function build() {
     }
     qT0 = now; qN = 0; qSum = 0;
   }
-  requestAnimationFrame(frame);
-  root.classList.add("is-ready");
+  // Compila os materiais em segundo plano; até lá a foto do destino segura a seção
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  Promise.race([postReady, wait(6000)]).then(() => {
+    if (!renderer.compileAsync) return null;
+    if (post) renderer.setRenderTarget(post.ao.beautyRenderTarget);
+    const done = renderer.compileAsync(scene, camera);
+    renderer.setRenderTarget(null);
+    return Promise.race([done, wait(15000)]);
+  }).catch(() => {}).then(() => {
+    requestAnimationFrame(frame);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("is-ready")));
+  });
 }

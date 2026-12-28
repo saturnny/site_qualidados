@@ -8,8 +8,11 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0E0406">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "Poppins"; font-weight: 400 500; font-display: swap; src: url("/assets/fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600 700; font-display: swap; src: url("/assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
     * { box-sizing: border-box; margin: 0; }
     body { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: 24px; padding: 32px clamp(24px, 8vw, 120px); background: #0E0406; color: #F6EEE9; font-family: Poppins, system-ui, sans-serif; line-height: 1.6; }
     img { width: 190px; height: auto; margin-bottom: 24px; }

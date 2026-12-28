@@ -931,6 +931,8 @@
       infos.forEach(function (n, k) { n.classList.toggle("is-active", k === i); });
       showPoi(-1);
       window.dispatchEvent(new CustomEvent("qd:drone-dest", { detail: { index: i } }));
+      var poster = $("[data-drone-poster]", root); // até o 3D ficar pronto, a foto acompanha o destino
+      if (poster && !root.classList.contains("is-ready")) poster.src = "assets/img/cenas/tour-" + (i + 1) + ".webp";
       if (byUser) hold();
       var list = $(".dest-list", root);
       if (list && list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: dests[i].offsetLeft - 16, behavior: "smooth" });
@@ -1004,39 +1006,6 @@
     if (anim) {
       gsap.from($$(".drone__intro, .dest-list, .dest-infos", root), { opacity: 0, x: -30, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: root, start: "top 65%", once: true } });
     }
-  }
-
-  /* ------------------------------------------------------------------
-     QHead: passos que trocam a tela (avança sozinho até o visitante escolher)
-  ------------------------------------------------------------------ */
-  function initQhead() {
-    var root = $("[data-qhead]");
-    if (!root) return;
-    var tabs = $$(".qh-step", root), shots = $$(".qh-shot", root), cur = 0, timer = 0;
-    var show = function (i) {
-      cur = i;
-      tabs.forEach(function (t, k) { t.classList.toggle("is-active", k === i); t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      shots.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
-    };
-    var stop = function () { clearInterval(timer); timer = 0; root.classList.remove("is-auto"); };
-    var manual = false;
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { manual = true; stop(); show(i); });
-      t.addEventListener("keydown", function (e) {
-        var n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (!n) return;
-        e.preventDefault();
-        manual = true; stop();
-        show((cur + n + tabs.length) % tabs.length);
-        tabs[cur].focus();
-      });
-    });
-    show(0);
-    if (reduce || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting || manual) { stop(); return; }
-      if (!timer) { root.classList.add("is-auto"); show(cur); timer = setInterval(function () { show((cur + 1) % tabs.length); }, 6000); }
-    }, { threshold: 0.4 }).observe(root);
   }
 
   /* ------------------------------------------------------------------
@@ -1221,7 +1190,6 @@
     initDashScale();
     initDrone();
     initGps();
-    initQhead();
     initTimeline();
     initVTimeline();
     initValues();

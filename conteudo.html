@@ -7,9 +7,8 @@
   <meta name="description" content="Artigos técnicos, QualiNews, press releases e a Qualidados na mídia: gestão, inovação e engenharia.">
   <meta name="theme-color" content="#0E0406">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -31,17 +30,8 @@
 
   <main id="main">
     <section class="page-hero on-dark" style="min-height:64vh">
-            <div class="page-hero__art" aria-hidden="true">
-        <svg data-draw viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1">
-          <rect x="150" y="90" width="300" height="400" rx="6" opacity=".6"/>
-          <path d="M190 150h220M190 190h180M190 230h220M190 270h140" opacity=".55"/>
-          <rect x="190" y="310" width="220" height="130" opacity=".45"/>
-          <path d="M200 420l50-50 40 30 60-70 50 40" opacity=".8"/>
-          <rect x="110" y="60" width="300" height="400" rx="6" stroke-dasharray="4 8" opacity=".3"/>
-          <circle cx="470" cy="470" r="60" opacity=".5"/>
-          <path d="M513 513l50 50" opacity=".5"/>
-        </svg>
-      </div>
+      <img class="page-hero__img" src="assets/img/cenas/topo-conteudo.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <span class="page-hero__cap">Cena ilustrativa</span>
       <div class="container">
         <nav class="breadcrumb" aria-label="Você está em" data-hero><a href="index.html">Início</a><span>/</span><span>Conteúdo</span></nav>
         <h1 class="display" data-split="hero">Artigos e notícias</h1>
