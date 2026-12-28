@@ -1410,10 +1410,7 @@ function build() {
   window.addEventListener("qd:drone-dest", (e) => flyTo(e.detail.index));
   window.addEventListener("qd:drone-poi", (e) => showPoi(e.detail.index));
 
-  /* Marcadores dos pontos de interesse, projetados sobre a cena */
-  const pins = Array.from(root.querySelectorAll("[data-pin]"));
-  pins.forEach((el, k) => el.addEventListener("click", () => window.dispatchEvent(new CustomEvent("qd:drone-pick", { detail: { index: k } }))));
-  let pinDest = -1;
+  let arrivedAt = -1;
 
   /* Drone que aparece à frente da câmera durante o voo */
   const quad = new THREE.Group(), rotors = [];
@@ -1770,22 +1767,10 @@ function build() {
     if (hud.compass) hud.compass.style.transform = `translateX(${-(hdg + 180) * 3}px)`;
     if (hud.horizon) hud.horizon.style.transform = `translate(-50%, ${Math.max(-60, Math.min(60, fwd.y * 160))}px) rotate(${(-roll * 180) / Math.PI}deg)`;
 
-    // Progresso do voo (faixa "em rota") e marcadores dos pontos de interesse
+    // Progresso do voo (faixa "em rota")
     if (hud.flight) hud.flight.style.transform = `scaleX(${flight ? flight.t : 1})`;
     const wide = w > 900, minPin = wide ? panelRight : 10;
-    if (pinDest !== cur) { pinDest = cur; root.dispatchEvent(new CustomEvent("qd:drone-arrived", { detail: { index: cur } })); }
-    pins.forEach((el, k) => {
-      let on = mode === "orbit" && cur >= 0 && !!POIS[cur][k];
-      if (on) {
-        const c = SITES[cur].center, q = POIS[cur][k].p;
-        const pr = project(tmp2.set(c.x + q[0], q[1], c.z + q[2]), w, h);
-        on = pr.z < 1 && pr.x > minPin && pr.x < w - (wide ? 170 : 20) && pr.y > 90 && pr.y < h - 70 && !(wide && pr.x > w - 380 && pr.y < 330);
-        if (on) el.style.transform = `translate(${pr.x.toFixed(1)}px, ${pr.y.toFixed(1)}px)`;
-      }
-      el.classList.toggle("is-on", on);
-      el.classList.toggle("is-active", k === poi);
-      el.tabIndex = on ? 0 : -1;
-    });
+    if (arrivedAt !== cur) { arrivedAt = cur; root.dispatchEvent(new CustomEvent("qd:drone-arrived", { detail: { index: cur } })); }
 
     // Caixa de alvo (só na vista geral)
     if (hud.target) {

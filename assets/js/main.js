@@ -874,7 +874,6 @@
     if (!root) return;
     var dests = $$(".dest", root);
     var infos = $$(".dest-info", root);
-    var pins = $$("[data-pin]", root);
     var autoBtn = $("[data-drone-auto]", root);
     var stepEl = $("[data-drone-step]", root);
     var card = $("[data-poi-card]", root);
@@ -930,11 +929,6 @@
       if (stepEl) stepEl.textContent = (i + 1) + " / " + dests.length;
       dests.forEach(function (b, k) { b.classList.toggle("is-active", k === i); b.setAttribute("aria-pressed", String(k === i)); });
       infos.forEach(function (n, k) { n.classList.toggle("is-active", k === i); });
-      poisOf(i).forEach(function (b, k) {
-        if (!pins[k]) return;
-        $("span", pins[k]).textContent = b.getAttribute("data-label");
-        pins[k].setAttribute("aria-label", "Ver de perto: " + b.getAttribute("data-label"));
-      });
       showPoi(-1);
       window.dispatchEvent(new CustomEvent("qd:drone-dest", { detail: { index: i } }));
       if (byUser) hold();
@@ -954,7 +948,6 @@
       b.addEventListener("click", function () { pickPoi(poisOf(cur).indexOf(b)); });
     });
     dests.forEach(function (b, i) { b.addEventListener("click", function () { if (i === cur) { hold(); showPoi(-1); } else go(i, true); }); });
-    window.addEventListener("qd:drone-pick", function (e) { pickPoi(e.detail.index); });
     window.addEventListener("qd:drone-go", function (e) { go(e.detail.index, true); });
     window.addEventListener("qd:drone-interact", hold);
     var prevBtn = $("[data-drone-prev]", root), nextBtn = $("[data-drone-next]", root);

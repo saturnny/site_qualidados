@@ -1821,23 +1821,13 @@ html:not(.motion-reduced) .drone__motion { display: none; }
 
 .pois { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .poi { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 6px; border-radius: 99px; border: 1px solid rgba(201, 169, 97, .34); background: rgba(14, 4, 6, .45); font-size: 13.5px; line-height: 1.3; color: var(--on-dark); transition: background-color .25s, border-color .25s, color .25s; }
-.poi i, .pin i { font-style: normal; font-size: 13px; font-weight: 500; width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(201, 169, 97, .18); color: var(--gold-200); transition: background-color .25s, color .25s; }
+.poi i { font-style: normal; font-size: 13px; font-weight: 500; width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(201, 169, 97, .18); color: var(--gold-200); transition: background-color .25s, color .25s; }
 .poi:hover { border-color: var(--gold-500); }
 .poi.is-active { background: rgba(201, 169, 97, .16); border-color: var(--gold-500); color: var(--gold-200); }
-.poi.is-active i, .pin.is-active i { background: var(--gold-500); color: var(--wine-900); }
+.poi.is-active i { background: var(--gold-500); color: var(--wine-900); }
 .drone.is-transit .pois { opacity: .5; }
 .dest-info.is-active .pois { animation: ch-in .6s var(--ease) both .2s; }
 
-.drone__pins { position: absolute; inset: 0; overflow: hidden; }
-.pin { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; opacity: 0; pointer-events: none; transition: opacity .35s; font-family: var(--font); letter-spacing: 0; color: var(--on-dark); }
-.pin.is-on { opacity: 1; pointer-events: auto; }
-.pin i { position: relative; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: rgba(14, 4, 6, .82); border: 1.5px solid var(--gold-500); font-size: 12.5px; }
-.pin i::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(234, 219, 181, .75); animation: pin-pulse 2.4s ease-out infinite; }
-.pin span { margin: -14px 0 0 8px; padding: 5px 12px; border-radius: 99px; background: rgba(14, 4, 6, .82); border: 1px solid rgba(201, 169, 97, .3); font-size: 13.5px; font-weight: 500; line-height: 1.35; white-space: nowrap; }
-.pin:hover span { border-color: var(--gold-500); color: var(--gold-200); }
-.has-poi .pin:not(.is-active):not(:hover):not(:focus-visible) span { opacity: 0; }
-@keyframes pin-pulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
-html.motion-reduced .pin i::after { animation: none; }
 .no-webgl .pois { display: none; }
 
 .drone__cap { position: absolute; z-index: 2; left: calc(var(--gutter) + min(430px, 40vw) + 40px); bottom: 122px; width: min(440px, calc(100vw - min(430px, 40vw) - 320px)); display: grid; align-items: end; pointer-events: none; }
@@ -1881,8 +1871,6 @@ html.motion-reduced .pin i::after { animation: none; }
 }
 @media (max-width: 900px) {
   .drone__shade { background: linear-gradient(180deg, rgba(14, 4, 6, .6), transparent 24%), linear-gradient(0deg, rgba(14, 4, 6, .95), transparent 30%); }
-  .drone__pins { height: 62svh; min-height: 420px; }
-  .pin span { display: none; }
   .drone__panel { margin-top: 6px; }
   .drone__cap { left: 14px; right: 14px; width: auto; bottom: auto; top: calc(max(62svh, 420px) - 72px); transform: translateY(-100%); }
   .cap { padding: 12px 16px; }
