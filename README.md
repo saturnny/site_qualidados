@@ -19,15 +19,15 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 | `assets/css/style.css` | Todo o visual (tokens do design system QualiDados: vinho, dourado e neutros quentes; fontes Poppins e IBM Plex Mono) |
 | `assets/js/layout.js` | Header, mega menu, menu mobile, rodapé, cortina de transição e ícones (compartilhados por todas as páginas) |
 | `assets/js/main.js` | Interações e animações (GSAP + ScrollTrigger, Lenis) |
-| `assets/js/maquete.js` | Motor das maquetes 3D (WebGL 2 direto, sem biblioteca): lê os arquivos de `assets/3d/`, monta a maquete, dia e noite, foco nas áreas, drone que segue o ponteiro, peças móveis e modo gêmeo digital |
-| `assets/js/hero3d.js` | Topo da home: liga cada modo (Engenharia, Presença, Inovação, Dados) a uma maquete |
+| `assets/js/maquete.js` | Motor das maquetes 3D (WebGL 2 direto, sem biblioteca): lê os arquivos de `assets/3d/`, monta a maquete, continua o terreno e o mar até a borda da tela, dia e noite, foco nas áreas, drone que segue o ponteiro e peças móveis |
+| `assets/js/hero3d.js` | Topo da home: nuvem de partículas que vira engrenagem, mapa do Brasil, hélice e gêmeo digital (WebGL direto, sem biblioteca) |
 | `assets/js/p6demo.js` | Demonstração do QHead com a tela do Primavera P6 (reprodução ilustrativa, dados fictícios): programar, nivelar, dissolver e devolver datas ao SAP |
 | `assets/js/drone.js` | Tour "Onde atuamos": liga as cinco maquetes aos botões, pontos de interesse e controles da seção |
 | `assets/3d/` | Maquetes prontas: geometria (`.maq`) e luz calculada de dia e de noite (`.webp`) |
 | `tools/maquetes/` | Scripts em Python que modelam e iluminam as maquetes no Blender; ficam fora da publicação |
 | `assets/js/dashboards.js` | Telas ilustrativas das soluções digitais |
 | `assets/img/` | Logos oficiais, imagem de compartilhamento (`og.jpg`) e telas do QHead (`qhead/`) |
-| `assets/img/cenas/` | Imagens das cenas 3D: capas do tour (`tour-1..5`, usadas enquanto o 3D carrega ou quando o computador não tem aceleração gráfica), topos das páginas e especialidades |
+| `assets/img/cenas/` | Imagens das cenas 3D: capas do tour (`tour-1..5`, usadas enquanto o 3D carrega ou quando o computador não tem aceleração gráfica), topos das páginas e fotos das especialidades (`esp-*`) |
 | `assets/video/` | Vídeo do QHead 2.2 (versão curta, sem telas do P6 real nem dados de acesso) e legenda |
 | `assets/vendor/` | Bibliotecas hospedadas no próprio site |
 | `404.html`, `robots.txt`, `vercel.json`, `.vercelignore` | Publicação |
@@ -41,6 +41,18 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 O 3D não usa biblioteca.
 
 As fontes (Poppins, IBM Plex Mono e Sora, esta só no nome QHead) ficam em `assets/fonts/` (licença SIL OFL), sem chamada externa.
+
+## Fotos das especialidades
+
+Fotos do banco Pexels, sob a [licença Pexels](https://www.pexels.com/license/) (uso comercial e edição liberados, crédito opcional). Foram recortadas e passadas para o tom vinho; marcas de terceiros ficaram de fora.
+
+| Arquivo | Foto original |
+|---|---|
+| `esp-paradas.webp` | https://www.pexels.com/photo/construction-workers-at-industrial-site-in-action-30223853/ |
+| `esp-projetos.webp` | https://www.pexels.com/photo/man-and-woman-working-in-a-construction-site-8961026/ |
+| `esp-ativos.webp` | https://www.pexels.com/photo/a-person-working-with-industrial-machinery-4440143/ |
+| `esp-consultoria.webp` | https://www.pexels.com/photo/industrial-engineers-collaborating-in-factory-32845690/ |
+| `esp-tecnologia.webp` | https://www.pexels.com/photo/advanced-control-room-in-el-agustino-lima-32529341/ |
 
 ## Maquetes 3D
 

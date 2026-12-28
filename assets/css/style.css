@@ -1437,7 +1437,7 @@ html.motion-reduced.is-arriving .pt__panel { opacity: 1; animation: pt-fade-out 
 /* ==========================================================================
    Missão drone (sede + contratos)
    ========================================================================== */
-.drone { position: relative; height: 100vh; height: 100svh; min-height: 700px; max-height: 1080px; overflow: hidden; background: var(--night); color: var(--on-dark); }
+.drone { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: var(--night); color: var(--on-dark); }
 .drone__stage { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
 .drone.is-dragging .drone__stage { cursor: grabbing; }
 .drone__canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; opacity: 0; transition: opacity 1.4s; }
@@ -2034,7 +2034,7 @@ body::after, .spotlight, .scroll-progress, .value::before, .device::before, .dro
 .header-actions .link-vagas .dot { display: none; }
 
 /* Abertura */
-.hero__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 4, 6, .85) 0%, rgba(14, 4, 6, .62) 40%, transparent 60%); }
+.hero__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 4, 6, .78) 0%, rgba(14, 4, 6, .3) 42%, transparent 64%); }
 .hero__news { margin-bottom: 26px; font-size: 15px; }
 .hero__news a { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-200); padding-bottom: 4px; border-bottom: 1px solid rgba(201, 169, 97, .45); }
 .hero__news a:hover { color: #fff; border-color: var(--gold-500); }
@@ -2171,6 +2171,7 @@ html.motion-reduced .page-hero__img { animation: none; }
 .spec, .spec.is-active { background: var(--wine-900); color: var(--on-dark); }
 .spec__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .5; transition: opacity .7s, transform 1.2s var(--ease); }
 .spec::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14, 4, 6, .92) 0%, rgba(14, 4, 6, .84) 56%, rgba(14, 4, 6, .08) 90%); }
+@media (min-width: 1025px) { .spec:not(.is-active)::before { background: linear-gradient(0deg, rgba(14, 4, 6, .9) 0%, rgba(14, 4, 6, .58) 48%, rgba(14, 4, 6, .06) 82%); } }
 .spec:hover .spec__img { opacity: .8; }
 .spec.is-active .spec__img { opacity: 1; transform: scale(1.04); }
 .spec__body p { color: rgba(246, 238, 233, .86); }
@@ -2182,7 +2183,7 @@ html.motion-reduced .page-hero__img { animation: none; }
 .drone.no-webgl .drone__stage { cursor: default; }
 
 /* ==========================================================================
-   Maquetes 3D (tour e topo)
+   Maquetes 3D (tour)
    ========================================================================== */
 .drone { background: #160609; }
 .drone::before, .drone::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity 1.4s; }
@@ -2208,16 +2209,27 @@ html.motion-reduced .page-hero__img { animation: none; }
 .drone.no-webgl .dctl--night, .drone.no-webgl .drone__tip { display: none; }
 .drone__motion { position: absolute; z-index: 3; right: 56px; bottom: 64px; background: rgba(14, 4, 6, .7); }
 .drone__caption { font-size: 13px; color: rgba(246, 238, 233, .72); }
-.hero__canvas canvas { opacity: 0; transition: opacity 1.2s; }
-.hero__canvas.is-ready canvas { opacity: 1; }
-.hero__canvas.no-webgl { background: url(../img/cenas/tour-4.webp) 100% 50% / cover no-repeat; }
 @media (max-width: 900px) {
   .drone::before { background: radial-gradient(90% 34% at 50% 22%, rgba(214, 150, 104, .46), rgba(142, 27, 47, .32) 50%, transparent 80%), linear-gradient(180deg, #2a0b11, #160609); }
   .drone::after { background: radial-gradient(90% 34% at 50% 22%, rgba(142, 27, 47, .42), transparent 80%), linear-gradient(180deg, #14060b, #0b0305); }
   .drone__shade { background: linear-gradient(180deg, rgba(14, 4, 6, .5), transparent 22%), linear-gradient(0deg, rgba(14, 4, 6, .9), transparent 26%); }
+  .drone__poster { height: 66svh; object-position: 72% 50%; }
+  /* celular: a cena ocupa a tela toda e o painel desliza por cima dela */
+  .drone { overflow: clip; }
+  .drone__stage { position: sticky; top: 0; height: 100svh; }
+  .drone__shade { inset: 0; height: 100%; min-height: 0; background: linear-gradient(180deg, rgba(14, 4, 6, .55), transparent 130px); }
   .drone__panel, .drone__caption { z-index: 2; }
+  .drone__panel { margin-top: -44svh; padding-top: 56px; background: linear-gradient(180deg, transparent, rgba(14, 4, 6, .82) 90px, rgba(14, 4, 6, .9)); }
+  .drone__controls { top: calc(56svh - 52px); }
+  .drone__cap { top: calc(56svh - 64px); }
+  .drone__caption { display: none; }
   .drone__motion { right: auto; left: 50%; transform: translateX(-50%); top: 84px; bottom: auto; white-space: nowrap; }
-  .hero__veil { background: linear-gradient(180deg, rgba(14, 4, 6, .5) 0%, rgba(14, 4, 6, .3) 60%, transparent 78%); }
-  .hero__canvas.no-webgl { background-size: 150% auto; background-position: 78% 100%; }
-  .hero__ctas .btn:not(.btn-primary) { background: rgba(14, 4, 6, .72); }
+}
+@media (max-height: 720px) and (min-width: 901px) {
+  .drone__panel { bottom: 14px; gap: 8px; }
+  .dest-list { padding: 5px 8px; }
+  .dest-list__head { padding: 3px 8px 4px; }
+  .dest-info { padding: 12px 18px; }
+  .dest-info p { font-size: 13.5px; line-height: 1.42; }
+  .dest-info h3 { font-size: 19px; margin: 5px 0 4px; }
 }

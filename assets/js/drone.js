@@ -30,12 +30,12 @@ async function init(state) {
   const pois = () => [...root.querySelectorAll(".dest-info.is-active [data-poi]")];
   let cur = -1, chosen = null; // chosen: dia ou noite escolhido pelo visitante vale para todas
   const layout = (w) => {
-    if (w <= 900) return { center: [0, 0.02], fit: 1.02, fitH: 0.74 };
+    if (w <= 900) return { center: [0, 0.34], fit: 1.5, fitH: 1.1 };
     const p = $(".drone__panel").getBoundingClientRect().right / w; // a maquete fica no meio do espaço livre
-    return { center: [p * 0.96, 0.05], fit: 1.08, fitH: 0.8 };
+    return { center: [p * 0.8, 0.0], fit: 1.42, fitH: 1.04 };
   };
   const stage = await createStage(mount, {
-    className: "drone__canvas", reduce, layout, center: [0.36, 0.05], drone: true, drag: true,
+    className: "drone__canvas", reduce, layout, center: [0.36, 0.05], drone: true, drag: true, world: true, frame: { p58: 1.3 },
     onHover: (k) => {
       const b = k ? pois()[k - 1] : null;
       root.classList.toggle("is-over", !!b);
