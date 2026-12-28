@@ -14,14 +14,17 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 
 | Arquivo | O que faz |
 | --- | --- |
-| `index.html` | Home: hero 3D, Sobre nós, missão drone, Grupo GPS, especialidades, soluções, QHead, história, cultura, presença, conteúdo, pessoas e contato |
+| `index.html` | Home: hero 3D, Sobre nós, tour 3D, Grupo GPS, especialidades, soluções, QHead, história, cultura, presença, conteúdo, pessoas e contato |
 | `institucional.html`, `servicos.html`, `esg.html`, `conteudo.html`, `pessoas.html`, `contato.html` | Páginas internas |
 | `assets/css/style.css` | Todo o visual (tokens do design system QualiDados: vinho, dourado e neutros quentes; fontes Poppins e IBM Plex Mono) |
 | `assets/js/layout.js` | Header, mega menu, menu mobile, rodapé, cortina de transição e ícones (compartilhados por todas as páginas) |
 | `assets/js/main.js` | Interações e animações (GSAP + ScrollTrigger, Lenis) |
-| `assets/js/hero3d.js` | Partículas 3D do hero (Three.js): engrenagem, mapa do Brasil, hélice e gêmeo digital |
+| `assets/js/maquete.js` | Motor das maquetes 3D (WebGL 2 direto, sem biblioteca): lê os arquivos de `assets/3d/`, monta a maquete, dia e noite, foco nas áreas, drone que segue o ponteiro, peças móveis e modo gêmeo digital |
+| `assets/js/hero3d.js` | Topo da home: liga cada modo (Engenharia, Presença, Inovação, Dados) a uma maquete |
 | `assets/js/p6demo.js` | Demonstração do QHead com a tela do Primavera P6 (reprodução ilustrativa, dados fictícios): programar, nivelar, dissolver e devolver datas ao SAP |
-| `assets/js/drone.js` | Missão drone: sede e locais de contratos em 3D (Three.js), com três pontos de interesse por destino (`POIS`, na mesma ordem dos botões `data-poi` do `index.html`), resolução adaptativa e sombras calculadas só ao trocar de destino |
+| `assets/js/drone.js` | Tour "Onde atuamos": liga as cinco maquetes aos botões, pontos de interesse e controles da seção |
+| `assets/3d/` | Maquetes prontas: geometria (`.maq`) e luz calculada de dia e de noite (`.webp`) |
+| `tools/maquetes/` | Scripts em Python que modelam e iluminam as maquetes no Blender; ficam fora da publicação |
 | `assets/js/dashboards.js` | Telas ilustrativas das soluções digitais |
 | `assets/img/` | Logos oficiais, imagem de compartilhamento (`og.jpg`) e telas do QHead (`qhead/`) |
 | `assets/img/cenas/` | Imagens das cenas 3D: capas do tour (`tour-1..5`, usadas enquanto o 3D carrega ou quando o computador não tem aceleração gráfica), topos das páginas e especialidades |
@@ -34,10 +37,25 @@ Abra http://localhost:4173. Use sempre um servidor: abrindo os arquivos direto (
 
 - GSAP 3.12.5 + ScrollTrigger: animações ligadas ao scroll
 - Lenis 1.1.13: rolagem suave
-- Three.js 0.160, via import map em `index.html`
-- `three-post.min.js`: oclusão ambiente ([N8AO](https://github.com/N8python/n8ao) 2.1.2, CC0) e bloom/passes do Three.js 0.160 (MIT), carregado só no computador; sem ele o tour segue funcionando
+
+O 3D não usa biblioteca.
 
 As fontes (Poppins, IBM Plex Mono e Sora, esta só no nome QHead) ficam em `assets/fonts/` (licença SIL OFL), sem chamada externa.
+
+## Maquetes 3D
+
+A luz é calculada uma vez, no Blender, e o navegador só desenha o resultado. Por isso cada maquete pesa poucas centenas de KB e roda em computador simples e celular. Para mudar algo:
+
+```bash
+pip install bpy numpy pillow          # Blender como módulo do Python
+cd tools/maquetes && mkdir -p out
+python build.py p mat previa.png      # prévia rápida (acrescente "n" para ver à noite)
+python build.py b mat out/mat.pkl     # calcula a luz (3 a 5 min em 4 núcleos)
+python build.py m out/movers.pkl      # peças móveis: carros, navio, guindaste, drone
+python pack.py ../../assets/3d mat pecas
+```
+
+Maquetes: `ssa`, `cam`, `mat`, `p58`, `arx`, todas em `scenes.py`; as peças básicas (tanque, coluna, forno, casa, palmeira) ficam em `kit.py`. O letreiro usa a Poppins Bold (`p700.ttf`, licença SIL OFL).
 
 ## Publicar na Vercel
 

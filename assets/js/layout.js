@@ -88,7 +88,7 @@
       intro: "Genuinamente baiana: mais de 30 anos de engenharia com tecnologia, de Salvador para todo o Brasil.",
       items: [
         { label: "Sobre nós", desc: "Quem somos e o que fazemos", href: "index.html#sobre", icon: "flag" },
-        { label: "Missão drone", desc: "Tour 3D pela sede e pelos contratos", href: "index.html#sede", icon: "pin" },
+        { label: "Tour 3D", desc: "Maquetes da sede e dos contratos", href: "index.html#sede", icon: "pin" },
         { label: "Grupo GPS", desc: "O novo capítulo da Qualidados", href: "index.html#gps", icon: "handshake" },
         { label: "A Qualidados", desc: "Nossa história desde 1993", href: "institucional.html#historia", icon: "building" },
         { label: "Cultura", desc: "Propósito, visão e valores", href: "institucional.html#cultura", icon: "target" },

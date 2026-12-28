@@ -487,15 +487,6 @@ html.no-preloader .preloader { display: none; }
 .hero__ctas { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
 
 .hero__hud { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hud-corner { position: absolute; width: 22px; height: 22px; border-color: rgba(201, 169, 97, .55); border-style: solid; }
-.hud-corner.tl { top: calc(var(--header-h) + 18px); left: var(--gutter); border-width: 1px 0 0 1px; }
-.hud-corner.tr { top: calc(var(--header-h) + 18px); right: var(--gutter); border-width: 1px 1px 0 0; }
-.hud-corner.bl { bottom: 28px; left: var(--gutter); border-width: 0 0 1px 1px; }
-.hud-corner.br { bottom: 28px; right: var(--gutter); border-width: 0 1px 1px 0; }
-.hud-text { position: absolute; font-size: 13px; color: rgba(246, 238, 233, .5); }
-.hud-text b { color: var(--gold-500); font-weight: 500; }
-.hud-text.tr { top: calc(var(--header-h) + 22px); right: calc(var(--gutter) + 34px); text-align: right; }
-.hud-text.tl { top: calc(var(--header-h) + 22px); left: calc(var(--gutter) + 34px); }
 
 .hero__bottom {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
@@ -1285,7 +1276,6 @@ html.js-anim [data-split].is-split { visibility: visible; }
   .service { grid-template-columns: 1fr; }
   .sticky-col { position: static; }
   .modes { display: none; }
-  .hud-text.tr, .hud-text.tl { display: none; }
   .timeline-head { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1448,7 +1438,7 @@ html.motion-reduced.is-arriving .pt__panel { opacity: 1; animation: pt-fade-out 
    Missão drone (sede + contratos)
    ========================================================================== */
 .drone { position: relative; height: 100vh; height: 100svh; min-height: 700px; max-height: 1080px; overflow: hidden; background: var(--night); color: var(--on-dark); }
-.drone__stage { position: absolute; inset: 0; background: linear-gradient(180deg, #2d5c9a 0%, #9fb3c9 42%, #efcfa8 58%, #0b3a4f 59%, #082b3b 100%); cursor: grab; touch-action: pan-y; }
+.drone__stage { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
 .drone.is-dragging .drone__stage { cursor: grabbing; }
 .drone__canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; opacity: 0; transition: opacity 1.4s; }
 .drone__stage { isolation: isolate; }
@@ -1471,43 +1461,7 @@ html.motion-reduced.is-arriving .pt__panel { opacity: 1; animation: pt-fade-out 
 
 /* HUD */
 .drone__hud { position: absolute; inset: 0; pointer-events: none; font-size: 13px; color: rgba(246, 238, 233, .86); }
-.hud-frame i { position: absolute; width: 28px; height: 28px; border: 0 solid rgba(201, 169, 97, .75); }
-.hud-frame .tl { top: 20px; left: 20px; border-width: 1.5px 0 0 1.5px; }
-.hud-frame .tr { top: 20px; right: 20px; border-width: 1.5px 1.5px 0 0; }
-.hud-frame .bl { bottom: 20px; left: 20px; border-width: 0 0 1.5px 1.5px; }
-.hud-frame .br { bottom: 20px; right: 20px; border-width: 0 1.5px 1.5px 0; }
-.hud-top { position: absolute; top: calc(var(--header-h) + 6px); left: calc(var(--gutter) + min(430px, 40vw) + 40px); right: 56px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.hud-rec { display: inline-flex; align-items: center; gap: 8px; }
-.hud-rec i { width: 8px; height: 8px; border-radius: 50%; background: #FF3350; box-shadow: 0 0 8px #FF3350; animation: rec-blink 1.2s steps(2) infinite; }
-.hud-rec b, .hud-telemetry b { color: var(--gold-200); font-weight: 500; }
 @keyframes rec-blink { 50% { opacity: .15; } }
-.hud-compass { position: relative; width: min(340px, 26vw); height: 34px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
-.hud-compass__tape { position: absolute; top: 0; left: 50%; height: 100%; will-change: transform; }
-.hud-compass__tape span { position: absolute; top: 14px; transform: translateX(-50%); font-size: 10px; color: rgba(246, 238, 233, .45); }
-.hud-compass__tape span.major { color: var(--gold-500); font-size: 12px; font-weight: 500; top: 13px; }
-.hud-compass__needle { position: absolute; left: 50%; top: 0; width: 1px; height: 10px; background: var(--gold-500); }
-.hud-compass__val { position: absolute; left: calc(50% + 8px); top: -2px; font-size: 11px; font-weight: 500; color: var(--gold-200); }
-.hud-status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid rgba(201, 169, 97, .45); background: rgba(14, 4, 6, .6); border-radius: 99px; white-space: nowrap; }
-.hud-status b { color: var(--gold-200); font-weight: 500; }
-.hud-status span { color: rgba(246, 238, 233, .62); }
-.drone.is-transit .hud-status { border-color: rgba(224, 64, 90, .65); }
-.drone.is-transit .hud-status b { color: #FFC2CA; }
-.hud-cross { position: absolute; left: 67%; top: 50%; width: 110px; height: 110px; transform: translate(-50%, -50%); color: rgba(234, 219, 181, .5); }
-.hud-cross svg { width: 100%; height: 100%; }
-.hud-horizon { position: absolute; left: 50%; top: 50%; width: 280px; height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 169, 97, .8) 18%, transparent 38%, transparent 62%, rgba(201, 169, 97, .8) 82%, transparent); }
-.hud-target {
-  position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .4s;
-  background:
-    linear-gradient(var(--gold-500), var(--gold-500)) 0 0 / 16px 2px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 0 0 / 2px 16px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 100% 0 / 16px 2px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 100% 0 / 2px 16px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 0 100% / 16px 2px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 0 100% / 2px 16px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 100% 100% / 16px 2px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 100% 100% / 2px 16px no-repeat;
-}
-.hud-telemetry { position: absolute; right: 56px; bottom: 44px; display: grid; gap: 7px; justify-items: end; text-align: right; }
 
 /* Painel de destinos */
 .drone__panel { position: absolute; left: var(--gutter); top: calc(var(--header-h) + 6px); bottom: 32px; width: min(430px, 40vw); display: flex; flex-direction: column; gap: 14px; z-index: 2; }
@@ -1573,7 +1527,7 @@ html.motion-reduced.is-arriving .pt__panel { opacity: 1; animation: pt-fade-out 
 .gps-note { margin-top: 28px; font-size: 14px; color: rgba(246, 238, 233, .62); max-width: 80ch; }
 
 html.motion-reduced .gps-pulses, html.motion-reduced .bm-pulse, html.motion-reduced .gps-merge__ring { display: none; }
-html.motion-reduced .bm-route, html.motion-reduced .hud-rec i { animation: none; }
+html.motion-reduced .bm-route { animation: none; }
 
 /* ==========================================================================
    Header fixo, mega menu e subnavegação em vidro escuro
@@ -1620,7 +1574,6 @@ html.motion-reduced .bm-route, html.motion-reduced .hud-rec i { animation: none;
 .link-arrow { font-size: 15.5px; }
 .chip { font-size: 13.5px; padding: 7px 13px; }
 .hero__kicker .tag { font-size: 12px; }
-.hud-text { font-size: 11.5px; }
 .mode small { font-size: 11.5px; }
 .mode span { font-size: 15px; }
 .scroll-cue { font-size: 12px; }
@@ -1709,7 +1662,6 @@ html.motion-reduced .bm-route, html.motion-reduced .hud-rec i { animation: none;
   .dest-info .chips { display: none; }
 }
 @media (max-width: 1180px) and (min-width: 901px) {
-  .hud-compass { display: none; }
   .drone__caption { display: none; }
 }
 @media (max-width: 1024px) {
@@ -1721,8 +1673,6 @@ html.motion-reduced .bm-route, html.motion-reduced .hud-rec i { animation: none;
   .drone__stage { position: relative; height: 62svh; min-height: 420px; }
   .drone__shade, .drone__hud { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 62svh; min-height: 420px; }
   .drone__shade { background: linear-gradient(180deg, rgba(14, 4, 6, .65), transparent 26%), linear-gradient(0deg, rgba(14, 4, 6, .95), transparent 32%); }
-  .hud-top { top: calc(var(--header-h) + 4px); left: 44px; right: 44px; }
-  .hud-compass, .hud-telemetry, .hud-cross { display: none; }
   .drone__panel { position: relative; left: auto; top: auto; bottom: auto; width: auto; padding: 0 var(--gutter) 40px; margin-top: -24px; gap: 16px; }
   .drone__title { display: block; font-size: 28px; }
   .dest-list { display: flex; overflow-x: auto; scrollbar-width: none; gap: 6px; }
@@ -1745,14 +1695,13 @@ html.motion-reduced .bm-route, html.motion-reduced .hud-rec i { animation: none;
   .chip { font-size: 13px; }
   .info-line a, .info-line p { font-size: 16.5px; }
   .footer-col a, .footer-contact, .footer-brand p { font-size: 15px; }
-  .hud-status span { display: none; }
 }
 
 /* Tamanho mínimo para rótulos e legendas (mono/uppercase) */
 .tag, .hero__kicker .tag, .does__kicker, .badge-ba, .timeline-hint, .tl-item .tl-tag, .value__num, .post__cat, .spec__num,
 .leader .role, .leader-group-title, .portfolio-title, .service .portfolio-title, .product__label, .num-tag, .card .num-tag,
 .gps-figure figcaption, .drone__caption, .dest__km, .filter b, .sol-tab small, .office h4 small, .mode small, .subnav a small,
-.info-line small, .hud-text, .map-legend, .cert small, .bahia-card__legal, .footer-badges span, .footer-col h4, .scroll-cue,
+.info-line small, .map-legend, .cert small, .bahia-card__legal, .footer-badges span, .footer-col h4, .scroll-cue,
 .field input:focus + label, .field input:not(:placeholder-shown) + label, .field textarea:focus + label,
 .field textarea:not(:placeholder-shown) + label, .field select + label, .dest-list__head, .dest-auto, .dest-info__meta,
 .breadcrumb, .p-card h4 { font-size: 12.5px; }
@@ -1785,9 +1734,7 @@ html:not(.motion-reduced) .drone__motion { display: none; }
 /* ==========================================================================
    Missão drone: minimapa e barra de controles
    ========================================================================== */
-.hud-minimap { position: absolute; right: 56px; top: calc(var(--header-h) + 56px); width: 150px; pointer-events: auto; }
-.hud-minimap canvas { display: block; width: 150px; height: 150px; border-radius: 12px; border: 1px solid rgba(201, 169, 97, .4); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7); cursor: pointer; opacity: .9; transition: opacity .3s; }
-.hud-minimap canvas:hover { opacity: 1; }
+
 .drone__controls {
   position: absolute; z-index: 3; bottom: 56px; left: calc(var(--gutter) + min(430px, 40vw) + 40px);
   display: inline-flex; align-items: center; gap: 4px; padding: 6px;
@@ -1801,10 +1748,7 @@ html:not(.motion-reduced) .drone__motion { display: none; }
 .dctl-step { min-width: 56px; text-align: center; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--gold-200); }
 .dctl-sep { width: 1px; height: 24px; background: rgba(201, 169, 97, .28); margin: 0 4px; }
 .drone__caption { top: auto; bottom: 12px; right: auto; left: calc(var(--gutter) + min(430px, 40vw) + 44px); text-align: left; max-width: 560px; font-size: 11.5px; }
-@media (max-width: 1180px) and (min-width: 901px) { .hud-minimap { top: auto; bottom: 170px; } }
 @media (max-width: 900px) {
-  .hud-minimap { right: 14px; top: calc(var(--header-h) + 44px); width: 116px; }
-  .hud-minimap canvas { width: 116px; height: 116px; border-radius: 10px; }
   .drone__controls { left: 50%; transform: translateX(-50%); bottom: auto; top: calc(max(62svh, 420px) - 60px); }
   .dctl { width: 36px; height: 36px; }
   .dctl-step { min-width: 44px; font-size: 12px; }
@@ -1852,8 +1796,7 @@ html:not(.motion-reduced) .drone__motion { display: none; }
 .no-webgl .drone__cap { display: none; }
 
 .drone:fullscreen { height: 100vh; max-height: none; }
-.drone:fullscreen .drone__panel, .drone:fullscreen .hud-top { top: 44px; }
-.drone:fullscreen .hud-minimap { top: 96px; }
+.drone:fullscreen .drone__panel { top: 44px; }
 
 @media (max-height: 1000px) and (min-width: 901px) {
   .drone__title { font-size: 28px; }
@@ -2065,7 +2008,6 @@ html.motion-reduced .qh-wire i::after { animation: none; width: 100%; opacity: .
   .qh-end { flex-direction: column; align-items: flex-start; }
 }
 @keyframes qh-run-y { from { transform: translateY(-110%); } to { transform: translateY(260%); } }
-@media (max-width: 1180px) and (min-width: 901px) { .hud-telemetry { display: none; } .hud-minimap { bottom: auto; top: calc(var(--header-h) + 56px); } }
 
 /* ==========================================================================
    Acabamento editorial
@@ -2092,7 +2034,7 @@ body::after, .spotlight, .scroll-progress, .value::before, .device::before, .dro
 .header-actions .link-vagas .dot { display: none; }
 
 /* Abertura */
-.hero__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 4, 6, .78) 0%, rgba(14, 4, 6, .3) 42%, transparent 64%); }
+.hero__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 4, 6, .85) 0%, rgba(14, 4, 6, .62) 40%, transparent 60%); }
 .hero__news { margin-bottom: 26px; font-size: 15px; }
 .hero__news a { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-200); padding-bottom: 4px; border-bottom: 1px solid rgba(201, 169, 97, .45); }
 .hero__news a:hover { color: #fff; border-color: var(--gold-500); }
@@ -2236,5 +2178,46 @@ html.motion-reduced .page-hero__img { animation: none; }
   .page-hero::before { background: linear-gradient(0deg, rgba(14, 4, 6, .95) 20%, rgba(14, 4, 6, .5) 70%, rgba(14, 4, 6, .75)); }
 }
 @media (max-width: 1024px) { .spec::before { background: linear-gradient(0deg, rgba(14, 4, 6, .92), rgba(14, 4, 6, .66)); } }
-.drone.no-webgl [data-drone-zoom], .drone.no-webgl [data-drone-orbit], .drone.no-webgl [data-drone-recenter], .drone.no-webgl .dctl-sep, .drone.no-webgl .drone__caption, .drone.no-webgl .hud-minimap { display: none; }
+.drone.no-webgl [data-drone-zoom], .drone.no-webgl [data-drone-orbit], .drone.no-webgl [data-drone-recenter], .drone.no-webgl .dctl-sep, .drone.no-webgl .drone__caption { display: none; }
 .drone.no-webgl .drone__stage { cursor: default; }
+
+/* ==========================================================================
+   Maquetes 3D (tour e topo)
+   ========================================================================== */
+.drone { background: #160609; }
+.drone::before, .drone::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity 1.4s; }
+.drone::before { background: radial-gradient(62% 66% at 66% 46%, rgba(214, 150, 104, .50), rgba(142, 27, 47, .34) 46%, transparent 78%), linear-gradient(180deg, #2a0b11, #160609); }
+.drone::after { background: radial-gradient(56% 60% at 66% 44%, rgba(142, 27, 47, .42), rgba(60, 12, 24, .30) 52%, transparent 80%), linear-gradient(180deg, #14060b, #0b0305); opacity: 0; }
+.drone.is-night::before { opacity: 0; }
+.drone.is-night::after { opacity: 1; }
+.drone__stage, .drone__shade { z-index: 1; }
+.drone__poster { transition: opacity .8s; }
+.drone.is-ready .drone__poster { opacity: 0; }
+.drone__canvas { transition: opacity .8s; }
+.drone__shade { pointer-events: none; opacity: 1; background: linear-gradient(90deg, rgba(14, 4, 6, .84) 0%, rgba(14, 4, 6, .62) 24%, transparent 44%), linear-gradient(0deg, rgba(14, 4, 6, .55), transparent 20%), linear-gradient(180deg, rgba(14, 4, 6, .5), transparent 14%); }
+.drone.is-over .drone__stage { cursor: pointer; }
+.drone.is-dragging .drone__stage { cursor: grabbing; }
+.drone__tip { position: absolute; left: 0; top: 0; z-index: 3; padding: 7px 13px; border-radius: 99px; background: rgba(14, 4, 6, .86); border: 1px solid rgba(201, 169, 97, .55); color: var(--gold-200); font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.drone.is-over:not(.is-dragging) .drone__tip { opacity: 1; }
+.dctl--night .i-moon { display: none; }
+.drone.is-night .dctl--night .i-moon { display: block; }
+.drone.is-night .dctl--night .i-sun { display: none; }
+.cap__line i { transform: none; }
+.drone.is-transit .cap__line i { animation: rota 2.4s var(--ease) both; }
+@keyframes rota { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.drone.no-webgl .dctl--night, .drone.no-webgl .drone__tip { display: none; }
+.drone__motion { position: absolute; z-index: 3; right: 56px; bottom: 64px; background: rgba(14, 4, 6, .7); }
+.drone__caption { font-size: 13px; color: rgba(246, 238, 233, .72); }
+.hero__canvas canvas { opacity: 0; transition: opacity 1.2s; }
+.hero__canvas.is-ready canvas { opacity: 1; }
+.hero__canvas.no-webgl { background: url(../img/cenas/tour-4.webp) 100% 50% / cover no-repeat; }
+@media (max-width: 900px) {
+  .drone::before { background: radial-gradient(90% 34% at 50% 22%, rgba(214, 150, 104, .46), rgba(142, 27, 47, .32) 50%, transparent 80%), linear-gradient(180deg, #2a0b11, #160609); }
+  .drone::after { background: radial-gradient(90% 34% at 50% 22%, rgba(142, 27, 47, .42), transparent 80%), linear-gradient(180deg, #14060b, #0b0305); }
+  .drone__shade { background: linear-gradient(180deg, rgba(14, 4, 6, .5), transparent 22%), linear-gradient(0deg, rgba(14, 4, 6, .9), transparent 26%); }
+  .drone__panel, .drone__caption { z-index: 2; }
+  .drone__motion { right: auto; left: 50%; transform: translateX(-50%); top: 84px; bottom: auto; white-space: nowrap; }
+  .hero__veil { background: linear-gradient(180deg, rgba(14, 4, 6, .5) 0%, rgba(14, 4, 6, .3) 60%, transparent 78%); }
+  .hero__canvas.no-webgl { background-size: 150% auto; background-position: 78% 100%; }
+  .hero__ctas .btn:not(.btn-primary) { background: rgba(14, 4, 6, .72); }
+}
